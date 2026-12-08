@@ -10,7 +10,8 @@
   var filtro = document.getElementById('filtro-gurps');
   var contagem = document.getElementById('contagem-gurps');
   var botoesStatus = Array.prototype.slice.call(document.querySelectorAll('[data-status]'));
-  var GURPS = window.GURPS || { pericias: [], vantagens: [], desvantagens: [], livros: {} };
+  // o site todo usa o Adamar RPG (data/gurps é a base; data/adamar-rpg, o que muda)
+  var GURPS = (window.Sistemas && window.Sistemas.obter('adamar-rpg')) || window.GURPS || { pericias: [], vantagens: [], desvantagens: [], livros: {} };
 
   function opcoesTraco(extra) {
     return Object.keys(UI.TIPOS_TRACO).map(function (k) { return [k, UI.TIPOS_TRACO[k]]; }).concat([extra]);

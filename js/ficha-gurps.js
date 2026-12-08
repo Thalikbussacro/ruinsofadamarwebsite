@@ -1,12 +1,13 @@
 // js/ficha-gurps.js — página de atributos e pontos: lista, calculadora, carga e custo de perícias.
 (function () {
-  var GURPS = window.GURPS;
+  // o site todo usa o Adamar RPG (data/gurps é a base; data/adamar-rpg, o que muda)
+  var GURPS = (window.Sistemas && window.Sistemas.obter('adamar-rpg')) || window.GURPS;
   if (!GURPS || !GURPS.regras || !window.criarCalculo) return;
   var R = GURPS.regras;
   var calc = window.criarCalculo(R);
   var ARMAZENAMENTO = 'adamar-calc-ficha';
 
-  // Dinheiro em coroas, a moeda de Adamar (1 coroa = $1 do GURPS).
+  // Dinheiro em coroas, a moeda de Adamar.
   function moeda(valor) {
     var m = (R.campanha && R.campanha.moeda) || { nome: 'coroa', plural: 'coroas', por_dolar_gurps: 1 };
     var v = valor * m.por_dolar_gurps;
@@ -32,7 +33,7 @@
     var card = el('article', 'card');
     card.appendChild(el('h3', null, a.nome + ' (' + a.sigla + ')'));
     card.appendChild(el('p', null, a.resumo));
-    card.appendChild(el('p', 'card-more', '±' + a.custo_por_nivel + ' pontos por nível · pág. ' + a.ref.pagina));
+    card.appendChild(el('p', 'card-more', '±' + a.custo_por_nivel + ' pontos por nível'));
     lista.appendChild(card);
   });
 
@@ -47,6 +48,14 @@
   var SOCIAL_PADRAO = { aparencia: 'comum', status: 0, riqueza: 'medio', multimilionario: 0, alfabetizacao: 'alfabetizado', analfabetismoRegra: true, culturas: 0 };
   estado.social = Object.assign({}, SOCIAL_PADRAO, estado.social || {});
   estado.social.culturas = 0; // Adamar não usa Familiaridade Cultural
+  // níveis que mudaram de nome no Adamar RPG 0.2 (ex.: "confortável" virou "rico")
+  ['aparencia', 'riqueza'].forEach(function (k) {
+    var ids = R[k].niveis.map(function (n) { return n.id; });
+    if (ids.indexOf(estado.social[k]) !== -1) return;
+    estado.social[k] = (R[k].antigos || {})[estado.social[k]] || SOCIAL_PADRAO[k];
+    if (k === 'riqueza') estado.social.multimilionario = 0;
+  });
+  estado.social.status = Math.max(R.status.minimo, Math.min(R.status.maximo, estado.social.status || 0));
   var LIMITE = (R.campanha && R.campanha.limite_desvantagens) || { percentual_padrao: 0.5 };
 
   // ---------- orçamento de pontos ----------
@@ -123,12 +132,13 @@
     .map(function (n) { return [n.id, n.nome + ' (' + sinal(n.custo) + ')' + (n.adamar === 'narrador' ? ' — com o narrador' : '')]; }));
   var niveisStatus = [];
   for (var st = R.status.minimo; st <= R.status.maximo; st++) {
-    niveisStatus.push([String(st), sinal(st) + (R.status.exemplos[String(st)] ? ' — ' + R.status.exemplos[String(st)] : '') + ' (' + sinal(calc.custoStatus(st)) + ')']);
+    var nivelSt = (R.status.niveis || []).filter(function (n) { return n.valor === st; })[0];
+    niveisStatus.push([String(st), (nivelSt ? nivelSt.nome : sinal(st) + ((R.status.exemplos || {})[String(st)] ? ' — ' + R.status.exemplos[String(st)] : '')) + ' (' + sinal(calc.custoStatus(st)) + ')']);
   }
   opcoes(document.getElementById('soc-status'), niveisStatus);
   opcoes(document.getElementById('soc-riqueza'), R.riqueza.niveis
     .map(function (n) { return [n.id, n.nome + ' (' + sinal(n.custo) + ')']; })
-    .concat([1, 2, 3].map(function (m) { return ['multi-' + m, 'Multimilionário ' + m + ' (' + sinal(calc.custoRiqueza('podre-de-rico', m)) + ')']; })));
+    .concat(R.riqueza.multimilionario_na_criacao === false ? [] : [1, 2, 3].map(function (m) { return ['multi-' + m, 'Multimilionário ' + m + ' (' + sinal(calc.custoRiqueza('podre-de-rico', m)) + ')']; })));
   opcoes(document.getElementById('soc-alfabetizacao'), R.idiomas.alfabetizacao_materna
     .map(function (n) { return [n.id, n.nome + ' (' + sinal(n.custo) + ')']; }));
 
@@ -188,7 +198,7 @@
     });
     R.atributos.forEach(function (a) {
       var x = estado.atributos[a.id];
-      if (x < 8) avisos.push(a.nome + ' ' + x + ': o livro sugere que o narrador pode proibir valores abaixo de 8 para aventureiros.');
+      if (x < 8) avisos.push(a.nome + ' ' + x + ': abaixo de 8 só com o narrador.');
       if (x > 20) avisos.push(a.nome + ' ' + x + ': acima de 20 é coisa de criaturas lendárias, não de humanos de Adamar.');
     });
     document.getElementById('calc-total').textContent = String(ficha.total);
@@ -206,7 +216,8 @@
     document.getElementById('soc-info-aparencia').textContent = sinal(calc.custoAparencia(so.aparencia)) + ' pts · reação ' +
       R.aparencia.niveis.filter(function (n) { return n.id === so.aparencia; })[0].reacao;
     document.getElementById('soc-info-status').textContent = sinal(calc.custoStatus(so.status)) + ' pts' +
-      (bonusStatus ? ' · +' + bonusStatus + ' grátis pela riqueza (Status ' + sinal(so.status + bonusStatus) + ')' : '');
+      (bonusStatus ? ' · +' + bonusStatus + ' grátis pela riqueza (Status ' + sinal(so.status + bonusStatus) + ')' : '') +
+      (((R.status.niveis || []).filter(function (n) { return n.valor === so.status; })[0] || {}).resumo ? ' · ' + R.status.niveis.filter(function (n) { return n.valor === so.status; })[0].resumo : '');
     document.getElementById('soc-info-riqueza').textContent = sinal(calc.custoRiqueza(so.riqueza, so.multimilionario)) + ' pts · ' +
       moeda(ficha.recursos) + ' iniciais';
     document.getElementById('soc-info-alfabetizacao').textContent = sinal(calc.custoAlfabetizacao(so.alfabetizacao)) + ' pts' +
@@ -217,7 +228,6 @@
       ' (fora as peculiaridades) · Dinheiro inicial ' + moeda(ficha.recursos) + ' em NT' + R.nivel_tecnologico.nt_campanha;
     desv.className = 'calc-detalhe' + (ficha.desvantagens < limite ? ' calc-estourou' : '');
     if (ficha.desvantagens < limite) avisos.push('As desvantagens (' + ficha.desvantagens + ') passaram do limite de ' + limite + '. Só com o narrador.');
-    if (so.aparencia === 'lindo') avisos.push('Aparência Lindo: o livro sugere reservar para anjos e divindades. Com o narrador.');
     document.getElementById('calc-derivadas').textContent =
       'Esquiva ' + calc.esquiva(v.velocidade) + ' · Base de Carga ' + num(calc.baseDeCarga(v.st)) + ' kg';
     var ul = document.getElementById('calc-avisos');
@@ -260,13 +270,13 @@
     });
     t.innerHTML = linhas + '</tbody>';
     document.getElementById('carga-intro').textContent =
-      'Quanto o personagem carrega muda o deslocamento e a esquiva. Com ST ' + v.st + ' (Base de Carga ' + num(bc) +
-      ' kg), Deslocamento ' + v.deslocamento + ' e Velocidade ' + num(v.velocidade) + ' (pág. ' + R.carga.ref.pagina + '):';
+      'Quanto o personagem carrega muda o deslocamento e a esquiva. Com ' + ((GURPS.termos || {}).ST || 'FOR') + ' ' + v.st + ' (Base de Carga ' + num(bc) +
+      ' kg), Deslocamento ' + v.deslocamento + ' e Velocidade ' + num(v.velocidade) + ':';
   }
 
   // ---------- custo de perícias ----------
   var CP = R.custo_pericias;
-  document.getElementById('custo-intro').textContent = CP.resumo + ' (pág. ' + CP.ref.pagina + ')';
+  document.getElementById('custo-intro').textContent = CP.resumo;
   var DIFS = ['Fácil', 'Média', 'Difícil', 'Muito Difícil'];
   var tc = '<thead><tr><th>NH desejado</th>' + DIFS.map(function (d) { return '<th>' + d + '</th>'; }).join('') + '</tr></thead><tbody>';
   for (var rel = -3; rel <= 5; rel++) {
@@ -301,24 +311,23 @@
   }
   var ADAMAR_ROTULO = { livre: 'Livre', narrador: 'Com o narrador', nao: 'Não existe em Adamar' };
   document.getElementById('sociedade-intro').textContent = R.status.resumo + ' Cada nível custa ' + R.status.custo_por_nivel +
-    ' pontos (pág. ' + R.status.ref.pagina + '). ' + R.limite_desvantagens.resumo + ' (pág. ' + R.limite_desvantagens.ref.pagina + ')';
+    ' pontos. ' + R.limite_desvantagens.resumo;
   tabela('tabela-aparencia', ['Nível', 'Pontos', 'Reação', 'Em Adamar'], R.aparencia.niveis.map(function (n) {
     return [n.nome + '<br><small>' + n.resumo + '</small>', sinal(n.custo), n.reacao, ADAMAR_ROTULO[n.adamar]];
   }));
   var baseNT = R.nivel_tecnologico.recursos_iniciais.por_nt[String(R.nivel_tecnologico.nt_campanha)];
   document.getElementById('riqueza-intro').textContent = R.riqueza.resumo + ' Em NT' + R.nivel_tecnologico.nt_campanha +
-    ', a média é ' + moeda(baseNT) + ' (pág. ' + R.nivel_tecnologico.recursos_iniciais.ref.pagina + '). ' +
-    R.riqueza.pontos_por_dinheiro.resumo;
+    ', o normal é ' + moeda(baseNT) + '. ' + R.riqueza.pontos_por_dinheiro.resumo;
   tabela('tabela-riqueza', ['Nível', 'Pontos', 'Dinheiro inicial'], R.riqueza.niveis.map(function (n) {
     return [n.nome + '<br><small>' + n.resumo + (n.nota ? ' ' + n.nota : '') + '</small>', sinal(n.custo), moeda(calc.recursosIniciais(n.id))];
-  }).concat([['Multimilionário (por nível)', '+' + R.riqueza.multimilionario.custo_por_nivel, '×' + R.riqueza.multimilionario.fator_por_nivel]]));
-  document.getElementById('idiomas-intro').textContent = R.idiomas.resumo + ' (pág. ' + R.idiomas.ref.pagina + ') ' + R.idiomas.nota_nt;
+  }).concat(R.riqueza.multimilionario_na_criacao === false ? [] : [['Multimilionário (por nível)', '+' + R.riqueza.multimilionario.custo_por_nivel, '×' + R.riqueza.multimilionario.fator_por_nivel]]));
+  document.getElementById('idiomas-intro').textContent = R.idiomas.resumo + ' ' + R.idiomas.nota_nt;
   tabela('tabela-idiomas', ['Nível de compreensão', 'Pontos (fala e escrita iguais)'], R.idiomas.niveis.map(function (n) {
     return [n.nome, sinal(n.custo)];
   }));
   // Adamar não usa Familiaridade Cultural (decisão da mesa em regras.campanha).
   document.getElementById('culturas-intro').textContent = R.familiaridade_cultural.nota_adamar ||
-    (R.familiaridade_cultural.resumo + ' (pág. ' + R.familiaridade_cultural.ref.pagina + ').');
+    R.familiaridade_cultural.resumo;
 
   mostrarOrcamento();
   mostrarSocial();

@@ -1,11 +1,11 @@
 {
-  "descricao": "Dano por Força do Adamar RPG (próprio, proposta 0.1): gerado por tools/adamar-rpg-dano.mjs. As chaves gdp/geb são a Estocada e o Golpe.",
+  "descricao": "Dano por Força do Adamar RPG (próprio, 0.2): gerado por tools/adamar-rpg-dano.mjs. As chaves gdp/geb são o GdE e o GeB.",
   "formula": {
-    "estocada": "(Força − 6) / 2",
-    "golpe": "(Força − 4) / 2",
+    "gde": "(Força − 7) / 2",
+    "geb": "(Força − 6) × 0.9",
     "dado": 3.5
   },
-  "regra_acima_de_100": "Some 1d à Estocada e ao Golpe para cada 10 pontos inteiros de Força acima de 100.",
+  "regra_acima_de_100": "Some 1d ao GdE e ao GeB para cada 10 pontos inteiros de Força acima de 100.",
   "linhas": [
     {
       "st": 1,
@@ -35,17 +35,17 @@
     {
       "st": 6,
       "gdp": "1d-3",
-      "geb": "1d-2"
+      "geb": "1d-3"
     },
     {
       "st": 7,
       "gdp": "1d-3",
-      "geb": "1d-2"
+      "geb": "1d-3"
     },
     {
       "st": 8,
-      "gdp": "1d-2",
-      "geb": "1d-1"
+      "gdp": "1d-3",
+      "geb": "1d-2"
     },
     {
       "st": 9,
@@ -54,458 +54,458 @@
     },
     {
       "st": 10,
-      "gdp": "1d-1",
+      "gdp": "1d-2",
       "geb": "1d"
     },
     {
       "st": 11,
       "gdp": "1d-1",
-      "geb": "1d"
+      "geb": "1d+1"
     },
     {
       "st": 12,
-      "gdp": "1d",
-      "geb": "1d+1"
+      "gdp": "1d-1",
+      "geb": "1d+2"
     },
     {
       "st": 13,
       "gdp": "1d",
-      "geb": "1d+1"
+      "geb": "2d-1"
     },
     {
       "st": 14,
-      "gdp": "1d+1",
-      "geb": "1d+2"
+      "gdp": "1d",
+      "geb": "2d"
     },
     {
       "st": 15,
       "gdp": "1d+1",
-      "geb": "2d-1"
+      "geb": "2d+1"
     },
     {
       "st": 16,
-      "gdp": "1d+2",
-      "geb": "2d-1"
+      "gdp": "1d+1",
+      "geb": "2d+2"
     },
     {
       "st": 17,
-      "gdp": "2d-1",
-      "geb": "2d"
+      "gdp": "1d+2",
+      "geb": "3d-1"
     },
     {
       "st": 18,
-      "gdp": "2d-1",
-      "geb": "2d"
+      "gdp": "1d+2",
+      "geb": "3d"
     },
     {
       "st": 19,
-      "gdp": "2d",
-      "geb": "2d+1"
+      "gdp": "2d-1",
+      "geb": "3d+1"
     },
     {
       "st": 20,
       "gdp": "2d",
-      "geb": "2d+1"
+      "geb": "4d-1"
     },
     {
       "st": 21,
-      "gdp": "2d+1",
-      "geb": "2d+2"
+      "gdp": "2d",
+      "geb": "4d"
     },
     {
       "st": 22,
       "gdp": "2d+1",
-      "geb": "3d-1"
+      "geb": "4d"
     },
     {
       "st": 23,
-      "gdp": "2d+2",
-      "geb": "3d-1"
+      "gdp": "2d+1",
+      "geb": "4d+1"
     },
     {
       "st": 24,
-      "gdp": "3d-1",
-      "geb": "3d"
+      "gdp": "2d+2",
+      "geb": "5d-1"
     },
     {
       "st": 25,
-      "gdp": "3d-1",
-      "geb": "3d"
+      "gdp": "2d+2",
+      "geb": "5d"
     },
     {
       "st": 26,
-      "gdp": "3d",
-      "geb": "3d+1"
+      "gdp": "3d-1",
+      "geb": "5d+1"
     },
     {
       "st": 27,
       "gdp": "3d",
-      "geb": "3d+1"
+      "geb": "5d+1"
     },
     {
       "st": 28,
-      "gdp": "3d+1",
-      "geb": "3d+2"
+      "gdp": "3d",
+      "geb": "6d-1"
     },
     {
       "st": 29,
       "gdp": "3d+1",
-      "geb": "4d-1"
+      "geb": "6d"
     },
     {
       "st": 30,
-      "gdp": "3d+2",
-      "geb": "4d-1"
+      "gdp": "3d+1",
+      "geb": "6d+1"
     },
     {
       "st": 31,
-      "gdp": "4d-1",
-      "geb": "4d"
+      "gdp": "3d+2",
+      "geb": "6d+2"
     },
     {
       "st": 32,
-      "gdp": "4d-1",
-      "geb": "4d"
+      "gdp": "3d+2",
+      "geb": "7d-1"
     },
     {
       "st": 33,
-      "gdp": "4d",
-      "geb": "4d+1"
+      "gdp": "4d-1",
+      "geb": "7d"
     },
     {
       "st": 34,
       "gdp": "4d",
-      "geb": "4d+1"
+      "geb": "7d+1"
     },
     {
       "st": 35,
-      "gdp": "4d+1",
-      "geb": "4d+2"
+      "gdp": "4d",
+      "geb": "7d+2"
     },
     {
       "st": 36,
       "gdp": "4d+1",
-      "geb": "5d-1"
+      "geb": "8d-1"
     },
     {
       "st": 37,
-      "gdp": "4d+2",
-      "geb": "5d-1"
+      "gdp": "4d+1",
+      "geb": "8d"
     },
     {
       "st": 38,
-      "gdp": "5d-1",
-      "geb": "5d"
+      "gdp": "4d+2",
+      "geb": "8d+1"
     },
     {
       "st": 39,
-      "gdp": "5d-1",
-      "geb": "5d"
+      "gdp": "4d+2",
+      "geb": "8d+2"
     },
     {
       "st": 40,
-      "gdp": "5d",
-      "geb": "5d+1"
+      "gdp": "5d-1",
+      "geb": "9d-1"
     },
     {
       "st": 41,
       "gdp": "5d",
-      "geb": "5d+1"
+      "geb": "9d"
     },
     {
       "st": 42,
-      "gdp": "5d+1",
-      "geb": "5d+2"
+      "gdp": "5d",
+      "geb": "9d+1"
     },
     {
       "st": 43,
       "gdp": "5d+1",
-      "geb": "6d-1"
+      "geb": "9d+2"
     },
     {
       "st": 44,
-      "gdp": "5d+2",
-      "geb": "6d-1"
+      "gdp": "5d+1",
+      "geb": "10d-1"
     },
     {
       "st": 45,
-      "gdp": "6d-1",
-      "geb": "6d"
+      "gdp": "5d+2",
+      "geb": "10d"
     },
     {
       "st": 46,
-      "gdp": "6d-1",
-      "geb": "6d"
+      "gdp": "5d+2",
+      "geb": "10d+1"
     },
     {
       "st": 47,
-      "gdp": "6d",
-      "geb": "6d+1"
+      "gdp": "6d-1",
+      "geb": "10d+2"
     },
     {
       "st": 48,
       "gdp": "6d",
-      "geb": "6d+1"
+      "geb": "11d-1"
     },
     {
       "st": 49,
-      "gdp": "6d+1",
-      "geb": "6d+2"
+      "gdp": "6d",
+      "geb": "11d"
     },
     {
       "st": 50,
       "gdp": "6d+1",
-      "geb": "7d-1"
+      "geb": "11d+1"
     },
     {
       "st": 51,
-      "gdp": "6d+2",
-      "geb": "7d-1"
+      "gdp": "6d+1",
+      "geb": "11d+2"
     },
     {
       "st": 52,
-      "gdp": "7d-1",
-      "geb": "7d"
+      "gdp": "6d+2",
+      "geb": "12d-1"
     },
     {
       "st": 53,
-      "gdp": "7d-1",
-      "geb": "7d"
+      "gdp": "6d+2",
+      "geb": "12d"
     },
     {
       "st": 54,
-      "gdp": "7d",
-      "geb": "7d+1"
+      "gdp": "7d-1",
+      "geb": "12d+1"
     },
     {
       "st": 55,
       "gdp": "7d",
-      "geb": "7d+1"
+      "geb": "13d-1"
     },
     {
       "st": 56,
-      "gdp": "7d+1",
-      "geb": "7d+2"
+      "gdp": "7d",
+      "geb": "13d"
     },
     {
       "st": 57,
       "gdp": "7d+1",
-      "geb": "8d-1"
+      "geb": "13d"
     },
     {
       "st": 58,
-      "gdp": "7d+2",
-      "geb": "8d-1"
+      "gdp": "7d+1",
+      "geb": "13d+1"
     },
     {
       "st": 59,
-      "gdp": "8d-1",
-      "geb": "8d"
+      "gdp": "7d+2",
+      "geb": "14d-1"
     },
     {
       "st": 60,
-      "gdp": "8d-1",
-      "geb": "8d"
+      "gdp": "7d+2",
+      "geb": "14d"
     },
     {
       "st": 61,
-      "gdp": "8d",
-      "geb": "8d+1"
+      "gdp": "8d-1",
+      "geb": "14d+1"
     },
     {
       "st": 62,
       "gdp": "8d",
-      "geb": "8d+1"
+      "geb": "14d+1"
     },
     {
       "st": 63,
-      "gdp": "8d+1",
-      "geb": "8d+2"
+      "gdp": "8d",
+      "geb": "15d-1"
     },
     {
       "st": 64,
       "gdp": "8d+1",
-      "geb": "9d-1"
+      "geb": "15d"
     },
     {
       "st": 65,
-      "gdp": "8d+2",
-      "geb": "9d-1"
+      "gdp": "8d+1",
+      "geb": "15d+1"
     },
     {
       "st": 66,
-      "gdp": "9d-1",
-      "geb": "9d"
+      "gdp": "8d+2",
+      "geb": "15d+2"
     },
     {
       "st": 67,
-      "gdp": "9d-1",
-      "geb": "9d"
+      "gdp": "8d+2",
+      "geb": "16d-1"
     },
     {
       "st": 68,
-      "gdp": "9d",
-      "geb": "9d+1"
+      "gdp": "9d-1",
+      "geb": "16d"
     },
     {
       "st": 69,
       "gdp": "9d",
-      "geb": "9d+1"
+      "geb": "16d+1"
     },
     {
       "st": 70,
-      "gdp": "9d+1",
-      "geb": "9d+2"
+      "gdp": "9d",
+      "geb": "16d+2"
     },
     {
       "st": 71,
       "gdp": "9d+1",
-      "geb": "10d-1"
+      "geb": "17d-1"
     },
     {
       "st": 72,
-      "gdp": "9d+2",
-      "geb": "10d-1"
+      "gdp": "9d+1",
+      "geb": "17d"
     },
     {
       "st": 73,
-      "gdp": "10d-1",
-      "geb": "10d"
+      "gdp": "9d+2",
+      "geb": "17d+1"
     },
     {
       "st": 74,
-      "gdp": "10d-1",
-      "geb": "10d"
+      "gdp": "9d+2",
+      "geb": "17d+2"
     },
     {
       "st": 75,
-      "gdp": "10d",
-      "geb": "10d+1"
+      "gdp": "10d-1",
+      "geb": "18d-1"
     },
     {
       "st": 76,
       "gdp": "10d",
-      "geb": "10d+1"
+      "geb": "18d"
     },
     {
       "st": 77,
-      "gdp": "10d+1",
-      "geb": "10d+2"
+      "gdp": "10d",
+      "geb": "18d+1"
     },
     {
       "st": 78,
       "gdp": "10d+1",
-      "geb": "11d-1"
+      "geb": "18d+2"
     },
     {
       "st": 79,
-      "gdp": "10d+2",
-      "geb": "11d-1"
+      "gdp": "10d+1",
+      "geb": "19d-1"
     },
     {
       "st": 80,
-      "gdp": "11d-1",
-      "geb": "11d"
+      "gdp": "10d+2",
+      "geb": "19d"
     },
     {
       "st": 81,
-      "gdp": "11d-1",
-      "geb": "11d"
+      "gdp": "10d+2",
+      "geb": "19d+1"
     },
     {
       "st": 82,
-      "gdp": "11d",
-      "geb": "11d+1"
+      "gdp": "11d-1",
+      "geb": "19d+2"
     },
     {
       "st": 83,
       "gdp": "11d",
-      "geb": "11d+1"
+      "geb": "20d-1"
     },
     {
       "st": 84,
-      "gdp": "11d+1",
-      "geb": "11d+2"
+      "gdp": "11d",
+      "geb": "20d"
     },
     {
       "st": 85,
       "gdp": "11d+1",
-      "geb": "12d-1"
+      "geb": "20d+1"
     },
     {
       "st": 86,
-      "gdp": "11d+2",
-      "geb": "12d-1"
+      "gdp": "11d+1",
+      "geb": "20d+2"
     },
     {
       "st": 87,
-      "gdp": "12d-1",
-      "geb": "12d"
+      "gdp": "11d+2",
+      "geb": "21d-1"
     },
     {
       "st": 88,
-      "gdp": "12d-1",
-      "geb": "12d"
+      "gdp": "11d+2",
+      "geb": "21d"
     },
     {
       "st": 89,
-      "gdp": "12d",
-      "geb": "12d+1"
+      "gdp": "12d-1",
+      "geb": "21d+1"
     },
     {
       "st": 90,
       "gdp": "12d",
-      "geb": "12d+1"
+      "geb": "22d-1"
     },
     {
       "st": 91,
-      "gdp": "12d+1",
-      "geb": "12d+2"
+      "gdp": "12d",
+      "geb": "22d"
     },
     {
       "st": 92,
       "gdp": "12d+1",
-      "geb": "13d-1"
+      "geb": "22d"
     },
     {
       "st": 93,
-      "gdp": "12d+2",
-      "geb": "13d-1"
+      "gdp": "12d+1",
+      "geb": "22d+1"
     },
     {
       "st": 94,
-      "gdp": "13d-1",
-      "geb": "13d"
+      "gdp": "12d+2",
+      "geb": "23d-1"
     },
     {
       "st": 95,
-      "gdp": "13d-1",
-      "geb": "13d"
+      "gdp": "12d+2",
+      "geb": "23d"
     },
     {
       "st": 96,
-      "gdp": "13d",
-      "geb": "13d+1"
+      "gdp": "13d-1",
+      "geb": "23d+1"
     },
     {
       "st": 97,
       "gdp": "13d",
-      "geb": "13d+1"
+      "geb": "23d+1"
     },
     {
       "st": 98,
-      "gdp": "13d+1",
-      "geb": "13d+2"
+      "gdp": "13d",
+      "geb": "24d-1"
     },
     {
       "st": 99,
       "gdp": "13d+1",
-      "geb": "14d-1"
+      "geb": "24d"
     },
     {
       "st": 100,
-      "gdp": "13d+2",
-      "geb": "14d-1"
+      "gdp": "13d+1",
+      "geb": "24d+1"
     }
   ]
 }

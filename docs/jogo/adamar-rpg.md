@@ -1,133 +1,138 @@
-# Adamar RPG 0.1 — propostas para aprovar
+# Adamar RPG: decisões e o que ainda é igual ao GURPS
 
-O Adamar RPG é o sistema próprio de Ruínas de Adamar, que vai para o jogo. Ele vive ao lado do GURPS (a mesa continua em GURPS) como **cópia viva**: `data/adamar-rpg/` guarda só o que muda. Esta é a primeira rodada de mudanças. Cada item está marcado como proposta; marque o que aprova, risque o que não quer e anote o que muda.
+O Adamar RPG é o sistema de Ruínas de Adamar para a mesa. Ele é uma **cópia viva** do GURPS: `data/gurps/` é a base e `data/adamar-rpg/` guarda só o que muda. O site todo fala Adamar RPG: menus, catálogos, ficha, criador e área do mestre. O GURPS ficou só nos dados de base e nesta documentação.
 
-Quanto já é próprio: `node tools/adamar-rpg.mjs` (depois desta rodada: **17%**, com a tabela de dano e os termos próprios).
+Quanto já é próprio: `node tools/adamar-rpg.mjs`.
 
-## 1. Termos próprios
+Regra de ouro da revisão de dezembro de 2026: **o que ainda é igual ao GURPS fica igual** e entra na lista do fim deste arquivo, para ser revisado depois. Divergir muito sem testar desbalanceia o jogo.
 
-Na ficha e no criador de um personagem Adamar RPG:
+## Versão 0.2 (revisão de dezembro de 2026)
 
-| GURPS | Adamar RPG |
-|---|---|
-| NH (nível de habilidade) | **Nível** |
-| GdP (golpe de ponta) | **Estocada** |
-| GeB (golpe em balanço) | **Golpe** |
-| RD (resistência a dano) | **Proteção** |
-| PV (pontos de vida) | **Vida** |
-| PF (pontos de fadiga) | **Fôlego** |
+Decisões tiradas da revisão das 59 regras (JSON da página de revisão).
 
-Por quê: nomes em português comum, sem sigla, que qualquer jogador entende e que não são os do GURPS.
-Onde: `data/adamar-rpg/meta.json` → `termos`.
+### Termos e siglas
 
-- [ ] Aprovo os termos
-
-## 2. Atributos: DX e IQ mais baratos
-
-| Atributo | GURPS | Adamar RPG |
+| GURPS | Adamar RPG | Nome por extenso |
 |---|---|---|
-| ST (Força) | 10 por nível | 10 |
-| DX (Destreza) | 20 | **15** |
-| IQ (Inteligência) | 20 | **15** |
-| HT (Vitalidade) | 10 | 10 |
+| ST | **FOR** | Força |
+| DX | **DES** | Destreza |
+| IQ | **INT** | Inteligência |
+| HT | **VIT** | Vitalidade |
+| NH | NH | Nível de Habilidade |
+| RD | **NP** | Nível de Proteção |
+| GdP | **GdE** | golpe de estocada |
+| GeB | GeB | golpe em balanço |
+| PV | PV | Pontos de Vida |
+| PF | PF | Pontos de Fadiga (Fôlego) |
 
-Por quê: num jogo de sobrevivência o personagem precisa ser bom em muita coisa diferente (caçar, costurar, lutar, cozinhar). Com DX e IQ a 20, quase todo ponto vai para eles; a 15, sobra espaço para perícias e o personagem fica mais variado. Força e vigor continuam valendo o mesmo (carregar peso e aguentar frio importam).
-Onde: `data/adamar-rpg/regras.json` → `atributos`.
+Os termos da 0.1 (Nível, Proteção, Estocada, Golpe, Vida, Fôlego) saíram. HT virou VIT para não brigar com PF.
 
-- [ ] Aprovo
+Como funciona: os dados guardam as siglas do GURPS nos campos que a conta usa (`atributo: "DX"`, `base: "gdp"`, ids). Na geração (`tools/gerar-dados.mjs`, `TERMOS_TELA` e `LIMPEZA`) os textos que aparecem na tela (nome, resumo, descrição, exemplos, sigla...) trocam as siglas e perdem as referências ao livro ("ver pág. 283", "do GURPS"). No código, `termo('ST')` devolve a sigla da tela. Onde: `data/adamar-rpg/meta.json` → `termos`.
 
-## 3. Curva de perícias: cada nível custa 2
+### Teste: crítico fixo
 
-| Nível acima do mínimo | GURPS (pontos) | Adamar RPG (pontos) |
+3 ou 4 é sempre sucesso crítico; 17 ou 18 é sempre falha crítica, seja qual for o NH. O 5 e o 6 não viram crítico com NH alto. Onde: `regras.json` → `teste` (`fixo: true`), lido por `avaliarTeste` em `js/gurps-calculo.js`.
+
+### Volta ao GURPS (desfeito da 0.1)
+
+- **DES e INT** voltam a custar 20 por nível.
+- **Curva de perícias** volta à do GURPS (1, 2, 4, 8, +4 por nível). A curva constante de 2 por nível saiu.
+- **Dano por Força:** a fórmula própria foi recalibrada para ficar perto da tabela clássica, sem copiar a tabela: GdE médio = FOR − 7, GeB médio = (FOR − 6) × 0,9, dados = teto((média − 2) ÷ 3,5). De FOR 8 a 18 bate com a tabela de sempre (FOR 10: 1d−2 / 1d; FOR 14: 1d / 2d). Onde: `tools/adamar-rpg-dano.mjs` → `data/adamar-rpg/tabela-dano.json`.
+
+### Aparência
+
+| Nível | Pontos | Reação |
 |---|---|---|
-| mínimo | 1 | 1 |
-| +1 | 2 | 3 |
-| +2 | 4 | 5 |
-| +3 | 8 | 7 |
-| +4 | 12 | 9 |
-| +5 | 16 | 11 |
+| Muito feio | −5 | −2 |
+| Feio | −2 | −1 |
+| Comum | 0 | 0 |
+| Bonito | +2 | +1 |
+| Muito bonito | +5 | +2 |
 
-Por quê: no GURPS subir fica caro rápido (4 por nível); no Adamar RPG é constante (2 por nível). No jogo, a experiência vem de **usar** a perícia; uma curva constante deixa o avanço previsível e sem "muro". Um pouco mais caro no começo, bem mais barato para quem se especializa.
-Onde: `data/adamar-rpg/regras.json` → `custo_pericias`. O criador mostra os pontos certos para cada sistema.
+Fichas antigas com outros níveis são convertidas ao abrir (`aparencia.antigos`).
 
-- [ ] Aprovo
+### Riqueza
 
-## 4. Dano por Força: fórmula própria
-
-Em vez da tabela do livro, uma linha reta:
-
-- **Estocada** (ponta) = (Força − 6) ÷ 2 de dano médio
-- **Golpe** (em arco) = (Força − 4) ÷ 2 de dano médio
-- A média vira dados de seis faces (3,5 por dado) mais um ajuste.
-
-| Força | Estocada | Golpe |
+| Nível | Pontos | Dinheiro inicial |
 |---|---|---|
-| 8 | 1d-2 | 1d-1 |
-| 10 | 1d-1 | 1d |
-| 12 | 1d | 1d+1 |
-| 14 | 1d+1 | 1d+2 |
-| 16 | 1d+2 | 2d-1 |
-| 20 | 2d | 2d+1 |
+| Muito pobre | −5 | ×0,2 |
+| Pobre | −2 | ×0,5 |
+| Normal | 0 | ×1 |
+| Rico | +10 | ×2 |
+| Muito rico | +20 | ×5 |
 
-Por quê: previsível e sem os saltos da tabela; gente forte bate mais, mas ninguém vira máquina de dano. Para mudar, edite as duas constantes em `tools/adamar-rpg-dano.mjs` e rode de novo (gera `data/adamar-rpg/tabela-dano.json`).
+Multimilionário não existe na criação. Riqueza não dá Status de graça. Fichas antigas convertem: falido → muito pobre, batalhador → pobre, confortável → rico, podre de rico → muito rico.
 
-- [ ] Aprovo a fórmula
-- [ ] Quero outros números: estocada base ___, golpe base ___
+### Status: cinco níveis de influência
 
-## 5. Só o que existe em Adamar
+| Nível | Pontos | Quem é |
+|---|---|---|
+| Nem é cidadão | −10 | escravo, foragido, estrangeiro sem papéis |
+| Subemprego | −5 | servo, pária, vive de bicos |
+| Normal | 0 | camponês, artesão, soldado |
+| Influente | +10 | mercador próspero, mestre de ofício, sacerdote de aldeia |
+| Muito influente | +20 | cavaleiro, pequeno senhor, magistrado |
 
-Saem do Adamar RPG só o que o site marca como "não existe em Adamar", que agora é **só tecnologia** acima da Idade Média: **32 perícias, 9 vantagens, 8 desvantagens e 166 itens**. As referências a eles (pré-definidos, efeitos, pré-requisitos, talentos) são podadas sozinhas.
+Ninguém começa como rei ou barão. Onde: `regras.json` → `status.niveis`, lido por `custoStatus`.
 
-O sobrenatural, o mágico e o de criatura (asas, voo, garras, maldições…) **ficam**, marcados como **bloqueado na criação**: existem no mundo, mas um personagem novo não pode começar com eles. Ao longo do jogo podem ser ganhos (magia, transformação, pacto, maldição), combinado com o narrador. Isso vale nos dois sistemas: na criação é erro; numa ficha que já jogou vira só um aviso ("ganho em jogo"). O que está "com o narrador" fica como antes.
+### Nível tecnológico
 
-Por quê: a lista do jogo passa a ser a lista do cenário, e o que é raro não some, só não é de partida. É também a primeira grande diferença de conteúdo em relação ao livro.
-Onde: `"remover_se": { "adamar": "nao" }` em cada lista de `data/adamar-rpg/`. Para salvar um item da regra, é só mudá-lo em `itens` (o que foi mudado de propósito fica).
+NT3 fixo. A desvantagem NT baixo saiu; o criador não deixa mudar o NT.
 
-- [ ] Aprovo
+### Qualidade dos itens
 
-## 6. Perícias novas de sobrevivência
+Cinco níveis: Péssima, Baixa, Normal, Ótima, Excelente. Cada tipo de item tem o seu efeito e multiplicador de preço (`regras.json` → `qualidade_itens`):
 
-| Perícia | Atributo | Dificuldade | O que cobre |
-|---|---|---|---|
-| **Pesca** | Per | Fácil | linha, rede, armadilha, arpão; onde e quando o peixe está |
-| **Acampamento** | IQ | Fácil | fogo, fogueira que dura, abrigo, escolher onde dormir |
-| **Coleta** | Per | Fácil | frutos, raízes, ervas, cogumelos, lenha e gravetos; o que se come e o que é veneno |
+- **Armas:** Péssima ×0,2 e dano −1; Baixa ×0,4; Ótima ×4 e dano +1; Excelente ×20 e dano +2.
+- **Armaduras:** Péssima ×0,25 e NP −1; Baixa ×0,5; Ótima ×3; Excelente ×10 e NP +1.
+- **Equipamento:** Péssima ×0,25 e NH −2; Baixa ×0,5 e NH −1; Ótima ×5 e NH +1; Excelente ×20 e NH +2.
 
-Por quê: são as ações do dia a dia do jogo (§5.3 e §5.6 do design) e hoje ficavam todas dentro de Sobrevivência.
-Onde: `data/adamar-rpg/pericias.json` → `itens`.
+O "+ Item" do modo Jogar também escolhe a qualidade e ajusta o preço sugerido.
 
-- [ ] Aprovo
-- [ ] Quero também: ___
+### Raridade
 
-## 7. Correção que vale para os dois sistemas
+Etiqueta com cor na borda do item: Cotidiano (até 10 coroas), Normal (até 150), Raro (até 1.000), Muito raro (até 5.000), Lendário (acima). Vem do preço; um item pode fixar a sua com `raridade`, e item "com o narrador" é no mínimo raro. Onde: `regras.json` → `raridade`, `raridadeDe` em `js/criador-ficha.js`.
 
-As receitas do jogo usavam isqueiro, cantil e cinturão de ferramentas, que o próprio site marca como "não existe em Adamar". Trocados por **pederneira e isca** (item novo) e **odre**.
+### Traços com "quem ou o quê"
 
-## 8. Status e riqueza moderados
+Patrono, Dependente, Dever, Favor, Inimigos, Aliados, Contatos, Grupo de Contato, Reputação e Hierarquia guardam os níveis do GURPS, mas o jogador escreve quem ou o quê (campo "Quem ou o quê" no criador). Nada grandioso: sem favor de rei ou de deus; níveis altos custam caro.
 
-Na criação, o Status vai de **-2 a +2** (no GURPS vai até +8, "imperador ou rei-deus").
+- **Hierarquia:** 10 pontos por nível, até 3 (Membro reconhecido, Posto de comando pequeno, Oficial local). Lista de instituições genéricas (guarda, exército, templo, guildas, cavalaria, administração, companhia de mercenários, estudiosos) ou "outra", escrita pelo jogador.
+- **Patrono:** pessoa influente da região (10), organização da cidade ou da região (15), grande organização do reino (25), vezes a frequência.
+- **Reputação:** +1 (5) ou +2 (10); alcance cidade ou grupo ×1, reino ×2. Reputação ruim espelha: −5 ou −10.
+- **Inimigos:** os níveis do GURPS sem a opção de −40.
 
-| Status | Quem é |
-|---|---|
-| -2 | escravo ou indigente |
-| -1 | servo da gleba, pária |
-| 0 | homem livre: camponês, artesão, soldado |
-| +1 | mercador próspero, mestre de ofício, sargento, sacerdote de aldeia |
-| +2 | cavaleiro, pequeno senhor de terras, magistrado |
+### Rolar perícia
 
-Por quê: personagem de partida é gente comum ou da pequena nobreza; barões, condes e reis entram pela história, não pela ficha. O custo continua 5 pontos por nível.
-Onde: `data/adamar-rpg/regras.json` → `status`. Ficha antiga com status maior continua valendo e aparece no criador como "fora da faixa de criação".
+No modo Jogar e na seção Perícias da ficha, "Rolar perícia" abre uma busca: digitar a perícia que o narrador pediu e rolar. Com treino usa o NH da ficha; sem treino, o melhor caminho (atributo ou perícia parecida); se não dá para tentar, avisa.
 
-A **Riqueza** segue a mesma ideia: na criação vai de Falido a **Muito Rico**; Podre de Rico e Multimilionário ficam fora (no GURPS continuam). Onde: `regras.json` → `riqueza.criacao_ate` e `riqueza.multimilionario_na_criacao`.
+### Talentos
 
-- [ ] Aprovo
+Ficam como no GURPS.
 
-## O que ainda é igual ao GURPS (próximas rodadas)
+## Versão 0.1 (o que continua valendo)
 
-- Os valores das vantagens e desvantagens que ficaram (custos e níveis).
-- A lista de perícias que ficou (nomes, dificuldades, pré-definidos).
-- Os números das armas e armaduras (dano, alcance, proteção, peso).
-- As fórmulas das características secundárias (Vida, Fôlego, Velocidade, Deslocamento) e a carga.
-- Os modificadores dos locais de acerto e a tabela de manobras.
+- **Só o que existe em Adamar:** saem do sistema as perícias, vantagens, desvantagens e itens de tecnologia acima da Idade Média (`"remover_se": { "adamar": "nao" }`). O sobrenatural fica, marcado como bloqueado na criação.
+- **Perícias novas de sobrevivência:** Pesca (Per/Fácil), Acampamento (INT/Fácil), Coleta (Per/Fácil).
+- **Receitas sem tecnologia de fora:** pederneira e isca, odre.
 
-Sugestão de ordem: armas e armaduras (o combate do jogo depende delas) → secundárias e carga → vantagens e desvantagens.
+## Igual ao GURPS, revisar depois
+
+Tudo abaixo está igual ao GURPS de propósito. Mexer só depois de jogar e ver o que pesa.
+
+- Margem de sucesso e disputas.
+- Faixas dos atributos (o que é fraco, comum, excepcional).
+- Todas as características secundárias: PV, Vontade, Percepção, PF, Velocidade Básica, Deslocamento, Esquiva, Base de Carga e níveis de carga.
+- Curva de custo das perícias, dificuldades, pré-definidos (sem treino) e aprender usando.
+- Iniciativa (ordem pela Velocidade Básica).
+- Ferimentos, choque, ferimento grave e locais de acerto.
+- Defesas (Esquiva, Aparar, Bloqueio) e os ajustes delas.
+- As 13 manobras.
+- Pontos iniciais e limite de desvantagens.
+- Idiomas e alfabetização.
+- Familiaridade cultural: hoje não se usa. Quando entrar, as culturas vão ser por era, começando pela era comum da Lua Negra.
+- Autocontrole das desvantagens mentais.
+- Aliados, Contatos e Grupo de Contato (só ganharam o "quem").
+- Catálogo de testes.
+- Custos e níveis das vantagens e desvantagens que ficaram.
+- Números das armas e armaduras (dano, alcance, NP, peso).

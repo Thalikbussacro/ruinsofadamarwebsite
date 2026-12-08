@@ -36,6 +36,8 @@
     return l;
   })();
   function termo(t) { return (G.termos && G.termos[t]) || t; }
+  // "DX+1" vira "DES+1" (a conta guarda a sigla antiga; a tela mostra a do sistema)
+  function relativoTela(s) { return s ? String(s).replace(/^(ST|DX|IQ|HT)/, termo) : s; }
   var TALENTO_TRACO = 'talento'; // Talentos têm lista própria (regras.json)
   var TIPOS = { mental: 'Mental', fisica: 'Física', social: 'Social', exotica: 'Exótica', sobrenatural: 'Sobrenatural' };
   var GRUPOS = {
@@ -342,7 +344,7 @@
     var atr = el('button', 'fv-atributos');
     atr.type = 'button';
     atr.title = 'Mudar atributos';
-    [['ST', v.st], ['DX', v.dx], ['IQ', v.iq], ['HT', v.ht], [termo('PV'), v.pv], ['Vont', v.vontade], ['Per', v.per], [termo('PF'), v.pf]].forEach(function (x) {
+    [[termo('ST'), v.st], [termo('DX'), v.dx], [termo('IQ'), v.iq], [termo('HT'), v.ht], [termo('PV'), v.pv], ['Vont', v.vontade], ['Per', v.per], [termo('PF'), v.pf]].forEach(function (x) {
       var c = el('span', 'fv-atr');
       c.appendChild(el('small', null, x[0]));
       c.appendChild(el('strong', null, String(x[1])));
@@ -623,7 +625,7 @@
     if (dicaSistema) dicaSistema.textContent = window.Sistemas.LISTA.filter(function (x) { return x.id === SISTEMA; })[0].resumo;
   }
   var seloSistema = document.getElementById('lado-sistema');
-  if (seloSistema) seloSistema.textContent = G.nome_sistema || 'GURPS';
+  if (seloSistema) seloSistema.textContent = G.nome_sistema || 'Adamar RPG';
   var camposTexto = Array.prototype.slice.call(document.querySelectorAll('[data-campo]'));
   camposTexto.forEach(function (c) {
     c.addEventListener('input', function () { ficha[c.getAttribute('data-campo')] = c.value; mudou(); });
@@ -736,7 +738,10 @@
   }));
   var niveisStatus = [];
   for (var st = R.status.minimo; st <= R.status.maximo; st++) {
-    niveisStatus.push([String(st), sinal(st) + (R.status.exemplos[String(st)] ? ': ' + R.status.exemplos[String(st)] : '') + ' (' + sinal(calc.custoStatus(st)) + ')']);
+    // níveis com nome (Adamar RPG): "Influente (+10)"; senão, o número com o exemplo
+    var nomeado = (R.status.niveis || []).filter(function (n) { return n.valor === st; })[0];
+    niveisStatus.push([String(st), nomeado ? nomeado.nome + ' (' + sinal(nomeado.custo) + ')'
+      : sinal(st) + (R.status.exemplos[String(st)] ? ': ' + R.status.exemplos[String(st)] : '') + ' (' + sinal(calc.custoStatus(st)) + ')']);
   }
   preencher(socStatus, niveisStatus);
   // o sistema pode limitar a riqueza de partida (Adamar RPG: até Muito Rico, sem Multimilionário)
@@ -785,7 +790,8 @@
     var ap = porId(R.aparencia.niveis, so.aparencia);
     document.getElementById('c-info-aparencia').textContent = custoTexto(calc.custoAparencia(so.aparencia)) + ' · reação ' + (ap ? ap.reacao : '');
     var gratis = calc.statusPorRiqueza(so.riqueza, so.multimilionario);
-    document.getElementById('c-info-status').textContent = custoTexto(calc.custoStatus(so.status)) + (gratis ? ' · +' + gratis + ' grátis pela riqueza' : '');
+    var nivelSt = (R.status.niveis || []).filter(function (n) { return n.valor === so.status; })[0];
+    document.getElementById('c-info-status').textContent = custoTexto(calc.custoStatus(so.status)) + (gratis ? ' · +' + gratis + ' grátis pela riqueza' : '') + (nivelSt && nivelSt.resumo ? ' · ' + nivelSt.resumo : '');
     document.getElementById('c-info-riqueza').textContent = custoTexto(calc.custoRiqueza(so.riqueza, so.multimilionario)) + ' · ' + moeda(r.recursos);
     document.getElementById('c-info-alfabetizacao').textContent = custoTexto(calc.custoAlfabetizacao(so.alfabetizacao)) +
       (so.alfabetizacao !== 'alfabetizado' && so.analfabetismoRegra ? ' · fora do limite' : '');
@@ -945,7 +951,7 @@
       lista.textContent = '';
       achados.forEach(function (it) {
         var jaTem = opcoes.jaTem(it);
-        var li = el('li', 'app-cat-item' + (jaTem ? ' ja-tem' : ''));
+        var li = el('li', 'app-cat-item' + (jaTem ? ' ja-tem' : '') + (opcoes.classe ? ' ' + (opcoes.classe(it) || '') : ''));
         var texto = el('button', 'app-cat-texto');
         texto.type = 'button';
         texto.setAttribute('aria-haspopup', 'dialog');
@@ -1045,8 +1051,7 @@
   var ORDENS_TRACO = [
     ['nome', 'nome', function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); }],
     ['custo', 'custo menor', comparaCusto(1)],
-    ['custo-desc', 'custo maior', comparaCusto(-1)],
-    ['pagina', 'página do livro', function (a, b) { return a.ref.pagina - b.ref.pagina; }]
+    ['custo-desc', 'custo maior', comparaCusto(-1)]
   ];
 
   // ---------- 4 e 5. vantagens e desvantagens ----------
@@ -1122,7 +1127,7 @@
     }
     var nota = el('input');
     nota.value = sel.nota || '';
-    nota.placeholder = 'ex.: de quê, de quem';
+    nota.placeholder = (sel && QUEM_TRACO[sel.id]) || 'ex.: de quê, de quem';
     nota.maxLength = 120;
     nota.addEventListener('input', function () { sel.nota = nota.value; mudou(); });
     campos.appendChild(campoRotulado('Detalhe', nota));
@@ -1207,6 +1212,20 @@
     return g;
   }
 
+  // traços que pedem "quem ou o quê": o jogador escreve, em vez de ficar só com o nível
+  var QUEM_TRACO = {
+    patronos: 'quem protege (ex.: Mestre Aldren, da guilda dos ferreiros)',
+    dependentes: 'quem depende do personagem (ex.: a irmã mais nova)',
+    dever: 'a quem ou a quê (ex.: Guarda da cidade de Roestia)',
+    inimigos: 'quem persegue (ex.: o bando do Corvo)',
+    favor: 'quem deve o favor e por quê',
+    aliados: 'quem é o aliado',
+    contatos: 'quem é e onde está (ex.: estalajadeiro do porto)',
+    'grupo-de-contato': 'que grupo (ex.: contrabandistas do cais)',
+    reputacao: 'por quê e entre quem (ex.: herói da vila de Pedrafria)',
+    'reputacao-ruim': 'por quê e entre quem (ex.: ladrão, na guilda dos mercadores)',
+    hierarquia: 'instituição e posto (ex.: sargento da Guarda)'
+  };
   function configurarTraco(t, aoConfirmar) {
     var c = t.custo_estruturado || {};
     var negativo = ehNegativo(t);
@@ -1244,11 +1263,18 @@
         menos.type = mais.type = 'button';
         menos.setAttribute('aria-label', 'Diminuir nível');
         mais.setAttribute('aria-label', 'Aumentar nível');
-        function mostrar() { valor.textContent = String(e.nivel); menos.disabled = e.nivel <= 1; mais.disabled = e.nivel >= max; atualizar(); }
+        var postoTxt = el('p', 'config-dica');
+        function mostrar() {
+          valor.textContent = String(e.nivel); menos.disabled = e.nivel <= 1; mais.disabled = e.nivel >= max;
+          var posto = t.id === 'hierarquia' && R.hierarquia && (R.hierarquia.postos || []).filter(function (x) { return x.nivel === e.nivel; })[0];
+          postoTxt.textContent = posto ? posto.nome + ': ' + posto.exemplo + '.' : '';
+          atualizar();
+        }
         menos.addEventListener('click', function () { e.nivel = Math.max(1, e.nivel - 1); mostrar(); });
         mais.addEventListener('click', function () { e.nivel = Math.min(max, e.nivel + 1); mostrar(); });
         passo.appendChild(menos); passo.appendChild(valor); passo.appendChild(mais);
         corpo.appendChild(passo);
+        corpo.appendChild(postoTxt);
         if (c.rotulo_nivel) corpo.appendChild(el('p', 'config-dica', 'Cada nível: ' + c.rotulo_nivel + '.'));
         setTimeout(mostrar, 0);
       } else if (c.tipo === 'faixa') {
@@ -1272,7 +1298,7 @@
           e.valor = v == null ? null : v;
           atualizar();
         };
-        corpo.appendChild(el('p', 'config-dica', 'Escolha cada fator: o custo sai pela fórmula do livro (pág. ' + (fo.ref ? fo.ref.pagina : t.ref.pagina) + '). Combine os detalhes com o narrador.'));
+        corpo.appendChild(el('p', 'config-dica', 'Escolher cada fator: o custo sai pela regra. Os detalhes se combinam com o narrador.'));
         fo.entradas.forEach(function (ent) {
           var titulo = (ent.descricao ? ent.descricao.charAt(0).toUpperCase() + ent.descricao.slice(1) : ent.id.charAt(0).toUpperCase() + ent.id.slice(1).replace(/_/g, ' '));
           if (ent.tipo === 'booleano') {
@@ -1354,11 +1380,25 @@
           return { titulo: n.numero + ' — ' + n.rotulo, valor: '×' + num(n.multiplicador) };
         }), niveis.map(function (n) { return n.numero; }).indexOf(R.autocontrole.padrao), function (k) { e.autocontrole = niveis[k].numero; atualizar(); }));
       }
-      corpo.appendChild(el('h3', null, 'Detalhe (opcional)'));
+      var quem = QUEM_TRACO[t.id];
+      corpo.appendChild(el('h3', null, quem ? 'Quem ou o quê' : 'Detalhe (opcional)'));
       var nota = el('input', 'config-texto');
-      nota.placeholder = 'ex.: de quê, de quem, como se manifesta';
+      nota.placeholder = quem || 'ex.: de quê, de quem, como se manifesta';
       nota.maxLength = 120;
       nota.addEventListener('input', function () { sel.nota = nota.value; });
+      // hierarquia: escolher a instituição numa lista (ou "outra" e escrever)
+      var insts = t.id === 'hierarquia' && R.hierarquia && R.hierarquia.instituicoes;
+      if (insts) {
+        var selInst = selectCom([['', 'Escolher a instituição…']].concat(insts.map(function (x) { return [x.id, x.nome]; })), '', 'Instituição');
+        selInst.className = 'config-texto';
+        selInst.addEventListener('change', function () {
+          var x = insts.filter(function (y) { return y.id === selInst.value; })[0];
+          if (!x || x.id === 'outra') { nota.value = ''; sel.nota = ''; nota.focus(); return; }
+          nota.value = x.nome.replace(/ \(.*\)$/, '');
+          sel.nota = nota.value;
+        });
+        corpo.appendChild(selInst);
+      }
       corpo.appendChild(nota);
     }, custoAgora, function () { aoConfirmar(sel); }, null, t);
   }
@@ -1371,7 +1411,7 @@
       var mapa = { DX: 'dx', IQ: 'iq', HT: 'ht', Per: 'per', Vontade: 'vontade' };
       return 'Custa ' + sel.pontos + (sel.pontos === 1 ? ' ponto' : ' pontos') + (rel == null ? '' : ' · ' + termo('NH') + ' ' + (base[mapa[p.atributo]] + rel) + ' (antes de bônus)');
     }
-    abrirJanela(p.nome, p.icone, p.resumo + ' ' + p.atributo + '/' + p.dificuldade + '.', function (corpo, atualizar) {
+    abrirJanela(p.nome, p.icone, p.resumo + ' ' + termo(p.atributo) + '/' + p.dificuldade + '.', function (corpo, atualizar) {
       var lista = (p.especializacoes || []).filter(function (x) { return x.adamar !== 'nao'; });
       corpo.appendChild(el('h3', null, 'Qual especialização?'));
       if (lista.length && !p.livre_escolha) {
@@ -1667,7 +1707,7 @@
       var icP = window.iconeSvg && window.iconeSvg(p.icone, 'icone-item');
       if (icP) topo.appendChild(icP);
       topo.appendChild(nomeComDetalhes(p));
-      topo.appendChild(el('span', 'app-item-cat', p.atributo + '/' + p.dificuldade));
+      topo.appendChild(el('span', 'app-item-cat', termo(p.atributo) + '/' + p.dificuldade));
       if (p.adamar === 'narrador') { var m = el('span', 'marca-narrador', '◆'); m.title = 'Com o narrador'; topo.appendChild(m); }
       // pontos na mesma linha do nome: é o que mais se mexe
       var pts = selectCom(PONTOS_PERICIA.map(function (v) { return [v, v + ' pt' + (v === 1 ? '' : 's')]; }), sel.pontos || 1, 'Pontos em ' + p.nome);
@@ -1704,7 +1744,7 @@
       infosPericia.push(function (r) {
         var item = r.pericias[i];
         if (!item) return;
-        nh.textContent = termo('NH') + ' ' + (item.nh == null ? '—' : item.nh + ' · ' + item.nivel_relativo);
+        nh.textContent = termo('NH') + ' ' + (item.nh == null ? '—' : item.nh + ' · ' + relativoTela(item.nivel_relativo));
         nh.title = item.nh == null ? '' : p.atributo + (item.relativo ? sinal(item.relativo) : '') + (item.bonus.length ? ' com bônus' : '');
         Efeitos.desenharEfeitos(bonus, item.bonus.map(function (b) {
           return { tipo: 'aplicado', texto: sinal(b.valor) + ' de ' + b.origem };
@@ -1724,15 +1764,15 @@
     infosPericia.forEach(function (f) { f(r); });
     document.getElementById('c-pericias-conta').textContent = ficha.pericias.length + (ficha.pericias.length === 1 ? ' perícia · ' : ' perícias · ') + 'custam ' + r.custos.pericias;
   });
-  var ATRIBUTOS_PERICIA = [['DX', 'DX'], ['IQ', 'IQ'], ['HT', 'HT'], ['Per', 'Percepção'], ['Vontade', 'Vontade']];
+  var ATRIBUTOS_PERICIA = [['DX', termo('DX')], ['IQ', termo('IQ')], ['HT', termo('HT')], ['Per', 'Percepção'], ['Vontade', 'Vontade']];
   var catalogoPericias = criarCatalogo(document.getElementById('c-pericias-catalogo'), {
     itens: function () { return G.pericias.filter(function (p) { return p.adamar !== 'nao'; }); },
     texto: function (p) { return p.nome + ' ' + p.resumo; },
     selo: function (p) {
       var naFicha = !p.especializacao && ultimo && ultimo.pericias ? ultimo.pericias.filter(function (x) { return x.pericia && x.pericia.id === p.id; })[0] : null;
-      if (naFicha && naFicha.nh != null) return p.atributo + '/' + p.dificuldade + ' · ' + termo('NH') + ' ' + naFicha.nh;
+      if (naFicha && naFicha.nh != null) return termo(p.atributo) + '/' + p.dificuldade + ' · ' + termo('NH') + ' ' + naFicha.nh;
       var st = ultimo && ultimo.combate ? ultimo.combate.sem_treino(p) : null;
-      return p.atributo + '/' + p.dificuldade + (st != null ? ' · sem treino ' + st : '');
+      return termo(p.atributo) + '/' + p.dificuldade + (st != null ? ' · sem treino ' + st : '');
     },
     filtros: [
       { rotulo: 'Atributo', opcoes: ATRIBUTOS_PERICIA, testa: function (p, v) { return p.atributo === v; } },
@@ -1853,7 +1893,8 @@
   var catalogoEquip = criarCatalogo(document.getElementById('c-equipamento-catalogo'), {
     itens: function () { return (G.equipamento || []).filter(function (i) { return i.adamar !== 'nao'; }); },
     texto: function (i) { return i.nome + ' ' + (i.subcategoria || '') + ' ' + (i.resumo || ''); },
-    selo: function (i) { return textoPreco(i) + (i.peso ? ' · ' + num(i.peso.kg) + ' kg' : ''); },
+    selo: function (i) { var rr = criador.raridadeDe(i); return (rr ? rr.nome + ' · ' : '') + textoPreco(i) + (i.peso ? ' · ' + num(i.peso.kg) + ' kg' : ''); },
+    classe: function (i) { var rr = criador.raridadeDe(i); return rr ? 'rar rar-' + rr.id : ''; },
     filtros: [
       { rotulo: 'Tipo', opcoes: Object.keys(CATEGORIAS_EQUIP).map(function (k) { return [k, CATEGORIAS_EQUIP[k]]; }), testa: function (i, v) { return i.categoria === v; } },
       {

@@ -3266,3 +3266,19 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 }
 .fx-conteudo { padding-bottom: max(6rem, calc(var(--alt-rolagens, 0px) + 2rem)); }
 @media (max-width: 899px) { .fx-conteudo { padding-bottom: max(7rem, calc(var(--alt-rolagens, 0px) + 2rem)); } }
+
+/* raridade dos itens (Adamar RPG): cor de borda, do cotidiano ao lendário */
+.rar { --rar: transparent; }
+.rar-cotidiano { --rar: #8a8478; }
+.rar-normal { --rar: #5fa05a; }
+.rar-raro { --rar: #4f8fd6; }
+.rar-muito-raro { --rar: #a66ad8; }
+.rar-lendario { --rar: #e0a83c; }
+.app-cat-item.rar, .fx-pegar-item.rar { border-left: 3px solid var(--rar); }
+.fx-nome-item.rar { padding-left: 0.35rem; border-left: 3px solid var(--rar); }
+.rar-lendario.app-cat-item, .rar-lendario.fx-pegar-item { box-shadow: inset 6px 0 10px -6px var(--rar); }
+.fx-rolar-pericia { flex: 0 0 auto; padding: 0.4rem 0.8rem; }
+.ficha-bloco > .fx-rolar-pericia { margin: 0 0 0.6rem; }
+.fx-rolar-nh { flex: none; min-width: 2rem; font-family: var(--f-titulo); font-size: 1.1rem; text-align: right; color: var(--ouro-claro); }
+.fx-pegar-item[disabled] { opacity: 0.55; cursor: default; }
+.fx-pegar-item .fx-via { display: block; }

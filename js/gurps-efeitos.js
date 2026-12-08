@@ -4,10 +4,10 @@
 (function (root) {
   var ETIQUETAS = { aplicado: 'Aplicado', sempre: 'Sempre', condicional: 'Condicional', regra: 'Regra' };
   var NOMES = {
-    st: 'ST', dx: 'DX', iq: 'IQ', ht: 'HT',
+    st: 'FOR', dx: 'DES', iq: 'INT', ht: 'VIT',
     pv: 'PV', pf: 'PF', per: 'Percepção', vontade: 'Vontade', velocidade: 'Velocidade', deslocamento: 'Deslocamento',
     esquiva: 'Esquiva', aparar: 'Aparar', bloqueio: 'Bloqueio', todas: 'todas as defesas',
-    gdp: 'dano GdP', geb: 'dano GeB', todos: 'dano'
+    gdp: 'dano GdE', geb: 'dano GeB', todos: 'dano'
   };
 
   function sinal(v) { return v > 0 ? '+' + v : String(v); }

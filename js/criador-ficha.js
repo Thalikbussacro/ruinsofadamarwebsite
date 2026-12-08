@@ -160,7 +160,7 @@
     }
 
     function nhParaUso(uso, valores, nhTreinado) {
-      if (uso.tipo === 'atributo') return valores[uso.atributo] != null ? { nh: valores[uso.atributo] + (uso.mod || 0), como: uso.atributo.toUpperCase() + (uso.mod ? (uso.mod > 0 ? '+' : '') + uso.mod : '') } : null;
+      if (uso.tipo === 'atributo') return valores[uso.atributo] != null ? { nh: valores[uso.atributo] + (uso.mod || 0), como: ((G.termos || {})[uso.atributo.toUpperCase()] || uso.atributo.toUpperCase()) + (uso.mod ? (uso.mod > 0 ? '+' : '') + uso.mod : '') } : null;
       if (uso.tipo !== 'pericia') return null;
       var p = PERICIA[uso.id];
       if (!p) return null;
@@ -179,6 +179,20 @@
       var tabela = (R.qualidade_itens || {})[classeDoItem(it)] || [];
       var n = sel.qualidade || 0;
       return tabela.filter(function (q) { return q.nivel === n; })[0] || { nivel: 0, nome: 'Normal', preco: 1 };
+    }
+    // raridade (etiqueta, Adamar RPG): a do próprio item ou pela faixa de preço unitário; null se o sistema não usa
+    function raridadeDe(it) {
+      var RR = R.raridade;
+      if (!RR || !RR.niveis || !it) return null;
+      if (it.raridade) return RR.niveis.filter(function (n) { return n.id === it.raridade; })[0] || null;
+      var p = it.preco && it.preco.valor != null ? it.preco.valor : 0;
+      var nivel = RR.niveis.filter(function (n) { return n.ate == null || p <= n.ate; })[0] || RR.niveis[RR.niveis.length - 1];
+      // item que só entra com o narrador é pelo menos raro
+      if (it.adamar === 'narrador') {
+        var ordem = RR.niveis.map(function (n) { return n.id; });
+        if (ordem.indexOf(nivel.id) < ordem.indexOf('raro')) nivel = RR.niveis[ordem.indexOf('raro')] || nivel;
+      }
+      return nivel;
     }
     // arma, armadura, escudo e recipientes (mochila, bolsa, aljava) entram no corpo; o resto vai levado
     function localPadrao(it) { return classeDoItem(it) === 'equipamento' && !(it && RECIPIENTE.test(it.nome)) ? 'levado' : 'equipado'; }
@@ -339,7 +353,7 @@
       if (d.base) {
         var b = basico && basico[d.base];
         var soma = b ? calc.somarDano(b, d.mod) : null;
-        return (soma || (d.base === 'gdp' ? 'GdP' : 'GeB') + (d.mod ? (d.mod > 0 ? '+' : '') + d.mod : '')) + div + ' ' + tipo;
+        return (soma || (d.base === 'gdp' ? ((G.termos || {}).GdP || 'GdP') : ((G.termos || {}).GeB || 'GeB')) + (d.mod ? (d.mod > 0 ? '+' : '') + d.mod : '')) + div + ' ' + tipo;
       }
       if (d.dados != null) return d.dados + 'd' + (d.mod ? (d.mod > 0 ? '+' : '') + d.mod : '') + div + ' ' + tipo;
       return d.texto || '—';
@@ -380,7 +394,8 @@
         if (it.protecao) {
           String(it.protecao.local || '').split(/,\s*/).filter(Boolean).forEach(function (l) {
             var atual = protecao[l] || { rd: 0, itens: [] };
-            atual.rd += it.protecao.rd || 0;
+            // qualidade da armadura pode somar ou tirar NP (Adamar RPG: Péssima −1, Excelente +1)
+            atual.rd += Math.max(0, (it.protecao.rd || 0) + (qualidadeDe(sel, it).np || 0));
             if (it.protecao.so_frente) atual.so_frente = true;
             if (it.protecao.flexivel) atual.flexivel = true;
             atual.itens.push(it.nome + ' (' + it.protecao.texto + ')');
@@ -721,7 +736,7 @@
       L.push('');
       L.push('Pontos: começou com ' + ficha.orcamento + (r.pontos_ganhos ? ' (+' + r.pontos_ganhos + ' ganhos em jogo)' : '') + ', gastou ' + r.pontos_gastos + ', recebeu ' + r.pontos_devolvidos + ' de desvantagens · ' +
         (r.restante >= 0 ? 'guardados ' + r.restante : 'saldo negativo ' + r.restante));
-      L.push('ST ' + v.st + ' · DX ' + v.dx + ' · IQ ' + v.iq + ' · HT ' + v.ht);
+      L.push(((G.termos || {}).ST || 'ST') + ' ' + v.st + ' · ' + ((G.termos || {}).DX || 'DX') + ' ' + v.dx + ' · ' + ((G.termos || {}).IQ || 'IQ') + ' ' + v.iq + ' · ' + ((G.termos || {}).HT || 'HT') + ' ' + v.ht);
       L.push('PV ' + v.pv + ' · Vontade ' + v.vontade + ' · Per ' + v.per + ' · PF ' + v.pf + ' · Velocidade ' + num(v.velocidade) + ' · Deslocamento ' + v.deslocamento);
       var so = ficha.social;
       var ap = R.aparencia.niveis.filter(function (n) { return n.id === so.aparencia; })[0];
@@ -748,12 +763,12 @@
       var cb = r.combate;
       if (cb) {
         L.push('');
-        L.push('*Combate:* dano básico GdP ' + (cb.dano_basico ? cb.dano_basico.gdp : '—') + ', GeB ' + (cb.dano_basico ? cb.dano_basico.geb : '—') +
+        L.push('*Combate:* dano básico ' + ((G.termos || {}).GdP || 'GdP') + ' ' + (cb.dano_basico ? cb.dano_basico.gdp : '—') + ', GeB ' + (cb.dano_basico ? cb.dano_basico.geb : '—') +
           ' · Esquiva ' + cb.defesas.esquiva + (cb.defesas.aparar != null ? ' · Aparar ' + cb.defesas.aparar : '') +
           (cb.defesas.bloqueio != null ? ' · Bloqueio ' + cb.defesas.bloqueio : '') + ' · carga ' + cb.carga.nome + ' (' + num(cb.peso_total) + ' kg, deslocamento ' + cb.carga.deslocamento + ')');
         cb.armas.forEach(function (a) { L.push('- ' + a.nome + ': ' + a.dano + ', NH ' + (a.nh == null ? '—' : a.nh) + (a.aparar != null ? ', aparar ' + a.aparar : '') + ', alcance ' + a.alcance); });
         var locais = Object.keys(cb.protecao);
-        if (locais.length) L.push('RD: ' + locais.map(function (l) { return l + ' ' + cb.protecao[l].rd + (cb.protecao[l].so_frente ? ' (só frente)' : ''); }).join(', '));
+        if (locais.length) L.push(((G.termos || {}).RD || 'RD') + ': ' + locais.map(function (l) { return l + ' ' + cb.protecao[l].rd + (cb.protecao[l].so_frente ? ' (só frente)' : ''); }).join(', '));
       }
       var eq = ficha.equipamento.map(function (e) {
         var it = ITEM[e.id];
@@ -781,7 +796,7 @@
       return L.join('\n');
     }
 
-    // Estado "em jogo": PV e PF atuais e o que eles causam (Módulo Básico, págs. 327–328).
+    // Estado "em jogo": PV e PF atuais e o que eles causam .
     // Os efeitos de ferimento e de fadiga se acumulam.
     function estadoEmJogo(ficha, r) {
       var v = r.valores, j = ficha.em_jogo || {};
@@ -838,6 +853,16 @@
         else f[k] = obj[k];
       });
       normalizarEquipamento(f.equipamento);
+      // aparência e riqueza com nomes de outra versão das regras: vão para o nível equivalente deste sistema
+      ['aparencia', 'riqueza'].forEach(function (k) {
+        var regra = R[k];
+        if (!regra || !regra.niveis) return;
+        var ids = regra.niveis.map(function (n) { return n.id; });
+        if (ids.indexOf(f.social[k]) !== -1) return;
+        var novo = (regra.antigos || {})[f.social[k]];
+        f.social[k] = ids.indexOf(novo) !== -1 ? novo : (k === 'aparencia' ? 'comum' : 'medio');
+        if (k === 'riqueza') f.social.multimilionario = 0;
+      });
       f.versao = 1;
       return f;
     }
@@ -861,6 +886,7 @@
       lugaresPossiveis: function (id) { return lugaresPossiveis(ITEM[id]); },
       LUGARES: LUGARES,
       qualidadeDe: qualidadeDe,
+      raridadeDe: raridadeDe,
       item: function (id) { return ITEM[id] || null; },
       classeDoItem: function (id) { return classeDoItem(ITEM[id]); },
       textoFicha: textoFicha,

@@ -99,8 +99,8 @@
     if (pers.nh[periciaId]) return { nh: pers.nh[periciaId].nh, como: 'treinado', esp: pers.nh[periciaId].esp };
     var p = porId(pers.G.pericias, periciaId);
     if (!p) return { nh: null, como: 'fora do sistema' };
-    var st = pers.r.combate.sem_treino(p);
-    return st == null ? { nh: null, como: 'não pode' } : { nh: st, como: 'sem treino' };
+    var st = pers.r.combate.sem_treino_como(p);
+    return st == null ? { nh: null, como: 'não pode' } : { nh: st.nh, como: 'sem treino', via: viaTexto(st.via) };
   }
   function desenharGrupo() {
     var box = document.getElementById('m-lista-grupo');
@@ -145,7 +145,10 @@
   soAdamar.addEventListener('click', function () { alternar(soAdamar); });
   soSemTreino.addEventListener('click', function () { alternar(soSemTreino); });
   buscaP.addEventListener('input', function () { desenharPericias(); });
+  // "pela DX−4" ou "pela Espada de Lâmina Larga−4"
+  function viaTexto(c) { return UI.caminhoTexto ? UI.caminhoTexto(c) : ''; }
   function textoSemTreino(p) {
+    if (UI.semTreinoTexto) return UI.semTreinoTexto(p);
     var cs = (p.predefinidos || {}).caminhos || [];
     if (!cs.length) return null;
     return cs.map(function (c) {
@@ -178,7 +181,7 @@
     nhsDoGrupo(periciaId).forEach(function (x) {
       var li = el('li', 'nh-' + (x.como === 'treinado' ? 'treinado' : x.nh == null ? 'nao' : 'sem-treino'));
       li.appendChild(el('span', 'mestre-nh-nome', x.nome + (x.esp ? ' (' + x.esp + ')' : '')));
-      li.appendChild(el('span', 'mestre-nh-valor', x.nh == null ? x.como : x.nh + (x.como === 'sem treino' ? ' sem treino' : '')));
+      li.appendChild(el('span', 'mestre-nh-valor', x.nh == null ? x.como : x.nh + (x.como === 'sem treino' ? ' sem treino' + (x.via ? ' (' + x.via + ')' : '') : '')));
       ul.appendChild(li);
     });
     return ul;

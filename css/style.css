@@ -3166,3 +3166,11 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
   .mestre-numeros-ver { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .mestre-numeros { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 }
+.fx-sem-treino-busca { margin-top: 0.8rem; }
+.fx-sem-treino-busca[hidden] { display: none; }
+.fx-via { display: block; flex-basis: 100%; margin-left: 1.9rem; font-size: 0.88rem; font-style: italic; color: var(--osso-fosco); }
+.fx-nao-pode { color: var(--osso-fosco); }
+.sem-treino .fx-nome-item { flex-wrap: wrap; }
+.fx-sem-treino-busca .cofre-lista li { justify-content: space-between; gap: 0.6rem; padding: 0.2rem 0; border-bottom: 1px dotted var(--ouro-fio); }
+.fx-sem-treino-busca .cofre-item-valor { flex: none; font-size: 1.15rem; }
+.ficha-largo table[hidden] { display: none; }

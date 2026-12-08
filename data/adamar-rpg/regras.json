@@ -72,5 +72,9 @@
       "1": "mercador próspero, mestre de ofício, sargento, sacerdote de aldeia",
       "2": "cavaleiro, pequeno senhor de terras, magistrado"
     }
+  },
+  "riqueza": {
+    "criacao_ate": "muito-rico",
+    "multimilionario_na_criacao": false
   }
 }

@@ -739,8 +739,11 @@
     niveisStatus.push([String(st), sinal(st) + (R.status.exemplos[String(st)] ? ': ' + R.status.exemplos[String(st)] : '') + ' (' + sinal(calc.custoStatus(st)) + ')']);
   }
   preencher(socStatus, niveisStatus);
-  preencher(socRiqueza, R.riqueza.niveis.map(function (n) { return [n.id, n.nome + ' (' + sinal(n.custo) + ')']; })
-    .concat([1, 2, 3].map(function (m) { return ['multi-' + m, 'Multimilionário ' + m + ' (' + sinal(calc.custoRiqueza('podre-de-rico', m)) + ')']; })));
+  // o sistema pode limitar a riqueza de partida (Adamar RPG: até Muito Rico, sem Multimilionário)
+  var ateRiqueza = R.riqueza.criacao_ate ? R.riqueza.niveis.map(function (n) { return n.id; }).indexOf(R.riqueza.criacao_ate) : -1;
+  var niveisRiqueza = ateRiqueza >= 0 ? R.riqueza.niveis.slice(0, ateRiqueza + 1) : R.riqueza.niveis;
+  preencher(socRiqueza, niveisRiqueza.map(function (n) { return [n.id, n.nome + ' (' + sinal(n.custo) + ')']; })
+    .concat(R.riqueza.multimilionario_na_criacao === false ? [] : [1, 2, 3].map(function (m) { return ['multi-' + m, 'Multimilionário ' + m + ' (' + sinal(calc.custoRiqueza('podre-de-rico', m)) + ')']; })));
   preencher(socAlf, R.idiomas.alfabetizacao_materna.map(function (n) { return [n.id, n.nome + ' (' + sinal(n.custo) + ')']; }));
   function mostrarSocial() {
     var so = ficha.social;
@@ -752,7 +755,14 @@
       socStatus.appendChild(fora);
     }
     socStatus.value = String(so.status);
-    socRiqueza.value = so.multimilionario ? 'multi-' + so.multimilionario : so.riqueza;
+    var valorRiqueza = so.multimilionario ? 'multi-' + so.multimilionario : so.riqueza;
+    if (!socRiqueza.querySelector('option[value="' + valorRiqueza + '"]')) {
+      var rqFora = R.riqueza.niveis.filter(function (n) { return n.id === so.riqueza; })[0];
+      var foraR = el('option', null, (so.multimilionario ? 'Multimilionário ' + so.multimilionario : (rqFora ? rqFora.nome : so.riqueza)) + ' (fora da faixa de criação)');
+      foraR.value = valorRiqueza;
+      socRiqueza.appendChild(foraR);
+    }
+    socRiqueza.value = valorRiqueza;
     socAlf.value = so.alfabetizacao;
     socAnalf.checked = !!so.analfabetismoRegra;
   }
@@ -962,6 +972,8 @@
         b.disabled = !!jaTem;
         b.title = jaTem ? 'Já está na ficha' : 'Adicionar à ficha';
         b.setAttribute('aria-label', (jaTem ? 'Já na ficha: ' : 'Adicionar ') + it.nome);
+        // já na ficha: no lugar do ✓ entra o controle do item (ex.: pontos da perícia), se o catálogo tiver um
+        var controle = jaTem && opcoes.controle ? opcoes.controle(it) : null;
         b.addEventListener('click', function () {
           var antes = fotoSaldo();
           if (opcoes.adicionar(it, function () { mudou(); desenhar(); anunciar(it.nome, antes); }) === false) return;
@@ -969,7 +981,7 @@
           desenhar();
           anunciar(it.nome, antes);
         });
-        li.appendChild(b);
+        li.appendChild(controle || b);
         if (!jaTem) {
           li.draggable = true;
           li.addEventListener('dragstart', function (ev) {
@@ -1660,7 +1672,7 @@
       // pontos na mesma linha do nome: é o que mais se mexe
       var pts = selectCom(PONTOS_PERICIA.map(function (v) { return [v, v + ' pt' + (v === 1 ? '' : 's')]; }), sel.pontos || 1, 'Pontos em ' + p.nome);
       pts.className = 'app-pontos-pericia';
-      pts.addEventListener('change', function () { sel.pontos = parseInt(pts.value, 10); mudou(); });
+      pts.addEventListener('change', function () { sel.pontos = parseInt(pts.value, 10); mudou(); catalogoPericias.desenhar(); });
       topo.appendChild(pts);
       var nh = el('span', 'criador-custo app-nh');
       topo.appendChild(nh);
@@ -1717,6 +1729,8 @@
     itens: function () { return G.pericias.filter(function (p) { return p.adamar !== 'nao'; }); },
     texto: function (p) { return p.nome + ' ' + p.resumo; },
     selo: function (p) {
+      var naFicha = !p.especializacao && ultimo && ultimo.pericias ? ultimo.pericias.filter(function (x) { return x.pericia && x.pericia.id === p.id; })[0] : null;
+      if (naFicha && naFicha.nh != null) return p.atributo + '/' + p.dificuldade + ' · ' + termo('NH') + ' ' + naFicha.nh;
       var st = ultimo && ultimo.combate ? ultimo.combate.sem_treino(p) : null;
       return p.atributo + '/' + p.dificuldade + (st != null ? ' · sem treino ' + st : '');
     },
@@ -1731,6 +1745,16 @@
       ['atributo', 'atributo', function (a, b) { return a.atributo.localeCompare(b.atributo); }]
     ],
     jaTem: function (p) { return !p.especializacao && ficha.pericias.some(function (s) { return s.id === p.id; }); },
+    // perícia já escolhida: os pontos mudam direto no catálogo (no celular a lista da ficha fica em outra aba)
+    controle: function (p) {
+      var sel = ficha.pericias.filter(function (s) { return s.id === p.id; })[0];
+      if (!sel) return null;
+      var s = selectCom(PONTOS_PERICIA.map(function (v) { return [v, v + ' pt' + (v === 1 ? '' : 's')]; }), sel.pontos || 1, 'Pontos em ' + p.nome);
+      s.className = 'app-pontos-pericia app-cat-pontos';
+      s.title = 'Pontos na perícia: mais pontos, NH maior';
+      s.addEventListener('change', function () { sel.pontos = parseInt(s.value, 10); desenharPericias(); mudou(); catalogoPericias.desenhar(); });
+      return s;
+    },
     adicionar: function (p, depois) {
       if (!p.especializacao || typeof HTMLDialogElement === 'undefined') {
         ficha.pericias.push({ id: p.id, pontos: 1, especializacao: '' });

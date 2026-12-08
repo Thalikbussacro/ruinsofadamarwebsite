@@ -3174,3 +3174,31 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 .fx-sem-treino-busca .cofre-lista li { justify-content: space-between; gap: 0.6rem; padding: 0.2rem 0; border-bottom: 1px dotted var(--ouro-fio); }
 .fx-sem-treino-busca .cofre-item-valor { flex: none; font-size: 1.15rem; }
 .ficha-largo table[hidden] { display: none; }
+
+/* ficha: barra de rolagens compacta quando fechada; pontos por parte recolhidos */
+.rolagens-ultima { display: none; }
+.rolagens.fechado { width: auto; max-width: calc(100vw - 2rem); }
+.rolagens.fechado .rolagens-cab > .btn-link { display: none; }
+.rolagens.fechado .rolagens-cab { border-bottom: 0; padding: 0.5rem 0.8rem; }
+.rolagens.fechado .rolagens-titulo { display: flex; align-items: baseline; gap: 0.5rem; min-width: 0; min-height: 1.6rem; }
+.rolagens.fechado .rolagens-ultima:not(:empty) { display: block; overflow: hidden; font-family: var(--f-corpo); font-size: 0.95rem; letter-spacing: 0; white-space: nowrap; text-overflow: ellipsis; color: var(--osso-claro); }
+.rolagens-ultima.sucesso { color: #a9c47f !important; }
+.rolagens-ultima.falha { color: #e08a5e !important; }
+.rolagens-ultima.critico { color: #e6c25a !important; }
+.rolagens-ultima.falha-critica { color: #ff6a4c !important; }
+.rolagens.fechado .rolagens-nome::before { content: '🎲 '; }
+.fx-recolhe > summary { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; margin: 0; cursor: pointer; list-style: none; }
+.fx-recolhe > summary::-webkit-details-marker { display: none; }
+.fx-recolhe > summary::after { content: '▸'; color: var(--ouro-claro); }
+.fx-recolhe[open] > summary::after { content: '▾'; }
+.fx-recolhe > summary .fx-recolhe-resumo { margin-left: auto; font-family: var(--f-corpo); font-size: 0.9rem; letter-spacing: 0; text-transform: none; color: var(--osso-fosco); }
+.fx-recolhe[open] > summary { margin-bottom: 0.6rem; }
+.fx-pontos-partes { margin-top: 1rem; }
+.fx-so-celular { display: none; }
+@media (max-width: 899px) {
+  .fx-voltar { display: none; }
+  .fx-so-celular { display: flex; }
+  .fx-pontos.em-dia { display: none; }
+}
+.fx-conteudo { padding-bottom: max(6rem, calc(var(--alt-rolagens, 0px) + 2rem)); }
+@media (max-width: 899px) { .fx-conteudo { padding-bottom: max(7rem, calc(var(--alt-rolagens, 0px) + 2rem)); } }

@@ -12,7 +12,8 @@
   var GRUPOS = UI.GRUPOS || {};
   var ORDEM_GRUPOS = ['combate', 'corpo', 'natureza', 'oficio', 'social', 'saber', 'ladinagem', 'misterio', 'tecnologia'];
   var STATUS = { livre: 'Livre', narrador: 'Com o narrador', bloqueado: 'Bloqueada', nao: 'Não existe' };
-  var SIGLA = { st: 'ST', dx: 'DX', iq: 'IQ', ht: 'HT', per: 'Per', vontade: 'Vont' };
+  var SIGLA = { st: 'FOR', dx: 'DES', iq: 'INT', ht: 'VIT', per: 'Per', vontade: 'Vont' };
+  var SIGLA_PERICIA = { ST: 'FOR', DX: 'DES', IQ: 'INT', HT: 'VIT' };
   var TIPO_CRIATURA = { pessoa: 'Pessoa', animal: 'Animal', outro: 'Outro' };
 
   function el(tag, classe, texto) {
@@ -197,7 +198,7 @@
     var nomes = el('span', 'mestre-pericia-nomes');
     nomes.appendChild(el('strong', null, p.nome));
     var st = textoSemTreino(p);
-    nomes.appendChild(el('span', 'mestre-pericia-meta', p.atributo + '/' + p.dificuldade + ' · ' + (st ? 'sem treino: ' + st : 'sem treino: não pode')));
+    nomes.appendChild(el('span', 'mestre-pericia-meta', (SIGLA_PERICIA[p.atributo] || p.atributo) + '/' + p.dificuldade + ' · ' + (st ? 'sem treino: ' + st : 'sem treino: não pode')));
     var nhs = nhsDoGrupo(p.id);
     if (p.adamar !== 'livre' || (nhs.length && nhs[0].nh != null)) {
       var marcas = el('span', 'mestre-marcas');
@@ -261,7 +262,7 @@
 
   function linhaNumeros(c) {
     var a = c.atributos || {};
-    return [['ST', a.st], ['DX', a.dx], ['IQ', a.iq], ['HT', a.ht], ['PV', c.pv], ['Vont', c.vontade], ['Per', c.per], ['PF', c.pf], ['Vel', c.vel], ['Desl', c.desl]];
+    return [['FOR', a.st], ['DES', a.dx], ['INT', a.iq], ['VIT', a.ht], ['PV', c.pv], ['Vont', c.vontade], ['Per', c.per], ['PF', c.pf], ['Vel', c.vel], ['Desl', c.desl]];
   }
   function blocoNumeros(c) {
     var dl = el('dl', 'mestre-numeros-ver');
@@ -499,7 +500,7 @@
       var nomes = el('span', 'mestre-pericia-nomes');
       nomes.appendChild(el('strong', null, p.nome));
       var stt = textoSemTreino(p);
-      nomes.appendChild(el('span', 'mestre-pericia-meta', p.atributo + '/' + p.dificuldade + ' · ' + (stt ? 'sem treino: ' + stt : 'sem treino: não pode')));
+      nomes.appendChild(el('span', 'mestre-pericia-meta', (SIGLA_PERICIA[p.atributo] || p.atributo) + '/' + p.dificuldade + ' · ' + (stt ? 'sem treino: ' + stt : 'sem treino: não pode')));
       topo.appendChild(nomes);
       topo.appendChild(botao('app-remover', '×', 'Tirar ' + p.nome + ' da mesa', function () { fixarPericia(id); }));
       card.appendChild(topo);

@@ -197,11 +197,48 @@ function semTextos(itens) {
   });
 }
 
+// O site todo fala Adamar RPG: as siglas do GURPS viram as do Adamar no que aparece na tela (nomes, resumos,
+// descrições...). Os campos que a conta usa (atributo: 'DX', base: 'gdp', ids) ficam como estão.
+export const TERMOS_TELA = { ST: 'FOR', DX: 'DES', IQ: 'INT', HT: 'VIT', RD: 'NP', GdP: 'GdE' };
+const CHAVES_TEXTO = new Set(['nome', 'resumo', 'descricao', 'condicao', 'regra_troca', 'nota', 'notas', 'exemplos', 'em_adamar',
+  'dica_mesa', 'nota_adamar', 'subcategoria', 'como_calcular', 'texto', 'efeito', 'sigla', 'predefinido', 'duvida_efeitos', 'detalhe', 'explicacao']);
+const RE_TERMOS = new RegExp('\\b(' + Object.keys(TERMOS_TELA).join('|') + ')\\b', 'g');
+// o que fala do livro ou do GURPS nos textos da tela (o site trata tudo como Adamar RPG)
+const LIMPEZA = [
+  [/ ?\(ver págs?\. [\d–-]+\)/g, ''],
+  [/ (do|no) GURPS\b/g, ''],
+  [/\bNo GURPS, (\w)/g, (m, c) => c.toUpperCase()],
+  [/\bdeste livro\b/g, 'do sistema'],
+  [/\bo livro não dá pré-definido\b/g, 'não há pré-definido'],
+  [/\bO livro não dá pré-definido\b/g, 'Não há pré-definido'],
+  [/\be o livro não garante\b/g, 'e não há'],
+  [/ do livro\b(?! (raro|antigo|aberto))/g, ''],
+  [/ no livro\b/g, ''],
+  [/\bO livro lista um nível tecnológico mais alto\b/g, 'A lista original traz um nível tecnológico mais alto'],
+  [/\bapesar do NT5\b/g, 'apesar do NT5 original']
+];
+export function traduzirTermos(texto) {
+  let t = texto.replace(RE_TERMOS, (m) => TERMOS_TELA[m]);
+  for (const [re, troca] of LIMPEZA) t = t.replace(re, troca);
+  return t;
+}
+export function traduzirTextos(no, chave) {
+  if (typeof no === 'string') return CHAVES_TEXTO.has(chave) ? traduzirTermos(no) : no;
+  if (Array.isArray(no)) return no.map((x) => traduzirTextos(x, chave));
+  if (no && typeof no === 'object') {
+    const saida = {};
+    for (const k of Object.keys(no)) saida[k] = traduzirTextos(no[k], k);
+    return saida;
+  }
+  return no;
+}
+
 export function montarJs(dados) {
   const livros = {};
   for (const l of dados.livros.itens) livros[l.id] = l;
   const GURPS = {
     livros, regras: dados.regras || null,
+    termos: TERMOS_TELA,
     pericias: semTextos(dados.pericias.itens), vantagens: semTextos(dados.vantagens.itens), desvantagens: semTextos(dados.desvantagens.itens),
     equipamento: dados.equipamento ? semTextos(dados.equipamento.itens) : [],
     // endereço do arquivo de textos, com a versão pelo conteúdo (o navegador não usa um velho do cache)
@@ -311,9 +348,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     for (const e of erros) console.error(e);
     process.exit(1);
   }
-  const js = montarJs(dados);
-  const textos = montarTextos(dados);
-  const jsAdamar = montarJsAdamarRpg(difAdamar);
+  const tela = traduzirTextos(dados);
+  const js = montarJs(tela);
+  const textos = montarTextos(tela);
+  const jsAdamar = montarJsAdamarRpg(traduzirTextos(difAdamar));
   if (process.argv.includes('--check')) {
     const atual = existsSync(SAIDA) ? readFileSync(SAIDA, 'utf8') : '';
     const atualTextos = existsSync(SAIDA_TEXTOS) ? readFileSync(SAIDA_TEXTOS, 'utf8') : '';

@@ -2,6 +2,69 @@
   "remover_se": {
     "adamar": "nao"
   },
-  "itens": [],
+  "itens": [
+    {
+      "id": "hierarquia",
+      "custo": "10/nível",
+      "custo_estruturado": {
+        "tipo": "niveis",
+        "por_nivel": 10
+      },
+      "nivel_max": 3,
+      "resumo": "Posto numa instituição do reino (guarda, exército, templo, guilda…). Até 3 postos, sempre modestos; quase sempre vem com um Dever."
+    },
+    {
+      "id": "patronos",
+      "resumo": "Alguém influente que protege: um senhor local, uma guilda, um templo, uma ordem. Nunca um rei ou um deus.",
+      "custo_estruturado": {
+        "como_calcular": "Custo pelo poder do patrono (10 pessoa influente da região, 15 organização da cidade ou região, 25 grande organização do reino), multiplicado pela frequência com que ajuda (×½ a ×4), mais os modificadores.",
+        "exemplos": [
+          {
+            "descricao": "Mestre da guilda local, ajuda com frequência (9 ou menos)",
+            "custo": 10
+          },
+          {
+            "descricao": "Templo maior da cidade, ajuda com bastante frequência (12 ou menos)",
+            "custo": 30
+          },
+          {
+            "descricao": "Ordem de cavalaria do reino, esporádica (6 ou menos)",
+            "custo": 13
+          }
+        ]
+      }
+    },
+    {
+      "id": "reputacao",
+      "resumo": "O personagem é conhecido por algo bom: +1 ou +2 na reação de quem sabe quem ele é.",
+      "custo_estruturado": {
+        "como_calcular": "+1 na reação custa 5 e +2 custa 10, numa cidade, vila ou grupo; no reino todo, o dobro.",
+        "exemplos": [
+          {
+            "descricao": "+1 na vila onde cresceu",
+            "custo": 5
+          },
+          {
+            "descricao": "+2 na guilda dos mercadores",
+            "custo": 10
+          },
+          {
+            "descricao": "+1 no reino todo",
+            "custo": 10
+          },
+          {
+            "descricao": "+2 no reino todo",
+            "custo": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor",
+      "custo_estruturado": {
+        "como_calcular": "Um quinto (para cima) do custo do Aliado, Contato, Grupo de Contato ou Patrono que deve o favor. Só se usa uma vez. Os mesmos limites valem: nada de favor de rei ou de deus."
+      }
+    }
+  ],
   "remover": []
 }

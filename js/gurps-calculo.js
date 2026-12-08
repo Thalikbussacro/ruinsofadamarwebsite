@@ -127,8 +127,14 @@
 
     // Teste de habilidade (3d contra o NH): sucesso decisivo com 3–4, com 5 se NH ≥ 15 e com 6 se NH ≥ 16;
     // falha crítica com 18, com 17 se NH ≤ 15, ou falhando por 10 ou mais.
+    // Com regras.teste.fixo (Adamar RPG): 3–4 sempre decisivo, 17–18 sempre falha crítica, sem depender do NH.
     function avaliarTeste(nh, total) {
       var margem = nh - total;
+      var T = regras.teste;
+      if (T && T.fixo) {
+        var ok = total <= T.critico_ate || (total < T.falha_critica_desde && total <= nh);
+        return { sucesso: ok, margem: margem, critico: total <= T.critico_ate, falha_critica: total >= T.falha_critica_desde };
+      }
       var sucesso = total <= Math.min(nh, 16) || total <= 4; // 17 e 18 sempre falham; 3 e 4 sempre acertam
       if (total >= 17) sucesso = false;
       var critico = sucesso && (total <= 4 || (total === 5 && nh >= 15) || (total === 6 && nh >= 16));
@@ -203,7 +209,11 @@
     }
 
     function custoAparencia(id) { return porId(regras.aparencia.niveis, id).custo; }
-    function custoStatus(nivel) { return nivel * regras.status.custo_por_nivel; }
+    // status com níveis nomeados (Adamar RPG) usa o custo de cada nível; senão, custo por nível
+    function custoStatus(nivel) {
+      var n = (regras.status.niveis || []).filter(function (x) { return x.valor === nivel; })[0];
+      return n ? n.custo : nivel * regras.status.custo_por_nivel;
+    }
     function custoAlfabetizacao(id) { return porId(regras.idiomas.alfabetizacao_materna, id).custo; }
 
     function custoIdioma(fala, escrita) {
@@ -231,7 +241,7 @@
       if (multimilionario >= 2) return G.multimilionario_2;
       if (multimilionario === 1) return G.multimilionario_1;
       var ordem = regras.riqueza.niveis.map(function (n) { return n.id; });
-      return ordem.indexOf(id) >= ordem.indexOf('rico') ? G.rico_ou_mais : 0;
+      return ordem.indexOf('rico') !== -1 && ordem.indexOf(id) >= ordem.indexOf('rico') ? (G.rico_ou_mais || 0) : 0;
     }
 
     function custoReputacao(modificador, pessoas, frequencia) {

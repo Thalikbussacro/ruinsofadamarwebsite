@@ -2,6 +2,36 @@
   "remover_se": {
     "adamar": "nao"
   },
-  "itens": [],
-  "remover": []
+  "itens": [
+    {
+      "id": "reputacao-ruim",
+      "resumo": "O personagem é conhecido por algo ruim: −1 ou −2 na reação de quem sabe quem ele é.",
+      "custo_estruturado": {
+        "como_calcular": "−1 na reação devolve 5 e −2 devolve 10, numa cidade, vila ou grupo; no reino todo, o dobro.",
+        "exemplos": [
+          {
+            "descricao": "−1 na vila (fama de ladrão)",
+            "custo": -5
+          },
+          {
+            "descricao": "−2 na guarda da cidade",
+            "custo": -10
+          },
+          {
+            "descricao": "−1 no reino todo",
+            "custo": -10
+          }
+        ]
+      }
+    },
+    {
+      "id": "inimigos",
+      "custo_estruturado": {
+        "como_calcular": "Custo pelo poder do inimigo (−5 mais fraco, −10 igual ou grupo pequeno, −20 mais forte ou grupo médio, −30 grupo grande), multiplicado pela intenção (observador ×¼, rival ×½, perseguidor ×1) e pela frequência. Nada de governos inteiros ou deuses."
+      }
+    }
+  ],
+  "remover": [
+    "nt-baixo"
+  ]
 }

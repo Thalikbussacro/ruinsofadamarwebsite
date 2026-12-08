@@ -20,6 +20,7 @@
 
   // termos do sistema da ficha aberta (o Adamar RPG troca NH, GdP, GeB, RD, PV e PF pelos seus nomes)
   function termo(t) { return (G && G.termos && G.termos[t]) || t; }
+  function relativoTela(s) { return s ? String(s).replace(/^(ST|DX|IQ|HT)/, termo) : s; }
   function el(tag, classe, texto) {
     var n = document.createElement(tag);
     if (classe) n.className = classe;
@@ -203,7 +204,7 @@
     var nh = nhBase + mod + somaSit;
     var r = calc.rolarDados('3d', sorteio);
     var a = calc.avaliarTeste(nh, r.total);
-    var resultado = a.critico ? 'Sucesso decisivo!' : a.falha_critica ? 'Falha crítica!' :
+    var resultado = a.critico ? 'Sucesso crítico!' : a.falha_critica ? 'Falha crítica!' :
       a.sucesso ? 'Sucesso' + (a.margem ? ' por ' + a.margem : ' (no limite)') : 'Falha por ' + (-a.margem);
     registrar({
       rotulo: rotulo,
@@ -264,8 +265,10 @@
   function marcarRolaveis(raiz) {
     Array.prototype.forEach.call(raiz.querySelectorAll('.ficha-valores > div'), function (d) {
       var nome = (d.querySelector('dt') || {}).textContent;
-      var alvo = { ST: 'ST', DX: 'DX', IQ: 'IQ', HT: 'HT', Vont: 'Vontade', Per: 'Percepção' }[nome];
-      var chave = { ST: 'st', DX: 'dx', IQ: 'iq', HT: 'ht', Vont: 'vontade', Per: 'per' }[nome];
+      var chaves = { Vont: 'vontade', Per: 'per' };
+      ['st', 'dx', 'iq', 'ht'].forEach(function (k) { chaves[k.toUpperCase()] = k; chaves[termo(k.toUpperCase())] = k; });
+      var chave = chaves[nome];
+      var alvo = chave === 'vontade' ? 'Vontade' : chave === 'per' ? 'Percepção' : chave ? termo(chave.toUpperCase()) : null;
       var dd = d.querySelector('dd');
       if (alvo && dd) rolavel(dd, 'teste', alvo, dd.textContent, ['atributo:' + chave]);
     });
@@ -302,7 +305,7 @@
     if (cb.armas.length) {
       var t = el('table', 'combate-armas');
       var h = el('tr');
-      (compacto ? ['Arma', 'Dano', termo('NH'), 'Aparar'] : ['Arma', 'Dano', termo('NH'), 'Aparar', 'Alcance', 'ST', 'Perícia']).forEach(function (x) { h.appendChild(el('th', null, x)); });
+      (compacto ? ['Arma', 'Dano', termo('NH'), 'Aparar'] : ['Arma', 'Dano', termo('NH'), 'Aparar', 'Alcance', termo('ST'), 'Perícia']).forEach(function (x) { h.appendChild(el('th', null, x)); });
       t.appendChild(h);
       cb.armas.forEach(function (a) {
         var tr = el('tr');
@@ -331,7 +334,7 @@
       box.appendChild(el('p', 'combate-nota', 'Ordem de ação: Velocidade ' + num(r.valores.velocidade) + ' (no empate, DX ' + r.valores.dx + '). ' + (R.iniciativa ? R.iniciativa.resumo : '')));
       if (R.manobras) {
         var det = el('details', 'manobras');
-        det.appendChild(el('summary', null, 'Manobras de combate (resumo, pág. ' + R.manobras.ref.pagina + '–' + (R.manobras.ref.pagina + 1) + ')'));
+        det.appendChild(el('summary', null, 'Manobras de combate (resumo)'));
         var lk = el('p', 'combate-nota');
         var aLk = el('a', null, 'Regras rápidas: ataque, defesa, armadura e dano');
         aLk.href = 'combate.html';
@@ -975,7 +978,9 @@
     return i;
   }
   function nomeComIcone(item, texto) {
-    var s = el('span', 'fx-nome-item');
+    var rr = criador.raridadeDe && criador.raridadeDe(item);
+    var s = el('span', 'fx-nome-item' + (rr ? ' rar rar-' + rr.id : ''));
+    if (rr) s.title = rr.nome;
     var ic = window.iconeSvg && window.iconeSvg(item.icone, 'icone-item');
     if (ic) s.appendChild(ic);
     var b = el('button', 'app-item-nome-btn', texto || item.nome);
@@ -1061,7 +1066,7 @@
     }
     document.title = (f.nome || 'Personagem') + ' — Ruínas de Adamar';
     document.getElementById('f-nome').textContent = f.nome || 'Sem nome';
-    document.getElementById('f-kicker').textContent = [G.nome_sistema || 'GURPS', f.era, f.origem, f.idade ? f.idade + ' anos' : '', f.altura, f.peso_corporal].filter(Boolean).join(' · ') || 'Personagem';
+    document.getElementById('f-kicker').textContent = [G.nome_sistema || 'Adamar RPG', f.era, f.origem, f.idade ? f.idade + ' anos' : '', f.altura, f.peso_corporal].filter(Boolean).join(' · ') || 'Personagem';
     var conceito = document.getElementById('f-conceito');
     conceito.textContent = f.conceito || '';
     document.getElementById('f-editar').href = 'criador.html?editar=' + encodeURIComponent(idFicha);
@@ -1189,7 +1194,7 @@
         }
         var nh = el('strong', 'fx-nh', x.nh == null ? '—' : String(x.nh));
         rolavel(nh, 'teste', x.pericia.nome + (x.sel.especializacao ? ' (' + x.sel.especializacao + ')' : ''), x.nh, ['pericia:' + x.pericia.id]);
-        return [nome, x.atributo + '/' + x.pericia.dificuldade, nh, x.nivel_relativo || '—', String(x.sel.pontos || 0)];
+        return [nome, termo(x.atributo) + '/' + x.pericia.dificuldade, nh, relativoTela(x.nivel_relativo) || '—', String(x.sel.pontos || 0)];
       }));
     }
 
@@ -1703,6 +1708,66 @@
       });
     }
     // receitas: o que dá para fazer agora, o que falta, e fazer (teste de perícia, gasto, tempo)
+    // ---------- rolar perícia: o narrador pede "teste de X", o jogador digita e rola (treinada ou sem treino) ----------
+    function abrirRolarPericia() {
+      var d = dialogoItem('Rolar perícia');
+      d.appendChild(el('p', 'combate-nota', 'Digitar a perícia que o narrador pediu. A conta já sai certa: com treino, o NH da ficha; sem treino, o melhor caminho.'));
+      var busca = el('input', 'fx-pegar-busca');
+      busca.type = 'search';
+      busca.placeholder = 'Ex.: sobrevivência, furtividade, escalada…';
+      busca.setAttribute('aria-label', 'Perícia');
+      busca.setAttribute('autocomplete', 'off');
+      var lista = el('div', 'fx-pegar-lista');
+      d.appendChild(busca);
+      d.appendChild(lista);
+      var treinadas = {};
+      comPericia.forEach(function (x) { if (x.nh != null && (treinadas[x.pericia.id] == null || x.nh > treinadas[x.pericia.id].nh)) treinadas[x.pericia.id] = x; });
+      var todas = G.pericias.filter(function (p) { return p.adamar !== 'nao'; }).map(function (p) {
+        var t = treinadas[p.id];
+        var st = t ? null : r.combate.sem_treino_como(p);
+        return { p: p, nh: t ? t.nh : st ? st.nh : null, via: st ? st.via : null, treinada: !!t };
+      }).sort(function (a, b) { return (b.treinada - a.treinada) || a.p.nome.localeCompare(b.p.nome, 'pt-BR'); });
+      function desenhar() {
+        lista.textContent = '';
+        var q = semAcento(busca.value.trim());
+        var achadas = todas.filter(function (x) { return q ? semAcento(x.p.nome).indexOf(q) !== -1 : x.treinada; });
+        achadas.slice(0, 30).forEach(function (x) {
+          var b = el('button', 'fx-pegar-item');
+          b.type = 'button';
+          var ic = window.iconeSvg && window.iconeSvg(x.p.icone, 'icone-item');
+          if (ic) b.appendChild(ic);
+          var nome = el('span', null, x.p.nome);
+          if (!x.treinada) nome.appendChild(el('span', 'fx-via', x.nh == null ? 'não dá para tentar sem treino' : 'sem treino, pela ' + (window.ItemUI && window.ItemUI.caminhoTexto ? window.ItemUI.caminhoTexto(x.via) : '')));
+          b.appendChild(nome);
+          b.appendChild(el('strong', 'fx-rolar-nh', x.nh == null ? '—' : String(x.nh)));
+          if (x.nh == null) b.disabled = true;
+          else b.addEventListener('click', function () {
+            d.close();
+            rolarTeste(x.p.nome + (x.treinada ? '' : ' (sem treino)'), x.nh, ['pericia:' + x.p.id]);
+          });
+          lista.appendChild(b);
+        });
+        if (!achadas.length) lista.appendChild(el('p', 'pericia-vazio', q ? 'Nenhuma perícia com esse nome.' : 'Digitar para achar qualquer perícia.'));
+      }
+      busca.addEventListener('input', desenhar);
+      // Enter rola a primeira da lista
+      busca.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter') return;
+        ev.preventDefault();
+        var primeira = lista.querySelector('.fx-pegar-item:not([disabled])');
+        if (primeira) primeira.click();
+      });
+      desenhar();
+      if (!d.open) d.showModal();
+      busca.focus();
+    }
+    function botaoRolarPericia() {
+      var b = el('button', 'jg-acao fx-rolar-pericia', '🎲 Rolar perícia');
+      b.type = 'button';
+      b.addEventListener('click', abrirRolarPericia);
+      return b;
+    }
+
     // ---------- pegar e tirar itens durante o jogo (sem passar pelo criador) ----------
     // item ganho em jogo fica marcado como criado: não conta no dinheiro inicial da criação
     var avisoItem = '';
@@ -1757,7 +1822,8 @@
         var q = semAcento(busca.value.trim());
         var achados = todos.filter(function (i) { return !q || semAcento(i.nome).indexOf(q) !== -1; });
         achados.slice(0, 40).forEach(function (it) {
-          var b = el('button', 'fx-pegar-item');
+          var rr = criador.raridadeDe(it);
+          var b = el('button', 'fx-pegar-item' + (rr ? ' rar rar-' + rr.id : ''));
           b.type = 'button';
           var ic = window.iconeSvg && window.iconeSvg(it.icone, 'icone-item');
           if (ic) b.appendChild(ic);
@@ -1806,10 +1872,20 @@
         preco.min = 0;
         preco.step = 'any';
         var precoMexido = false;
-        function precoSugerido() { return it.preco ? arred(it.preco.valor * (parseInt(qtd.value, 10) || 1)) : 0; }
+        function precoSugerido() { return it.preco ? arred(it.preco.valor * (parseInt(qtd.value, 10) || 1) * (typeof multQ === 'function' ? multQ() : 1)) : 0; }
         preco.value = precoSugerido();
         preco.addEventListener('input', function () { precoMexido = true; });
         qtd.addEventListener('input', function () { if (!precoMexido) preco.value = precoSugerido(); });
+        // qualidade (Péssima a Excelente): muda o preço sugerido e o que o item faz
+        var tabelaQ = (R.qualidade_itens || {})[criador.classeDoItem(it.id)] || [];
+        var qual = el('select');
+        tabelaQ.forEach(function (qq) { var op = el('option', null, qq.nome + (qq.nota ? ': ' + qq.nota : '')); op.value = qq.nivel; qual.appendChild(op); });
+        qual.value = '0';
+        if (tabelaQ.length) {
+          passo.insertBefore(campoRotulado('Qualidade', qual), modo);
+          qual.addEventListener('change', function () { if (!precoMexido) preco.value = precoSugerido(); });
+        }
+        function multQ() { if (!qual) return 1; var qq = tabelaQ.filter(function (x) { return String(x.nivel) === qual.value; })[0]; return qq ? qq.preco : 1; }
         var linhaPreco = campoRotulado('Preço pago (total, em coroas)', preco);
         passo.appendChild(linhaPreco);
         function verModo() { linhaPreco.hidden = !radios.comprado.checked; }
@@ -1834,13 +1910,15 @@
             congelarBolsa(sv, r);
             if (comprado) sv.em_jogo.dinheiro = arred(sv.em_jogo.dinheiro - pago);
             sv.equipamento = sv.equipamento || [];
-            var ex = sv.equipamento.filter(function (z) { return z.criado && z.id === it.id && z.local === 'levado' && !z.dentro && !(z.qualidade > 0); })[0];
+            var nivelQ = parseInt(qual.value, 10) || 0;
+            var ex = sv.equipamento.filter(function (z) { return z.criado && z.id === it.id && z.local === 'levado' && !z.dentro && (z.qualidade || 0) === nivelQ; })[0];
             if (ex) ex.quantidade += n;
             else {
               var novo = criador.novoItem(it.id);
               novo.quantidade = n;
               novo.local = 'levado';
               novo.criado = true;
+              novo.qualidade = nivelQ;
               sv.equipamento.push(novo);
             }
             var qual = (n > 1 ? n + '× ' : '') + it.nome;
@@ -2061,6 +2139,7 @@
       },
       pericias: function (s) {
         var per = bloco('Perícias', 'ficha-largo');
+        per.appendChild(botaoRolarPericia());
         // a busca também acha as perícias não compradas: número sem treino e por qual caminho
         var achadas = el('div', 'fx-sem-treino-busca');
         achadas.hidden = true;
@@ -2112,7 +2191,7 @@
           .slice(0, 15);
         if (semTreino.length) {
           var st = bloco('Sem treino (as melhores)', 'ficha-largo');
-          st.appendChild(el('p', 'combate-nota', 'Perícias que o personagem não comprou, mas pode tentar pelo valor pré-definido do livro.'));
+          st.appendChild(el('p', 'combate-nota', 'Perícias que o personagem não comprou, mas pode tentar sem treino, pelo atributo ou por uma perícia parecida.'));
           var ul = el('ul', 'cofre-lista sem-treino');
           semTreino.forEach(function (x) {
             var li = el('li');
@@ -2343,7 +2422,7 @@
         // --- direita: atributos, perícias e o quadro de rolagens ---
         var dir = el('div', 'jg-col jg-dir');
         var atrs = el('div', 'jg-atributos');
-        [['ST', v.st, 'st'], ['DX', v.dx, 'dx'], ['IQ', v.iq, 'iq'], ['HT', v.ht, 'ht'], ['Per', v.per, 'per'], ['Vont', v.vontade, 'vontade']].forEach(function (x) {
+        [[termo('ST'), v.st, 'st'], [termo('DX'), v.dx, 'dx'], [termo('IQ'), v.iq, 'iq'], [termo('HT'), v.ht, 'ht'], ['Per', v.per, 'per'], ['Vont', v.vontade, 'vontade']].forEach(function (x) {
           var b = el('button', 'jg-atr');
           b.type = 'button';
           b.appendChild(el('span', null, x[0]));
@@ -2352,7 +2431,10 @@
         });
         dir.appendChild(atrs);
         var per = el('div', 'jg-painel jg-pericias');
-        per.appendChild(el('h3', null, 'Perícias'));
+        var cabPer = el('div', 'jg-inv-cab');
+        cabPer.appendChild(el('h3', null, 'Perícias'));
+        cabPer.appendChild(botaoRolarPericia());
+        per.appendChild(cabPer);
         if (comPericia.length > 6) per.appendChild(buscaNaSecao(per, 'Buscar perícia…'));
         var lista = el('div', 'jg-lista');
         comPericia.slice().sort(function (a, b) { return a.pericia.nome.localeCompare(b.pericia.nome, 'pt-BR'); }).forEach(function (x) {

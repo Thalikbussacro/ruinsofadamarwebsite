@@ -40,7 +40,7 @@
       { label: 'Sessão zero', href: 'mesa/sessao-zero.html' },
       { label: 'Sugestões aos jogadores', href: 'mesa/sugestoes.html' }
     ]},
-    { label: 'GURPS', children: [
+    { label: 'Adamar RPG', children: [
       { label: 'Atributos', href: 'mesa/ficha-gurps.html' },
       { label: 'Perícias', href: 'mesa/pericias-gurps.html' },
       { label: 'Vantagens', href: 'mesa/vantagens-gurps.html' },

@@ -5,8 +5,8 @@
 (function (root) {
   var LISTAS = ['pericias', 'vantagens', 'desvantagens', 'equipamento'];
   var LISTA = [
-    { id: 'gurps', nome: 'GURPS 4ª ed.', resumo: 'O sistema da mesa: regras do Módulo Básico.' },
-    { id: 'adamar-rpg', nome: 'Adamar RPG', resumo: 'O sistema próprio de Adamar (em construção a partir do GURPS), que vai para o jogo.' }
+    { id: 'gurps', nome: 'Regras base (antigas)', resumo: 'Fichas feitas antes do Adamar RPG. Passar para o Adamar RPG para usar as regras atuais.' },
+    { id: 'adamar-rpg', nome: 'Adamar RPG', resumo: 'O sistema de Adamar: três dados contra o NH, personagens montados com pontos.' }
   ];
 
   function ehObjeto(x) { return x && typeof x === 'object' && !Array.isArray(x); }

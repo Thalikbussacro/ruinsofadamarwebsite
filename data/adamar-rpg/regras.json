@@ -1,81 +1,135 @@
 {
-  "_proposta": "Adamar RPG 0.1 — proposta; ver docs/jogo/adamar-rpg.md",
+  "_proposta": "Adamar RPG 0.2: revisão de dezembro de 2026; ver docs/jogo/adamar-rpg.md",
   "atributos": [
     {
       "id": "st",
-      "sigla": "ST",
+      "sigla": "FOR",
       "nome": "Força",
       "base": 10,
       "custo_por_nivel": 10,
-      "resumo": "Poder físico: dano corpo a corpo, peso que carrega, Pontos de Vida.",
-      "ref": {
-        "livro": "modulo-basico",
-        "pagina": 14
-      }
+      "resumo": "Poder físico: dano corpo a corpo, peso que carrega, Pontos de Vida."
     },
     {
       "id": "dx",
-      "sigla": "DX",
+      "sigla": "DES",
       "nome": "Destreza",
       "base": 10,
-      "custo_por_nivel": 15,
-      "resumo": "Agilidade e coordenação: combate, esportes, trabalhos manuais finos.",
-      "ref": {
-        "livro": "modulo-basico",
-        "pagina": 15
-      }
+      "custo_por_nivel": 20,
+      "resumo": "Agilidade e coordenação: combate, esportes, trabalhos manuais finos."
     },
     {
       "id": "iq",
-      "sigla": "IQ",
+      "sigla": "INT",
       "nome": "Inteligência",
       "base": 10,
-      "custo_por_nivel": 15,
-      "resumo": "Capacidade mental: perícias de saber, sociais e magia; base de Vontade e Percepção.",
-      "ref": {
-        "livro": "modulo-basico",
-        "pagina": 15
-      }
+      "custo_por_nivel": 20,
+      "resumo": "Capacidade mental: perícias de saber, sociais e magia; base de Vontade e Percepção."
     },
     {
       "id": "ht",
-      "sigla": "HT",
+      "sigla": "VIT",
       "nome": "Vitalidade",
       "base": 10,
       "custo_por_nivel": 10,
-      "resumo": "Saúde e resistência: doenças, venenos, fadiga; base dos Pontos de Fadiga.",
-      "ref": {
-        "livro": "modulo-basico",
-        "pagina": 15
-      }
+      "resumo": "Saúde e resistência: doenças, venenos, fadiga; base dos Pontos de Fôlego."
     }
   ],
-  "custo_pericias": {
-    "resumo": "Adamar RPG: o primeiro nível custa 1 ponto e cada nível acima custa mais 2 (1, 3, 5, 7…). Aprender é constante: ninguém fica caro demais para melhorar, e a experiência do jogo (usar a perícia) rende de forma previsível.",
-    "custos": [
-      1,
-      3,
-      5,
-      7
-    ],
-    "acrescimo_por_nivel": 2,
-    "ref": null
-  },
   "status": {
-    "resumo": "Posição social formal, de escravo ou indigente (-2) a cavaleiro ou pequeno senhor de terras (2). Homem livre comum é 0. Nobreza alta, realeza e cargos do tipo não são de partida: chegam pela história.",
+    "resumo": "Influência no reino onde o personagem vive, em cinco níveis. Ninguém começa como rei: no máximo, alguém que tenta influenciar a corte.",
     "minimo": -2,
     "maximo": 2,
+    "custo_por_nivel": 10,
+    "niveis": [
+      {
+        "valor": -2,
+        "nome": "Nem é cidadão",
+        "custo": -10,
+        "resumo": "Sem direitos no reino: escravo, foragido, estrangeiro sem papéis."
+      },
+      {
+        "valor": -1,
+        "nome": "Subemprego",
+        "custo": -5,
+        "resumo": "Vive à margem: servo, pedinte, trabalhador sem ofício."
+      },
+      {
+        "valor": 0,
+        "nome": "Normal",
+        "custo": 0,
+        "resumo": "Cidadão comum: camponês, artesão, soldado."
+      },
+      {
+        "valor": 1,
+        "nome": "Influente",
+        "custo": 10,
+        "resumo": "Tem voz na cidade: mercador próspero, mestre de ofício, sacerdote respeitado."
+      },
+      {
+        "valor": 2,
+        "nome": "Muito influente",
+        "custo": 20,
+        "resumo": "Pode tentar influenciar a corte: cavaleiro, magistrado, pequeno senhor de terras."
+      }
+    ],
     "exemplos": {
-      "-2": "escravo ou indigente",
-      "-1": "servo da gleba, pária",
-      "0": "homem livre: camponês, artesão, soldado",
-      "1": "mercador próspero, mestre de ofício, sargento, sacerdote de aldeia",
-      "2": "cavaleiro, pequeno senhor de terras, magistrado"
+      "-2": "nem é cidadão",
+      "-1": "subemprego",
+      "0": "normal",
+      "1": "influente",
+      "2": "muito influente"
     }
   },
   "riqueza": {
-    "criacao_ate": "muito-rico",
-    "multimilionario_na_criacao": false
+    "resumo": "Cinco níveis. Multiplica o dinheiro inicial (1.000 coroas no normal).",
+    "niveis": [
+      {
+        "id": "muito-pobre",
+        "nome": "Muito pobre",
+        "custo": -5,
+        "multiplicador": 0.2,
+        "resumo": "Um quinto do dinheiro inicial; vive de bicos e favores."
+      },
+      {
+        "id": "pobre",
+        "nome": "Pobre",
+        "custo": -2,
+        "multiplicador": 0.5,
+        "resumo": "Metade do dinheiro inicial; conta cada moeda."
+      },
+      {
+        "id": "medio",
+        "nome": "Normal",
+        "custo": 0,
+        "multiplicador": 1,
+        "resumo": "O dinheiro inicial inteiro."
+      },
+      {
+        "id": "rico",
+        "nome": "Rico",
+        "custo": 10,
+        "multiplicador": 2,
+        "resumo": "O dobro do dinheiro inicial."
+      },
+      {
+        "id": "muito-rico",
+        "nome": "Muito rico",
+        "custo": 20,
+        "multiplicador": 5,
+        "resumo": "Cinco vezes o dinheiro inicial."
+      }
+    ],
+    "antigos": {
+      "falido": "muito-pobre",
+      "batalhador": "pobre",
+      "confortavel": "rico",
+      "podre-de-rico": "muito-rico"
+    },
+    "multimilionario_na_criacao": false,
+    "status_gratis": {
+      "rico_ou_mais": 0,
+      "multimilionario_1": 0,
+      "multimilionario_2": 0
+    }
   },
   "manobras": {
     "resumo": "A cada segundo de combate, o personagem escolhe uma manobra. Ela define o que ele faz, quanto se move e como pode se defender.",
@@ -101,7 +155,7 @@
       {
         "id": "avancar-e-atacar",
         "nome": "Avançar e Atacar",
-        "resumo": "Anda e ataca no mesmo turno, com pouca precisão: −4 corpo a corpo (Nível máximo 9), ou −2 ou a Magnitude da arma à distância.",
+        "resumo": "Anda e ataca no mesmo turno, com pouca precisão: −4 corpo a corpo (NH máximo 9), ou −2 ou a Magnitude da arma à distância.",
         "movimento": "como em Deslocamento",
         "defesa": "só bloquear ou esquivar"
       },
@@ -183,5 +237,525 @@
       "livro": "modulo-basico",
       "pagina": 324
     }
+  },
+  "teste": {
+    "resumo": "3d contra o número. 3 ou 4 é sempre sucesso crítico; 17 ou 18 é sempre falha crítica, seja qual for o NH.",
+    "critico_ate": 4,
+    "falha_critica_desde": 17,
+    "fixo": true
+  },
+  "aparencia": {
+    "resumo": "Cinco níveis, de muito feio a muito bonito. Vale para quem vê o personagem.",
+    "niveis": [
+      {
+        "id": "muito-feio",
+        "nome": "Muito feio",
+        "custo": -5,
+        "reacao": "-2",
+        "adamar": "livre",
+        "resumo": "Feiura que chama atenção: cicatrizes, deformidade, traços duros."
+      },
+      {
+        "id": "feio",
+        "nome": "Feio",
+        "custo": -2,
+        "reacao": "-1",
+        "adamar": "livre",
+        "resumo": "Aparência desagradável, sem chegar a assustar."
+      },
+      {
+        "id": "comum",
+        "nome": "Comum",
+        "custo": 0,
+        "reacao": "0",
+        "adamar": "livre",
+        "resumo": "Aparência de qualquer pessoa na multidão."
+      },
+      {
+        "id": "bonito",
+        "nome": "Bonito",
+        "custo": 2,
+        "reacao": "+1",
+        "adamar": "livre",
+        "resumo": "Agradável de ver; as pessoas tendem a gostar."
+      },
+      {
+        "id": "muito-bonito",
+        "nome": "Muito bonito",
+        "custo": 5,
+        "reacao": "+2",
+        "adamar": "livre",
+        "resumo": "Beleza marcante, que abre portas e atrai olhares."
+      }
+    ],
+    "antigos": {
+      "horrendo": "muito-feio",
+      "monstruoso": "muito-feio",
+      "hediondo": "muito-feio",
+      "sem-atrativos": "feio",
+      "atraente": "bonito",
+      "elegante": "muito-bonito",
+      "muito-elegante": "muito-bonito",
+      "lindo": "muito-bonito"
+    }
+  },
+  "hierarquia": {
+    "resumo": "Posto numa instituição do reino. Três postos no máximo, sempre modestos; cada um custa 10 pontos e quase sempre vem com um Dever.",
+    "custo_por_nivel": [
+      10,
+      10
+    ],
+    "nivel_max": 3,
+    "postos": [
+      {
+        "nivel": 1,
+        "nome": "Membro reconhecido",
+        "exemplo": "cabo da guarda, acólito, oficial de guilda"
+      },
+      {
+        "nivel": 2,
+        "nome": "Posto de comando pequeno",
+        "exemplo": "sargento, sacerdote de um templo, mestre de oficina"
+      },
+      {
+        "nivel": 3,
+        "nome": "Oficial local",
+        "exemplo": "tenente, sacerdote-chefe de um templo, mestre da guilda numa cidade"
+      }
+    ],
+    "instituicoes": [
+      {
+        "id": "guarda",
+        "nome": "Guarda da cidade"
+      },
+      {
+        "id": "exercito",
+        "nome": "Exército do reino"
+      },
+      {
+        "id": "templo",
+        "nome": "Templo (clero de uma fé)"
+      },
+      {
+        "id": "guilda-oficio",
+        "nome": "Guilda de ofício"
+      },
+      {
+        "id": "guilda-mercadores",
+        "nome": "Guilda de mercadores"
+      },
+      {
+        "id": "cavalaria",
+        "nome": "Ordem de cavalaria"
+      },
+      {
+        "id": "administracao",
+        "nome": "Administração do reino (escribas, coletores, magistrados)"
+      },
+      {
+        "id": "mercenarios",
+        "nome": "Companhia mercenária"
+      },
+      {
+        "id": "estudiosos",
+        "nome": "Ordem de estudiosos (sábios, bibliotecários)"
+      },
+      {
+        "id": "outra",
+        "nome": "Outra (escrever)"
+      }
+    ],
+    "status_gratis": []
+  },
+  "reputacao": {
+    "resumo": "+1 ou +2 na reação de quem conhece o personagem, numa cidade ou grupo, ou no reino todo. Também existe a ruim (−1 ou −2)."
+  },
+  "formulas": {
+    "patronos": {
+      "entradas": [
+        {
+          "id": "poder",
+          "descricao": "quem é o patrono",
+          "opcoes": [
+            {
+              "rotulo": "pessoa influente da região (senhor local, mestre de guilda, sacerdote-chefe)",
+              "custo": 10
+            },
+            {
+              "rotulo": "organização da cidade ou da região (guilda, templo maior, ordem pequena)",
+              "custo": 15
+            },
+            {
+              "rotulo": "grande organização do reino (ordem de cavalaria, templo central, conselho)",
+              "custo": 25
+            }
+          ]
+        },
+        {
+          "id": "frequencia",
+          "descricao": "com que frequência ajuda",
+          "opcoes": [
+            {
+              "rotulo": "constantemente (sem teste)",
+              "multiplicador": 4
+            },
+            {
+              "rotulo": "quase o tempo todo (15 ou menos)",
+              "multiplicador": 3
+            },
+            {
+              "rotulo": "com bastante frequência (12 ou menos)",
+              "multiplicador": 2
+            },
+            {
+              "rotulo": "com frequência (9 ou menos)",
+              "multiplicador": 1
+            },
+            {
+              "rotulo": "esporadicamente (6 ou menos)",
+              "multiplicador": 0.5
+            }
+          ]
+        }
+      ],
+      "modificadores": [
+        {
+          "nome": "Altamente Acessível",
+          "percentual": 50,
+          "tipo": "ampliacao"
+        },
+        {
+          "nome": "Equipamento (valor abaixo dos recursos iniciais médios)",
+          "percentual": 50,
+          "tipo": "ampliacao",
+          "exclusivo_grupo": "equipamento"
+        },
+        {
+          "nome": "Equipamento (valor acima dos recursos iniciais médios)",
+          "percentual": 100,
+          "tipo": "ampliacao",
+          "exclusivo_grupo": "equipamento"
+        },
+        {
+          "nome": "Habilidades Especiais (poder social/político amplo)",
+          "percentual": 50,
+          "tipo": "ampliacao",
+          "exclusivo_grupo": "habilidades"
+        },
+        {
+          "nome": "Intervenção Mínima",
+          "percentual": -50,
+          "tipo": "limitacao"
+        },
+        {
+          "nome": "Relutante",
+          "percentual": -50,
+          "tipo": "limitacao"
+        },
+        {
+          "nome": "Segredo",
+          "percentual": -50,
+          "tipo": "limitacao"
+        }
+      ]
+    },
+    "inimigos": {
+      "entradas": [
+        {
+          "id": "poder",
+          "opcoes": [
+            {
+              "rotulo": "indivíduo mais fraco (~50% dos pontos)",
+              "custo": -5
+            },
+            {
+              "rotulo": "indivíduo igual (~100%) ou grupo pequeno de 3-5 mais fracos",
+              "custo": -10
+            },
+            {
+              "rotulo": "indivíduo mais forte (~150%) ou grupo médio de 6-20 mais fracos",
+              "custo": -20
+            },
+            {
+              "rotulo": "grupo grande de 21-1000 mais fracos ou grupo médio com membros formidáveis",
+              "custo": -30
+            }
+          ]
+        },
+        {
+          "id": "caso_especial",
+          "descricao": "ajusta a base antes dos multiplicadores",
+          "opcional": true,
+          "opcoes": [
+            {
+              "rotulo": "Desconhecido",
+              "ajuste": -5
+            },
+            {
+              "rotulo": "Gêmeo Maligno equivalente",
+              "custo_base_fixo": -10
+            },
+            {
+              "rotulo": "Gêmeo Maligno mais capacitado ou com habilidades extras",
+              "custo_base_fixo": -10,
+              "ajuste": -5
+            },
+            {
+              "rotulo": "Gêmeo Maligno mais capacitado e com habilidades extras",
+              "custo_base_fixo": -10,
+              "ajuste": -10
+            }
+          ]
+        },
+        {
+          "id": "intencao",
+          "opcoes": [
+            {
+              "rotulo": "Observador",
+              "multiplicador": 0.25
+            },
+            {
+              "rotulo": "Rival",
+              "multiplicador": 0.5
+            },
+            {
+              "rotulo": "Perseguidor",
+              "multiplicador": 1
+            }
+          ]
+        },
+        {
+          "id": "frequencia",
+          "descricao": "frequência de participação (3d no início da aventura, pág. 36)",
+          "opcoes": [
+            {
+              "rotulo": "quase o tempo todo (15 ou menos)",
+              "nr": 15,
+              "multiplicador": 3
+            },
+            {
+              "rotulo": "com bastante frequência (12 ou menos)",
+              "nr": 12,
+              "multiplicador": 2
+            },
+            {
+              "rotulo": "com frequência (9 ou menos)",
+              "nr": 9,
+              "multiplicador": 1
+            },
+            {
+              "rotulo": "esporadicamente (6 ou menos)",
+              "nr": 6,
+              "multiplicador": 0.5,
+              "arredondamento": "para cima"
+            }
+          ]
+        }
+      ]
+    },
+    "reputacao": {
+      "entradas": [
+        {
+          "id": "nivel",
+          "descricao": "quanto",
+          "opcoes": [
+            {
+              "rotulo": "+1 na reação",
+              "custo": 5
+            },
+            {
+              "rotulo": "+2 na reação",
+              "custo": 10
+            }
+          ]
+        },
+        {
+          "id": "alcance",
+          "descricao": "onde é conhecido",
+          "opcoes": [
+            {
+              "rotulo": "numa cidade, vila ou grupo (guilda, ordem, povo)",
+              "multiplicador": 1
+            },
+            {
+              "rotulo": "no reino todo",
+              "multiplicador": 2
+            }
+          ]
+        }
+      ]
+    },
+    "reputacao-ruim": {
+      "entradas": [
+        {
+          "id": "nivel",
+          "descricao": "quanto",
+          "opcoes": [
+            {
+              "rotulo": "−1 na reação",
+              "custo": -5
+            },
+            {
+              "rotulo": "−2 na reação",
+              "custo": -10
+            }
+          ]
+        },
+        {
+          "id": "alcance",
+          "descricao": "onde é conhecido",
+          "opcoes": [
+            {
+              "rotulo": "numa cidade, vila ou grupo (guilda, ordem, povo)",
+              "multiplicador": 1
+            },
+            {
+              "rotulo": "no reino todo",
+              "multiplicador": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "qualidade_itens": {
+    "resumo": "Cinco qualidades, de Péssima a Excelente. Normal é o padrão; abaixo é mais barato e pior, acima é mais caro e melhor.",
+    "proposta": false,
+    "armas": [
+      {
+        "nivel": -2,
+        "nome": "Péssima",
+        "preco": 0.2,
+        "dano": -1,
+        "nota": "−1 no dano corpo a corpo; quebra fácil quando apara ou é aparada"
+      },
+      {
+        "nivel": -1,
+        "nome": "Baixa",
+        "preco": 0.4,
+        "nota": "quebra com mais facilidade quando apara ou é aparada (o narrador decide)"
+      },
+      {
+        "nivel": 0,
+        "nome": "Normal",
+        "preco": 1
+      },
+      {
+        "nivel": 1,
+        "nome": "Ótima",
+        "preco": 4,
+        "dano": 1,
+        "nota": "+1 no dano corpo a corpo"
+      },
+      {
+        "nivel": 2,
+        "nome": "Excelente",
+        "preco": 20,
+        "dano": 2,
+        "nota": "+2 no dano corpo a corpo"
+      }
+    ],
+    "armaduras": [
+      {
+        "nivel": -2,
+        "nome": "Péssima",
+        "preco": 0.25,
+        "np": -1,
+        "nota": "−1 de NP; mal ajustada, com pontos fracos"
+      },
+      {
+        "nivel": -1,
+        "nome": "Baixa",
+        "preco": 0.5,
+        "nota": "remendada; o narrador pode achar pontos fracos"
+      },
+      {
+        "nivel": 0,
+        "nome": "Normal",
+        "preco": 1
+      },
+      {
+        "nivel": 1,
+        "nome": "Ótima",
+        "preco": 3,
+        "nota": "bem ajustada ao corpo"
+      },
+      {
+        "nivel": 2,
+        "nome": "Excelente",
+        "preco": 10,
+        "np": 1,
+        "nota": "+1 de NP; feita sob medida por um mestre armeiro"
+      }
+    ],
+    "equipamento": [
+      {
+        "nivel": -2,
+        "nome": "Péssima",
+        "preco": 0.25,
+        "nh": -2,
+        "nota": "−2 na perícia que usa o item"
+      },
+      {
+        "nivel": -1,
+        "nome": "Baixa",
+        "preco": 0.5,
+        "nh": -1,
+        "nota": "−1 na perícia que usa o item"
+      },
+      {
+        "nivel": 0,
+        "nome": "Normal",
+        "preco": 1
+      },
+      {
+        "nivel": 1,
+        "nome": "Ótima",
+        "preco": 5,
+        "nh": 1,
+        "nota": "+1 na perícia que usa o item"
+      },
+      {
+        "nivel": 2,
+        "nome": "Excelente",
+        "preco": 20,
+        "nh": 2,
+        "nota": "+2 na perícia que usa o item"
+      }
+    ]
+  },
+  "raridade": {
+    "resumo": "Etiqueta de quão difícil é achar o item. Sai do preço, a menos que o item tenha uma raridade própria.",
+    "niveis": [
+      {
+        "id": "cotidiano",
+        "nome": "Cotidiano",
+        "ate": 10
+      },
+      {
+        "id": "normal",
+        "nome": "Normal",
+        "ate": 150
+      },
+      {
+        "id": "raro",
+        "nome": "Raro",
+        "ate": 1000
+      },
+      {
+        "id": "muito-raro",
+        "nome": "Muito raro",
+        "ate": 5000
+      },
+      {
+        "id": "lendario",
+        "nome": "Lendário",
+        "ate": null
+      }
+    ]
+  },
+  "nivel_tecnologico": {
+    "resumo": "Adamar é NT3 para todos; não muda na criação.",
+    "fixo": true
   }
 }

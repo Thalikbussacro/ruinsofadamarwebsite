@@ -1,4 +1,4 @@
-// js/detalhes.js — itens do GURPS em card compacto + janela de detalhes (modal).
+// js/detalhes.js — itens do Adamar RPG em card compacto + janela de detalhes (modal).
 //   ItemUI.card(item, { aoAbrir })      card pequeno e clicável (ícone, nome, custo, status, resumo de uma linha)
 //   ItemUI.abrir(item, { acao })        janela com tudo: descrição, exemplos, Adamar, versões, efeitos, página, GCS, relacionados
 //   ItemUI.selo(item) / ItemUI.meta(item) / ItemUI.lista(item)   rótulos usados pelas listas
@@ -96,10 +96,21 @@
     if (item.nt === '—' || item.nt == null) return '';
     return item.nt === 'var.' ? 'NT variável' : 'NT' + item.nt;
   }
+  var TIPOS_DANO = { corte: 'corte', contusao: 'cont', perfuracao: 'perf', 'perfurante-pequeno': 'pa−', perfurante: 'pa', 'perfurante-grande': 'pa+', 'perfurante-enorme': 'pa++' };
+  function danoTexto(d) {
+    var mod = d.mod ? (d.mod > 0 ? '+' : '−') + Math.abs(d.mod) : '';
+    var base = d.base === 'geb' ? 'GeB' : d.base === 'gdp' ? 'GdE' : d.dados ? d.dados + 'd' : '';
+    return base + mod + (d.tipo ? ' ' + (TIPOS_DANO[d.tipo] || d.tipo) : '');
+  }
+  function alcanceTexto(a) {
+    if (a.max_st) return 'FOR×' + a.max_st + (a.meio_st ? ' (metade do dano a FOR×' + a.meio_st + ')' : '');
+    if (a.max == null) return '';
+    return (a.min === a.max ? String(a.max) : a.min + '–' + a.max) + (a.preparar ? ', precisa preparar' : '');
+  }
   function titulo(item) { return item.nome + (lista(item) === 'pericias' && item.nt ? '/NT' : ''); }
   function selo(item) {
     var l = lista(item);
-    if (l === 'pericias') return item.atributo + '/' + item.dificuldade;
+    if (l === 'pericias') return (SIGLA_PERICIA[item.atributo] || item.atributo) + '/' + item.dificuldade;
     if (l === 'equipamento') return preco(item.preco) || nt(item);
     return item.custo + unidadePontos(String(item.custo));
   }
@@ -118,7 +129,7 @@
     var l = lista(item);
     var m = [];
     if (l === 'pericias') {
-      m.push(['Atributo e dificuldade', item.atributo + '/' + item.dificuldade]);
+      m.push(['Atributo e dificuldade', (SIGLA_PERICIA[item.atributo] || item.atributo) + '/' + item.dificuldade]);
       m.push(['Grupo', GRUPOS[item.grupo]]);
       if (item.predefinidos) m.push(['Sem treino', semTreinoTexto(item) || 'não dá para tentar']);
       else if (item.predefinido) m.push(['Pré-definido', item.predefinido]);
@@ -128,14 +139,22 @@
       m.push(['Nível tecnológico', nt(item)]);
       if (item.pericia) m.push(['Perícia', item.pericia]);
       if (item.preco) m.push(['Preço', preco(item.preco)]);
+      if (item.peso && item.peso.kg != null) m.push(['Peso', String(item.peso.kg).replace('.', ',') + ' kg']);
+      ((item.combate || {}).modos || []).forEach(function (md, i, todos) {
+        var rot = todos.length > 1 ? ' (' + (i + 1) + ')' : '';
+        if (md.dano) m.push(['Dano' + rot, danoTexto(md.dano)]);
+        if (md.alcance) m.push(['Alcance' + rot, alcanceTexto(md.alcance)]);
+        if (md.aparar) m.push(['Aparar' + rot, md.aparar.especial ? 'especial' : (md.aparar.mod ? (md.aparar.mod > 0 ? '+' : '') + md.aparar.mod : '0') + (md.aparar.desbalanceada ? ', desbalanceada' : '') + (md.aparar.esgrima ? ', esgrima' : '')]);
+        if (md.st && md.st.min) m.push(['FOR mínima' + rot, String(md.st.min)]);
+      });
+      if (item.protecao) m.push(['NP', (item.protecao.texto || item.protecao.rd) + (item.protecao.local ? ' em ' + item.protecao.local : '')]);
+      if (item.escudo) m.push(['Bônus de defesa', '+' + item.escudo.bd]);
     } else {
       m.push(['Custo', item.custo + unidadePontos(String(item.custo))]);
       if (categoria(item)) m.push(['Tipo', categoria(item)]);
     }
     if (item.raridade) m.push(['Raridade', item.raridade]);
-    var livro = (G.livros || {})[item.ref && item.ref.livro];
-    if (item.ref) m.push(['Livro', (livro ? livro.titulo : '') + (item.ref.pagina ? (livro ? ', ' : '') + 'pág. ' + item.ref.pagina : '')]);
-    if (item.gcs) m.push(['No GCS', item.gcs.nome + (item.gcs.ref ? ' (' + item.gcs.ref + ')' : '')]);
+    // sem referência a livro: o site trata tudo como Adamar RPG
     return m.filter(function (x) { return x[1]; });
   }
 
@@ -343,7 +362,8 @@
 
   // caminhos sem treino em texto ("DX−4 ou Espadas Curtas−2"), sem as perícias que não existem em Adamar
   function periciaPorId(id) { return (G.pericias || []).filter(function (x) { return x.id === id; })[0] || null; }
-  var SIGLAS = { st: 'ST', dx: 'DX', iq: 'IQ', ht: 'HT', per: 'Per', vontade: 'Vont' };
+  var SIGLAS = { st: 'FOR', dx: 'DES', iq: 'INT', ht: 'VIT', per: 'Per', vontade: 'Vont' };
+  var SIGLA_PERICIA = { ST: 'FOR', DX: 'DES', IQ: 'INT', HT: 'VIT' };
   function caminhoTexto(c) {
     var mod = c.mod ? (c.mod > 0 ? '+' : '−') + Math.abs(c.mod) : '';
     if (c.tipo === 'atributo') return (SIGLAS[c.atributo] || c.atributo) + mod;

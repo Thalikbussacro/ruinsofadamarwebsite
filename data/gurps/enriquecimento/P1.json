@@ -2,12 +2,12 @@
  "lista": "pericias",
  "itens": {
   "acrobacia": {
-   "descricao": "Acrobacia é a perícia de controlar o próprio corpo em movimentos difíceis: cambalhotas, saltos mortais, giros no ar, mergulhos e quedas amortecidas. Ela deixa você atravessar uma viga estreita sem cair, escapar rolando de um tombo que machucaria qualquer um, ou aterrissar de pé depois de um salto maior do que parece seguro.\n\nEm combate, um teste bem-sucedido pode ajudar a driblar um oponente, sair de uma posição ruim sem tropeçar ou fazer uma manobra vistosa sob pressão. Ela se confunde com força bruta e fôlego, mas é outra coisa: cobre equilíbrio e controle fino, não resistência. Armadura pesada, chão instável ou pouco espaço tornam o teste mais difícil.",
+   "descricao": "Acrobacia é a perícia de controlar o próprio corpo em movimentos difíceis: cambalhotas, saltos mortais, giros no ar, mergulhos e quedas amortecidas. Ela permite atravessar uma viga estreita sem cair, escapar rolando de um tombo que machucaria qualquer um, ou aterrissar de pé depois de um salto maior do que parece seguro.\n\nEm combate, um teste bem-sucedido pode ajudar a driblar um oponente, sair de uma posição ruim sem tropeçar ou fazer uma manobra vistosa sob pressão. Ela se confunde com força bruta e fôlego, mas é outra coisa: cobre equilíbrio e controle fino, não resistência. Armadura pesada, chão instável ou pouco espaço tornam o teste mais difícil.",
    "exemplos": ["Pular de telhado em telhado numa perseguição pelos becos de uma vila.", "Rolar ao cair de um alçapão de masmorra para não se machucar.", "Fugir de um golpe de espada com uma cambalhota para trás.", "Atravessar uma viga podre sobre um fosso dentro de uma ruína."],
    "dica_mesa": "Vale a pena narrar a cena mesmo num teste rotineiro: Acrobacia costuma render boas imagens na masmorra."
   },
   "adaga-de-esgrima": {
-   "descricao": "Adaga de Esgrima é a perícia de usar uma lâmina curta segurada na mão que não empunha a arma principal, quase sempre só para aparar e criar aberturas, e não para golpear com força. É a arma clássica do duelista que luta com uma espada numa mão e uma faca curta na outra.\n\nEla não substitui a perícia da arma principal: você ainda testa a arma de ataque para golpear, e usa esta perícia apenas quando quer aparar ou estorvar com a lâmina secundária. Quem já sabe lutar com facas ou espadas curtas tem alguma facilidade para pegar o jeito.",
+   "descricao": "Adaga de Esgrima é a perícia de usar uma lâmina curta segurada na mão que não empunha a arma principal, quase sempre só para aparar e criar aberturas, e não para golpear com força. É a arma clássica do duelista que luta com uma espada numa mão e uma faca curta na outra.\n\nEla não substitui a perícia da arma principal: o ataque continua sendo testado com a arma de ataque, e esta perícia só entra apenas quando quer aparar ou estorvar com a lâmina secundária. Quem já sabe lutar com facas ou espadas curtas tem alguma facilidade para pegar o jeito.",
    "exemplos": ["Um duelista de capa e espada apara com a adaga curta enquanto ataca com a lâmina longa.", "Um mercenário treinado guarda uma faca na outra mão só para desviar golpes num confronto de rua.", "Um espadachim de escola antiga ensina o aluno a usar as duas mãos numa briga de taverna."],
    "relacionados": ["capa"]
   },
@@ -137,7 +137,7 @@
   },
   "besta": {
    "descricao": "Besta é atirar com bestas de mão, mirando e acionando o gatilho que solta a corda tensionada por um mecanismo. É mais fácil de aprender o básico do que o Arco, já que o mecanismo faz parte do trabalho de mirar, mas recarregar costuma ser mais lento.\n\nEla não substitui Arco nem é substituída por ele: são armas com mecânica diferente e cada uma pede a própria perícia, embora ambas sirvam ao mesmo papel de arma de longa distância em combate ou caça.",
-   "exemplos": ["Um guarda de caravana atira com a besta contra assaltantes na estrada.", "Caçar javalis com uma besta pesada, mais fácil de mirer sem tanto treino.", "Defender uma muralha com bestas quando não há arqueiros treinados suficientes.", "Um caçador furtivo prefere a besta por poder mirar com calma antes de disparar."],
+   "exemplos": ["Um guarda de caravana atira com a besta contra assaltantes na estrada.", "Caçar javalis com uma besta pesada, mais fácil de mirar sem tanto treino.", "Defender uma muralha com bestas quando não há arqueiros treinados suficientes.", "Um caçador furtivo prefere a besta por poder mirar com calma antes de disparar."],
    "relacionados": ["arco"]
   },
   "boleadeira": {

@@ -15,22 +15,22 @@
     },
     "mochila-pequena": {
       "descricao": "Uma mochila de tamanho reduzido, feita para carregar o essencial sem pesar demais nas costas. Comparada à mochila grande, cabe bem menos coisa, mas é mais discreta e mais confortável para longas caminhadas ou para quem precisa se mover rápido e sem ruído.",
-      "exemplos": ["Você leva só a mochila pequena na incursão rápida à ruína, deixando o resto do equipamento no acampamento.", "A mochila pequena não tem espaço para todo o saque que vocês encontraram na cripta."],
+      "exemplos": ["O batedor leva só a mochila pequena na incursão rápida à ruína, deixando o resto do equipamento no acampamento.", "A mochila pequena não tem espaço para todo o saque que o grupo encontrou na cripta."],
       "relacionados": ["mochila", "algibeira-bolsa-pequena"]
     },
     "mochila": {
       "descricao": "Uma mochila grande de carga, pensada para levar provisões, cobertores, ferramentas e o grosso do equipamento de uma expedição mais longa. Carrega bastante, mas também pesa e atrapalha movimentos mais ágeis, como escalar ou correr em silêncio.",
-      "exemplos": ["A mochila cheia de provisões pesa nas costas durante toda a subida da montanha.", "Vocês trocam a mochila grande por uma pequena antes de entrar de fininho na masmorra.", "Um golpe nas costas é parcialmente amortecido pela mochila cheia."],
+      "exemplos": ["A mochila cheia de provisões pesa nas costas durante toda a subida da montanha.", "O grupo troca a mochila grande por uma pequena antes de entrar de fininho na masmorra.", "Um golpe nas costas é parcialmente amortecido pela mochila cheia."],
       "relacionados": ["mochila-pequena", "alforjes"]
     },
     "odre-de-vinho": {
       "descricao": "Um recipiente de couro costurado e untado, usado para carregar vinho, água ou outro líquido, dobrável e leve quando vazio. É mais resistente a quedas que uma garrafa de cerâmica, mas pode vazar ou ganhar gosto do couro depois de muito uso.",
-      "exemplos": ["Você passa o odre de vinho entre os companheiros ao redor da fogueira depois de um dia difícil de estrada.", "O odre vazio dobra fácil e cabe amassado no fundo da mochila.", "Uma facada de raspão no odre faz o vinho escorrer por toda a bagagem."],
+      "exemplos": ["O odre de vinho passa de mão em mão entre os companheiros ao redor da fogueira depois de um dia difícil de estrada.", "O odre vazio dobra fácil e cabe amassado no fundo da mochila.", "Uma facada de raspão no odre faz o vinho escorrer por toda a bagagem."],
       "relacionados": ["garrafa-ceramica", "cantil"]
     },
     "oleo": {
       "descricao": "Óleo combustível vendido em pequenas porções, usado principalmente para abastecer lampiões e manter a chama acesa por mais tempo. Também serve, em menor escala, para lubrificar dobradiças, cadeados emperrados ou couro ressecado.",
-      "exemplos": ["Vocês reabastecem o lampião com óleo antes de descer mais fundo na masmorra.", "Um pouco de óleo nas dobradiças da porta velha evita o rangido que denunciaria a entrada silenciosa.", "Sem óleo de reserva, o lampião se apaga bem antes do fim da noite."],
+      "exemplos": ["O grupo reabastece o lampião com óleo antes de descer mais fundo na masmorra.", "Um pouco de óleo nas dobradiças da porta velha evita o rangido que denunciaria a entrada silenciosa.", "Sem óleo de reserva, o lampião se apaga bem antes do fim da noite."],
       "relacionados": ["lampiao"]
     },
     "paraquedas": {
@@ -45,7 +45,7 @@
     },
     "pelagem-de-animal": {
       "descricao": "Um leito feito de peles de animal curtidas, usado para dormir ao relento com mais conforto e calor do que direto no chão frio. É quente enquanto seca, mas perde boa parte da proteção contra o frio se ficar encharcada, e então demora bastante a secar de novo.",
-      "exemplos": ["Vocês estendem as peles perto do fogo para dormir aquecidos na noite gelada da montanha.", "Depois da travessia do rio, a pelagem encharcada perde toda a proteção contra o frio da noite.", "O caçador troca sua pelagem velha por uma nova depois de anos de uso na estrada."],
+      "exemplos": ["O grupo estende as peles perto do fogo para dormir aquecidos na noite gelada da montanha.", "Depois da travessia do rio, a pelagem encharcada perde toda a proteção contra o frio da noite.", "O caçador troca sua pelagem velha por uma nova depois de anos de uso na estrada."],
       "relacionados": ["cobertor", "saco-de-dormir"]
     },
     "querosene": {
@@ -56,12 +56,12 @@
     },
     "racao-de-viagem": {
       "descricao": "Uma refeição simples e durável, pensada para aguentar dias ou semanas de viagem sem estragar, geralmente pão duro, carne seca e frutas desidratadas. Não é saborosa nem farta, mas evita que o grupo passe fome numa jornada longa sem acesso a vilas ou caça.",
-      "exemplos": ["Vocês reabastecem as rações de viagem antes de partir para o deserto, sabendo que não haverá vilas no caminho.", "Depois de duas semanas, até a ração de viagem mais bem preparada começa a enjoar.", "Sem rações suficientes, o grupo precisa parar para caçar ou pescar antes de seguir viagem."],
+      "exemplos": ["O grupo reabastece as rações de viagem antes de partir para o deserto, sabendo que não haverá vilas no caminho.", "Depois de duas semanas, até a ração de viagem mais bem preparada começa a enjoar.", "Sem rações suficientes, o grupo precisa parar para caçar ou pescar antes de seguir viagem."],
       "relacionados": ["anzol-e-linha"]
     },
     "receptor-gps": {
       "descricao": "Um dispositivo de navegação que recebe sinais de satélites e informa a localização exata de quem o carrega, mesmo sem qualquer ponto de referência visível. Depende inteiramente de uma rede de satélites orbitando o mundo, algo muito além do que qualquer instrumento de Adamar poderia oferecer.",
-      "exemplos": ["Um receptor GPS diria exatamente onde vocês estão, mesmo perdidos no meio da floresta cerrada.", "Sem satélite algum para captar, o aparelho não passaria de uma caixa muda."],
+      "exemplos": ["Um receptor GPS diria exatamente onde o grupo está, mesmo perdidos no meio da floresta cerrada.", "Sem satélite algum para captar, o aparelho não passaria de uma caixa muda."],
       "em_adamar": "Não existe em Adamar: depende de satélites e de uma rede orbital, tecnologia impensável para o cenário. Navegação em Adamar depende de mapas, estrelas e perícia de Navegação ou Sobrevivência.",
       "relacionados": ["bussola"]
     },
@@ -78,28 +78,28 @@
     },
     "saco-de-dormir": {
       "descricao": "Um saco acolchoado que envolve o corpo inteiro durante o sono, mais quente e mais prático de carregar enrolado do que um simples cobertor. Depende de um tecido acolchoado costurado que não é produzido no cenário.",
-      "exemplos": ["Um saco de dormir manteria você aquecido a noite toda sem precisar ficar perto do fogo.", "Sem esse tecido acolchoado, dormir ao relento depende de cobertores e peles empilhadas."],
+      "exemplos": ["Um saco de dormir manteria o viajante aquecido a noite toda sem precisar ficar perto do fogo.", "Sem esse tecido acolchoado, dormir ao relento depende de cobertores e peles empilhadas."],
       "em_adamar": "Não existe em Adamar nesse formato específico: o tecido acolchoado e costurado do saco de dormir moderno é além do cenário. Cobertores e peles cumprem esse papel no cenário.",
       "relacionados": ["cobertor", "pelagem-de-animal"]
     },
     "tocha": {
       "descricao": "Um cabo de madeira com a ponta embebida em resina ou breu, que arde por um bom tempo e ilumina bem o suficiente para andar por lugares escuros. É barata e fácil de acender, mas produz fumaça, pinga resina acesa e deixa as mãos ocupadas segurando-a.",
-      "exemplos": ["Vocês acendem tochas antes de descer os degraus escuros da cripta.", "A tocha se apaga de repente com uma rajada de vento na entrada da caverna, deixando todos no escuro por um instante.", "Segurando a tocha numa mão, você perde parte da destreza para lutar com a outra."],
+      "exemplos": ["O grupo acende tochas antes de descer os degraus escuros da cripta.", "A tocha se apaga de repente com uma rajada de vento na entrada da caverna, deixando todos no escuro por um instante.", "Quem segura a tocha numa mão perde parte da destreza para lutar com a outra."],
       "relacionados": ["lampiao", "vela-de-sebo"]
     },
     "vara-2m": {
       "descricao": "Uma vara de madeira comprida, simples e versátil, usada para armar barracas pequenas, testar o chão à frente numa masmorra suspeita de armadilhas ou improvisar uma alavanca curta. Não é uma arma de verdade, mas serve em apuros como cajado improvisado.",
-      "exemplos": ["Você bate a vara no chão à frente para testar se há um alçapão escondido sob a poeira.", "A vara serve para armar a barraca pequena do acampamento.", "Numa emergência, a vara vira arma improvisada contra um oponente desarmado."],
+      "exemplos": ["O explorador bate a vara no chão à frente para testar se há um alçapão escondido sob a poeira.", "A vara serve para armar a barraca pequena do acampamento.", "Numa emergência, a vara vira arma improvisada contra um oponente desarmado."],
       "relacionados": ["barraca-2-pessoas", "vara-3m"]
     },
     "vara-3m": {
       "descricao": "Uma vara de madeira mais longa que a comum, usada para armar barracas maiores ou alcançar algo fora do alcance normal do braço, como testar a profundidade de uma poça escura ou empurrar algo de longe com segurança. Por ser mais comprida, é mais incômoda de carregar e não cabe fácil em espaços apertados.",
-      "exemplos": ["Vocês usam a vara longa para medir a profundidade da água turva antes de atravessar.", "A vara longa não passa pelo corredor estreito da masmorra sem esbarrar nas paredes.", "Duas dessas varas sustentam a barraca grande do acampamento da caravana."],
+      "exemplos": ["O grupo usa a vara longa para medir a profundidade da água turva antes de atravessar.", "A vara longa não passa pelo corredor estreito da masmorra sem esbarrar nas paredes.", "Duas dessas varas sustentam a barraca grande do acampamento da caravana."],
       "relacionados": ["vara-2m", "barraca-4-pessoas"]
     },
     "vela-de-sebo": {
       "descricao": "Uma vela feita de gordura animal, meio fumacenta e de cheiro forte, mas barata e comum, capaz de durar bastante tempo acesa. Ilumina pouco mais que um punhado de passos ao redor e se apaga fácil com uma corrente de ar.",
-      "exemplos": ["Você acende uma vela de sebo para ler o pergaminho antigo na penumbra do estúdio.", "A vela de sebo se apaga com a corrente de ar que entra pela fresta da porta.", "O cheiro de gordura queimada da vela de sebo enche o pequeno quarto alugado."],
+      "exemplos": ["O estudioso acende uma vela de sebo para ler o pergaminho antigo na penumbra do estúdio.", "A vela de sebo se apaga com a corrente de ar que entra pela fresta da porta.", "O cheiro de gordura queimada da vela de sebo enche o pequeno quarto alugado."],
       "relacionados": ["tocha", "lampiao"]
     },
     "maquina-de-escrever": {
@@ -138,17 +138,17 @@
     },
     "radio-transistor": {
       "descricao": "Um rádio receptor simples, que só recebe transmissões de estações distantes, sem poder responder ou transmitir nada de volta. Serve para ouvir notícias e avisos transmitidos por outra pessoa, não para conversar com ninguém.",
-      "exemplos": ["Um rádio transistor deixaria vocês ouvirem avisos transmitidos de uma torre distante, sem poder responder.", "Sem nenhuma estação transmitindo por perto, o rádio fica em silêncio absoluto."],
+      "exemplos": ["Um rádio transistor deixaria o grupo ouvir avisos transmitidos de uma torre distante, sem poder responder.", "Sem nenhuma estação transmitindo por perto, o rádio fica em silêncio absoluto."],
       "em_adamar": "Não existe em Adamar: depende de uma rede de transmissão de rádio que não existe no cenário. Notícias em Adamar circulam por arautos, cartazes e boca a boca."
     },
     "tablete-de-cera": {
       "descricao": "Uma pequena tábua coberta de cera macia, onde se escreve raspando com um estilete e depois se apaga alisando a cera de novo, permitindo reaproveitar o mesmo tablete várias vezes. É prático para anotações rápidas ou rascunhos, mas não guarda nada de forma permanente: qualquer descuido apaga o que estava escrito.",
-      "exemplos": ["Você anota os nomes dos suspeitos no tablete de cera antes de reportar tudo ao capitão da guarda.", "Um tropeço faz o tablete cair e alisar a cera sem querer, apagando as anotações da investigação.", "O mestre de obras usa um tablete de cera para rascunhar medidas antes de passá-las a limpo em pergaminho."],
+      "exemplos": ["O investigador anota os nomes dos suspeitos no tablete de cera antes de reportar tudo ao capitão da guarda.", "Um tropeço faz o tablete cair e alisar a cera sem querer, apagando as anotações da investigação.", "O mestre de obras usa um tablete de cera para rascunhar medidas antes de passá-las a limpo em pergaminho."],
       "relacionados": ["kit-de-escriba"]
     },
     "tambor": {
       "descricao": "Um tambor grande, usado para transmitir sinais sonoros simples a uma boa distância, seguindo padrões combinados de antemão entre quem toca e quem escuta. Não carrega mensagens complexas, só avisos curtos e diretos, como alerta de ataque ou chamado de reunião, e qualquer um por perto também escuta o sinal.",
-      "exemplos": ["O vigia bate o tambor três vezes, sinal combinado de que forasteiros se aproximam da vila.", "De longe, o som grave do tambor avisa toda a região de que algo está errado.", "Sem conhecer o código do tambor local, vocês não entendem o que aquele ritmo estranho está anunciando."]
+      "exemplos": ["O vigia bate o tambor três vezes, sinal combinado de que forasteiros se aproximam da vila.", "De longe, o som grave do tambor avisa toda a região de que algo está errado.", "Sem conhecer o código do tambor local, ninguém do grupo entende o que aquele ritmo estranho está anunciando."]
     },
     "telefone-por-satelite": {
       "descricao": "Um telefone que se conecta através de satélites, permitindo falar com qualquer lugar do mundo, mesmo longe de qualquer torre de comunicação terrestre. Depende de uma rede orbital inteira para funcionar, algo que nenhuma engenharia de Adamar seria capaz de sustentar.",
@@ -163,7 +163,7 @@
     },
     "sela-e-arreios": {
       "descricao": "Uma sela comum e o conjunto básico de arreios que prendem tudo no lugar sobre o cavalo, o equipamento padrão para montar com conforto e controle em viagens do dia a dia. Sem sela, ainda dá para montar, mas cansa muito mais rápido e dificulta lutar ou manobrar montado.",
-      "exemplos": ["Vocês selam os cavalos ao amanhecer antes de retomar a viagem pela estrada.", "Sem sela, aquela cavalgada longa deixaria o cavaleiro dolorido e o cavalo mais cansado.", "Um arreio mal ajustado escorrega no meio da travessia, quase derrubando o cavaleiro."],
+      "exemplos": ["O grupo sela os cavalos ao amanhecer antes de retomar a viagem pela estrada.", "Sem sela, aquela cavalgada longa deixaria o cavaleiro dolorido e o cavalo mais cansado.", "Um arreio mal ajustado escorrega no meio da travessia, quase derrubando o cavaleiro."],
       "relacionados": ["bridao-e-redea", "estribos", "sela-de-combate"]
     },
     "microfone-a-laser": {
@@ -190,7 +190,7 @@
     },
     "oculos-de-visao-noturna": {
       "descricao": "Óculos especiais que amplificam a pouca luz disponível, permitindo enxergar razoavelmente bem no escuro quase completo sem precisar de tocha ou lampião, que denunciariam a posição de quem os carrega. Em escuridão absoluta, sem qualquer luz para amplificar, ainda assim não servem de muito.",
-      "exemplos": ["Com óculos de visão noturna, vocês cruzariam o pátio escuro sem precisar acender luz alguma e chamar atenção.", "Numa masmorra sem nenhuma fresta de luz, mesmo esses óculos não ajudariam muito."],
+      "exemplos": ["Com óculos de visão noturna, o grupo cruzaria o pátio escuro sem precisar acender luz alguma e chamar atenção.", "Numa masmorra sem nenhuma fresta de luz, mesmo esses óculos não ajudariam muito."],
       "em_adamar": "Não existe em Adamar: amplificação óptica de luz é tecnologia muitíssimo além do cenário. Enxergar no escuro no cenário depende de tochas, lampiões ou da rara vantagem de Visão na Escuridão de alguns poucos indivíduos.",
       "relacionados": ["lanterna-pesada"]
     },
@@ -207,21 +207,21 @@
     },
     "pa": {
       "descricao": "Uma pá comum, de cabo de madeira e lâmina de metal, usada para escavar terra solta — abrir uma vala, enterrar um corpo, cavar uma cova rasa em busca de algo enterrado. Não serve bem contra rocha ou solo muito compactado, que exigem picareta.",
-      "exemplos": ["Vocês cavam a cova às pressas com a pá, antes que o nascer do sol revele o que fizeram durante a noite.", "A pá emperra ao bater numa camada de rocha logo abaixo da terra solta.", "Um golpe de pá na cabeça de um assaltante desprevenido serve bem como arma improvisada."],
+      "exemplos": ["O grupo cava a cova às pressas com a pá, antes que o nascer do sol revele o que fez durante a noite.", "A pá emperra ao bater numa camada de rocha logo abaixo da terra solta.", "Um golpe de pá na cabeça de um assaltante desprevenido serve bem como arma improvisada."],
       "relacionados": ["picareta-equipamento"]
     },
     "pe-de-cabra-1m": {
       "descricao": "Uma barra de metal comprida, com uma ponta curva, feita para forçar frestas, arrancar tábuas pregadas ou arrombar portas e baús trancados na força bruta. Faz barulho e deixa marcas evidentes, então não é uma ferramenta discreta, mas resolve rápido o que uma gazua não consegue.",
-      "exemplos": ["Sem tempo para gazuas, vocês forçam a porta trancada com o pé-de-cabra, no braço.", "O barulho do pé-de-cabra arrombando o baú ecoa pelo corredor e chama atenção da guarda próxima.", "Numa emergência, o pé-de-cabra também serve como arma improvisada de porrada."],
+      "exemplos": ["Sem tempo para gazuas, o grupo força a porta trancada com o pé-de-cabra, no braço.", "O barulho do pé-de-cabra arrombando o baú ecoa pelo corredor e chama atenção da guarda próxima.", "Numa emergência, o pé-de-cabra também serve como arma improvisada de porrada."],
       "relacionados": ["gazuas", "picareta-equipamento"]
     },
     "pedra-de-amolar": {
       "descricao": "Uma pedra áspera usada para afiar o fio de lâminas, mantendo espadas, facas e machados cortando bem depois do desgaste natural do uso. Sem manutenção periódica, qualquer lâmina vai perdendo o fio aos poucos, cortando cada vez pior contra roupa e armadura.",
-      "exemplos": ["Antes da batalha, os soldados passam a pedra de amolar em suas espadas ao redor do fogo.", "Uma lâmina há muito sem amolar corta bem pior do que deveria contra a armadura do inimigo.", "Sem pedra de amolar por perto, vocês só conseguem improvisar o afiamento com uma rocha comum qualquer."]
+      "exemplos": ["Antes da batalha, os soldados passam a pedra de amolar em suas espadas ao redor do fogo.", "Uma lâmina há muito sem amolar corta bem pior do que deveria contra a armadura do inimigo.", "Sem pedra de amolar por perto, só resta improvisar o afiamento com uma rocha comum qualquer."]
     },
     "picareta-equipamento": {
       "descricao": "Uma ferramenta pesada com uma ponta afiada e outra em forma de lâmina, feita para escavar terra dura e rocha, algo que uma pá comum não consegue sozinha. É comum entre mineiros, pedreiros e quem precisa abrir caminho por rocha ou entulho.",
-      "exemplos": ["Os mineiros abrem caminho na rocha com picaretas, seguindo a veia de minério na parede da galeria.", "Vocês usam a picareta para arrombar a parede fina que separa as duas câmaras da masmorra.", "Sem picareta, cavar através daquele entulho de pedra levaria o dobro do tempo."],
+      "exemplos": ["Os mineiros abrem caminho na rocha com picaretas, seguindo a veia de minério na parede da galeria.", "O grupo usa a picareta para arrombar a parede fina que separa as duas câmaras da masmorra.", "Sem picareta, cavar através daquele entulho de pedra levaria o dobro do tempo."],
       "relacionados": ["pa"]
     },
     "roca-de-tear": {

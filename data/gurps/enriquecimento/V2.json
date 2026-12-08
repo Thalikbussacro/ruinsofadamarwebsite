@@ -2,14 +2,14 @@
   "lista": "vantagens",
   "itens": {
     "abascanto-resistencia-a-magia": {
-      "descricao": "Resistência à Magia é uma vantagem comprada em níveis que dificulta que feitiços lançados à distância afetem você: cada nível soma como penalidade à jogada de quem tenta enfeitiçá-lo diretamente. Ela não impede que você seja atingido por uma arma comum, por uma armadilha ou por qualquer efeito que não seja magia — só interfere quando alguém precisa fazer um teste para acertar um feitiço em você.\n\nO detalhe que costuma surpreender é que essa mesma resistência atrapalha feitiços bons: um curandeiro amigo sente a mesma dificuldade para curá-lo que um inimigo sentiria para amaldiçoá-lo, a menos que você relaxe a guarda de propósito. Em compensação, quem tem esse dom em geral não desenvolve o dom de lançar magia: a mesma resistência que barra a magia alheia tende a impedir o controle da própria.",
+      "descricao": "Resistência à Magia é uma vantagem comprada em níveis que dificulta que feitiços lançados à distância afetem o personagem: cada nível soma como penalidade à jogada de quem tenta enfeitiçá-lo diretamente. Ela não impede que o personagem seja atingido por uma arma comum, por uma armadilha ou por qualquer efeito que não seja magia — só interfere quando alguém precisa fazer um teste para acertar um feitiço nele.\n\nO detalhe que costuma surpreender é que essa mesma resistência atrapalha feitiços bons: um curandeiro amigo sente a mesma dificuldade para curá-lo que um inimigo sentiria para amaldiçoá-lo, a menos que ele relaxe a guarda de propósito. Em compensação, quem tem esse dom em geral não desenvolve o dom de lançar magia: a mesma resistência que barra a magia alheia tende a impedir o controle da própria.",
       "exemplos": [
         "Um caçador de ruínas que sobreviveu a um ritual amaldiçoado carrega esse dom sem saber a causa, e feitiços de proteção de aliados escorregam por ele tanto quanto as maldições dos inimigos.",
         "Diante de um mago hostil numa masmorra, o grupo empurra à frente o companheiro resistente à magia, sabendo que os feitiços do inimigo terão mais dificuldade em grudar nele.",
         "Ao tentar receber a bênção de um sacerdote antes da batalha, o personagem precisa avisar que vai baixar a guarda, ou a bênção simplesmente não pega."
       ],
       "em_adamar": "Como qualquer vantagem ligada a sentir ou resistir à magia, fica com o narrador: ele decide se esse dom existe na sua origem e como ele se manifesta num mundo onde a própria magia já é rara.",
-      "dica_mesa": "Se você tem essa vantagem, avise sempre que quiser receber um feitiço amigável, ou o narrador vai aplicar a resistência contra ele também.",
+      "dica_mesa": "Quem tem essa vantagem deve avisar sempre que quiser receber um feitiço amigável, ou o narrador vai aplicar a resistência contra ele também.",
       "relacionados": ["aptidao-magica", "escudo-mental"]
     },
     "abencoado": {
@@ -234,7 +234,7 @@
         "Um mercador viajante percebe, tarde, que todos os amigos de infância já se foram, enquanto ele segue firme e são."
       ],
       "em_adamar": "Viver muito além do normal é uma exceção clara à Materialidade do mundo, então fica reservada para combinar com o narrador.",
-      "dica_mesa": "Pense no peso narrativo de sobreviver a quem você ama: essa vantagem rende mais drama do que vantagem mecânica."
+      "dica_mesa": "Pensar no peso narrativo de sobreviver a quem se ama: essa vantagem rende mais drama do que vantagem mecânica."
     },
     "mestre-de-armas": {
       "descricao": "Mestre de Armas é uma vantagem cinematográfica que representa um treinamento tão profundo com determinadas armas que o personagem passa a usá-las com uma facilidade acima de qualquer treino comum, aproveitando melhor perícias relacionadas a esse grupo específico de armas. As versões variam desde uma única arma até grandes classes, como todas as armas com lâmina ou todo o arsenal de combate corpo a corpo.\n\nÉ o tipo de vantagem que define o guerreiro lendário cujo domínio de uma arma parece quase sobrenatural, mesmo sem magia envolvida. Costuma ser vista como exagerada demais para campanhas que tratam o combate como perigoso e realista.",
@@ -266,7 +266,7 @@
         "Numa negociação que parecia cordial, uma sensação súbita avisa que a conversa está prestes a dar muito errado."
       ],
       "em_adamar": "Prever perigo por instinto quase infalível é um recurso cinematográfico, então cabe ao narrador decidir se e quando ele se manifesta.",
-      "dica_mesa": "Trate o aviso como sensação, não como informação: cabe a você decidir como reagir a ele.",
+      "dica_mesa": "Tratar o aviso como sensação, não como informação: cabe ao jogador decidir como reagir a ele.",
       "relacionados": ["intuicao", "venturoso"]
     },
     "oraculo": {
@@ -331,7 +331,7 @@
         "Uma palavra estranha escapa de seus lábios durante um sonho febril, numa língua morta que nenhum estudioso da vila reconhece."
       ],
       "em_adamar": "Memórias de vidas passadas implicam algum tipo de ciclo sobrenatural de existência, então ficam reservadas para combinar com o narrador.",
-      "dica_mesa": "Deixe as memórias surgirem aos poucos e sem controle total: o mistério de quem você foi é parte do que torna essa vantagem interessante."
+      "dica_mesa": "Deixar as memórias surgirem aos poucos e sem controle total: o mistério de quem o personagem foi é parte do que torna essa vantagem interessante."
     },
     "serendipidade": {
       "descricao": "Serendipidade dá ao personagem coincidências felizes vindas do nada: a pessoa certa passando na hora certa, o item procurado encontrado por acaso, a informação que só faltava chegando sozinha. Cada nível comprado garante um desses golpes de sorte por sessão, sempre moderados o bastante para não resolver a aventura inteira de uma vez.\n\nÉ uma vantagem puramente cinematográfica que existe para dar ao jogador uma ferramenta narrativa de virada, mais do que uma capacidade do próprio personagem — ele não 'faz' a sorte acontecer, ela simplesmente acontece perto dele.",

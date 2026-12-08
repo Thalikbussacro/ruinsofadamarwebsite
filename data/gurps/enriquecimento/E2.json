@@ -2,7 +2,7 @@
   "lista": "equipamento",
   "itens": {
     "zarabatana": {
-      "descricao": "A zarabatana é um tubo comprido pelo qual você sopra dardos pequenos e leves, usando a perícia própria Zarabatana. É uma das armas de distância mais silenciosas que existem: não faz estalo de corda nem estrondo, só o sopro do atirador, o que a torna ideal para quem precisa agir sem ser notado. Em compensação, o dardo carrega pouca força e o alcance útil é curto, então sozinha ela quase não fere ninguém — seu verdadeiro valor aparece quando o dardo carrega algum veneno ou toxina, já que aí o problema não é o ferimento em si, mas o que ele injeta.\n\nExige fôlego e concentração no momento do sopro, então correr, estar ferido ou ter acabado de se esforçar atrapalha a pontaria. Também não serve para nada em combate corpo a corpo.",
+      "descricao": "A zarabatana é um tubo comprido pelo qual se sopram dardos pequenos e leves, usando a perícia própria Zarabatana. É uma das armas de distância mais silenciosas que existem: não faz estalo de corda nem estrondo, só o sopro do atirador, o que a torna ideal para quem precisa agir sem ser notado. Em compensação, o dardo carrega pouca força e o alcance útil é curto, então sozinha ela quase não fere ninguém — seu verdadeiro valor aparece quando o dardo carrega algum veneno ou toxina, já que aí o problema não é o ferimento em si, mas o que ele injeta.\n\nExige fôlego e concentração no momento do sopro, então correr, estar ferido ou ter acabado de se esforçar atrapalha a pontaria. Também não serve para nada em combate corpo a corpo.",
       "exemplos": [
         "Um batedor sopra um dardo silencioso contra o cão de guarda antes que ele possa latir.",
         "Escondido entre as vigas do telhado, alguém usa a zarabatana para acertar o guarda isolado sem alarmar os outros.",
@@ -13,7 +13,7 @@
       "relacionados": ["boleadeira"]
     },
     "boleadeira": {
-      "descricao": "A boleadeira é um conjunto de cordas com pesos nas pontas, arremessado girando no ar para se enrolar nas pernas do alvo e derrubá-lo ou impedir que corra. Usa a perícia própria Boleadeira e não foi feita para ferir: seu efeito principal é imobilizar, então funciona melhor contra quem você quer capturar vivo ou impedir de fugir do que contra um inimigo que precisa ser derrotado em combate direto.\n\nSoltar-se de uma boleadeira bem lançada exige tempo e atenção, o que a torna útil para separar um alvo do resto do grupo antes que ele reaja ou peça ajuda. Contra alguém já parado ou preso, ela não acrescenta nada.",
+      "descricao": "A boleadeira é um conjunto de cordas com pesos nas pontas, arremessado girando no ar para se enrolar nas pernas do alvo e derrubá-lo ou impedir que corra. Usa a perícia própria Boleadeira e não foi feita para ferir: seu efeito principal é imobilizar, então funciona melhor contra quem se quer capturar vivo ou impedir de fugir do que contra um inimigo que precisa ser derrotado em combate direto.\n\nSoltar-se de uma boleadeira bem lançada exige tempo e atenção, o que a torna útil para separar um alvo do resto do grupo antes que ele reaja ou peça ajuda. Contra alguém já parado ou preso, ela não acrescenta nada.",
       "exemplos": [
         "Um caçador de recompensas derruba o fugitivo com a boleadeira em vez de sacar a espada.",
         "Um pastor da fronteira prende as patas de um lobo que ronda o rebanho à noite.",
@@ -24,7 +24,7 @@
       "relacionados": ["laco", "rede-grande", "rede-de-combate"]
     },
     "arco-longo": {
-      "descricao": "O arco longo é a versão mais alta e potente da família de arcos, todos usados com a mesma perícia Arco. Puxar a corda até a orelha exige bastante força física, mas em troca ele acerta mais forte e alcança mais longe que os arcos menores — é a escolha clássica de companhias de arqueiros e de caçadores de presas grandes. Por ser comprido, atrapalha em espaços fechados, matas cerradas, corredores de masmorra ou a cavalo: você precisa de espaço de sobra para erguer e puxar a arma inteira.\n\nEle não tem trava nem gatilho, então manter o alvo na mira por muito tempo cansa o braço, e usá-lo sem o treino certo é lento e impreciso — a diferença entre um arqueiro comum e um mestre é enorme.",
+      "descricao": "O arco longo é a versão mais alta e potente da família de arcos, todos usados com a mesma perícia Arco. Puxar a corda até a orelha exige bastante força física, mas em troca ele acerta mais forte e alcança mais longe que os arcos menores — é a escolha clássica de companhias de arqueiros e de caçadores de presas grandes. Por ser comprido, atrapalha em espaços fechados, matas cerradas, corredores de masmorra ou a cavalo: é preciso espaço de sobra para erguer e puxar a arma inteira.\n\nEle não tem trava nem gatilho, então manter o alvo na mira por muito tempo cansa o braço, e usá-lo sem o treino certo é lento e impreciso — a diferença entre um arqueiro comum e um mestre é enorme.",
       "exemplos": [
         "Arqueiros na muralha da vila disparam o arco longo contra os saqueadores antes que cheguem ao portão.",
         "Um caçador experiente abate um javali a uma distância segura, sem precisar se aproximar da fera.",
@@ -174,7 +174,7 @@
       "relacionados": ["funda"]
     },
     "arremessador-de-lanca": {
-      "descricao": "O arremessador de lança é um bastão com um encaixe na ponta que estende o alcance do braço do atirador, funcionando como uma alavanca para lançar dardos ou lanças pequenas com muito mais força e distância do que um arremesso a mão livre conseguiria. Usa a perícia própria Arremessador de Lança e é uma ferramenta de caça antiga, útil especialmente contra presas grandes ou perigosas que você prefere não enfrentar de perto.\n\nSozinho, ele não é uma arma: só serve combinado com os dardos ou lanças pequenas feitos para ele.",
+      "descricao": "O arremessador de lança é um bastão com um encaixe na ponta que estende o alcance do braço do atirador, funcionando como uma alavanca para lançar dardos ou lanças pequenas com muito mais força e distância do que um arremesso a mão livre conseguiria. Usa a perícia própria Arremessador de Lança e é uma ferramenta de caça antiga, útil especialmente contra presas grandes ou perigosas que é melhor não enfrentar de perto.\n\nSozinho, ele não é uma arma: só serve combinado com os dardos ou lanças pequenas feitos para ele.",
       "exemplos": [
         "Um caçador das terras selvagens usa o arremessador de lança contra uma fera grande demais para enfrentar de perto.",
         "Um batedor carrega dardos leves e o arremessador de lança para caçar sem gastar flechas.",
@@ -184,7 +184,7 @@
       "relacionados": ["lanca-de-arremesso", "azagaia-distancia"]
     },
     "machadinha-distancia": {
-      "descricao": "A machadinha de arremesso é um machado pequeno, balanceado especificamente para ser lançado, usando a perícia Arma de Arremesso (Maça/Machado). Por ser leve, você consegue carregar várias ao mesmo tempo e lançá-las em sequência rápida, mas cada uma bate consideravelmente mais fraco do que um machado grande usado em combate corpo a corpo.\n\nÉ a arma clássica de quem quer abrir a distância com um golpe rápido antes de partir para cima ou de recuar.",
+      "descricao": "A machadinha de arremesso é um machado pequeno, balanceado especificamente para ser lançado, usando a perícia Arma de Arremesso (Maça/Machado). Por ser leve, dá para carregar várias ao mesmo tempo e lançá-las em sequência rápida, mas cada uma bate consideravelmente mais fraco do que um machado grande usado em combate corpo a corpo.\n\nÉ a arma clássica de quem quer abrir a distância com um golpe rápido antes de partir para cima ou de recuar.",
       "exemplos": [
         "Um guerreiro carrega várias machadinhas no cinto para lançar antes do combate corpo a corpo.",
         "Um batedor de fronteira lança a machadinha contra um lobo isolado do bando.",
@@ -194,7 +194,7 @@
       "relacionados": ["machado-de-arremesso-distancia", "maca-de-arremesso", "maca-pequena-de-arremesso"]
     },
     "machado-de-arremesso-distancia": {
-      "descricao": "O machado de arremesso é maior e mais pesado que a machadinha, mas ainda balanceado para ser lançado com a perícia Arma de Arremesso (Maça/Machado). Ele bate mais forte que a machadinha por ser maior, porém você consegue carregar bem menos unidades ao mesmo tempo, então costuma ser reservado para um ou dois lançamentos certeiros antes de partir para outra arma.\n\nTambém funciona como machado de combate corpo a corpo comum, se for preciso.",
+      "descricao": "O machado de arremesso é maior e mais pesado que a machadinha, mas ainda balanceado para ser lançado com a perícia Arma de Arremesso (Maça/Machado). Ele bate mais forte que a machadinha por ser maior, porém dá para carregar bem menos unidades ao mesmo tempo, então costuma ser reservado para um ou dois lançamentos certeiros antes de partir para outra arma.\n\nTambém funciona como machado de combate corpo a corpo comum, se for preciso.",
       "exemplos": [
         "Um caçador de monstros guarda dois machados de arremesso só para o primeiro golpe contra a fera.",
         "Depois de lançar o machado de arremesso, o guerreiro segue o combate com a espada.",
@@ -224,7 +224,7 @@
       "relacionados": ["maca-de-arremesso", "machadinha-distancia"]
     },
     "arpao": {
-      "descricao": "O arpão é uma ponta de metal grande e farpada, presa a uma corda, lançada para fisgar e ferir o alvo à distância — e depois puxá-lo, prendê-lo ou simplesmente recuperar a arma. Usa a perícia própria Arma de Arremesso (Arpão), e as farpas fazem dele uma arma dolorosa de remover, o que o torna útil tanto para caçar criaturas grandes quanto para capturar ou arrastar um alvo que tenta fugir.\n\nÉ pesado e incômodo de carregar em quantidade, então normalmente você conta apenas com um ou dois.",
+      "descricao": "O arpão é uma ponta de metal grande e farpada, presa a uma corda, lançada para fisgar e ferir o alvo à distância — e depois puxá-lo, prendê-lo ou simplesmente recuperar a arma. Usa a perícia própria Arma de Arremesso (Arpão), e as farpas fazem dele uma arma dolorosa de remover, o que o torna útil tanto para caçar criaturas grandes quanto para capturar ou arrastar um alvo que tenta fugir.\n\nÉ pesado e incômodo de carregar em quantidade, então normalmente se conta apenas com um ou dois.",
       "exemplos": [
         "Um caçador de criaturas grandes usa o arpão para fisgar a fera antes que ela escape para a água.",
         "Presa numa corda, a arma permite ao grupo puxar de volta um inimigo ferido que tentava fugir.",
@@ -234,7 +234,7 @@
       "relacionados": ["laco", "lanca-de-arremesso"]
     },
     "faca-grande-de-arremesso": {
-      "descricao": "A faca grande de arremesso é balanceada especificamente para ser lançada com precisão, usando a perícia Arma de Arremesso (Faca). É mais pesada que a faca pequena, o que ajuda a acertar mais forte, mas você consegue carregar menos unidades e ela é um pouco mais lenta de sacar e lançar em sequência.\n\nTambém funciona normalmente como faca de combate corpo a corpo, se precisar.",
+      "descricao": "A faca grande de arremesso é balanceada especificamente para ser lançada com precisão, usando a perícia Arma de Arremesso (Faca). É mais pesada que a faca pequena, o que ajuda a acertar mais forte, mas dá para carregar menos unidades e ela é um pouco mais lenta de sacar e lançar em sequência.\n\nTambém funciona normalmente como faca de combate corpo a corpo, se precisar.",
       "exemplos": [
         "Um mercenário guarda três facas grandes de arremesso na bandoleira do peito.",
         "Depois de lançar a faca grande contra o batedor inimigo, o combatente parte para o corpo a corpo.",
@@ -244,7 +244,7 @@
       "relacionados": ["faca-pequena-de-arremesso", "adaga-de-arremesso"]
     },
     "faca-pequena-de-arremesso": {
-      "descricao": "A faca pequena de arremesso é leve e fácil de esconder, pensada para lançamentos rápidos em sequência usando a perícia Arma de Arremesso (Faca). Bate mais fraco que a faca grande, mas você consegue carregar bem mais unidades ao mesmo tempo e escondê-las em botas, mangas ou cintos sem chamar atenção.\n\nÉ a arma preferida de quem depende de discrição e de múltiplos arremessos rápidos.",
+      "descricao": "A faca pequena de arremesso é leve e fácil de esconder, pensada para lançamentos rápidos em sequência usando a perícia Arma de Arremesso (Faca). Bate mais fraco que a faca grande, mas dá para carregar bem mais unidades ao mesmo tempo e escondê-las em botas, mangas ou cintos sem chamar atenção.\n\nÉ a arma preferida de quem depende de discrição e de múltiplos arremessos rápidos.",
       "exemplos": [
         "Uma ladra esconde facas pequenas de arremesso nas botas e nas mangas da roupa.",
         "Um assassino lança três facas pequenas em sequência antes que o alvo perceba a ameaça.",
@@ -286,7 +286,7 @@
       "relacionados": ["faca-pequena-de-arremesso"]
     },
     "lanca-de-arremesso": {
-      "descricao": "A lança de arremesso é a mesma lança comum usada também em combate corpo a corpo, lançada com a perícia Arma de Arremesso (Lança) quando o alvo ainda está longe. Por ser mais pesada que uma azagaia feita só para arremesso, ela bate mais forte, mas você carrega poucas unidades e perde a arma de combate corpo a corpo se a lançar.\n\nÉ uma escolha de compromisso: uma única arma, boa nas duas situações, mas não especialista em nenhuma delas.",
+      "descricao": "A lança de arremesso é a mesma lança comum usada também em combate corpo a corpo, lançada com a perícia Arma de Arremesso (Lança) quando o alvo ainda está longe. Por ser mais pesada que uma azagaia feita só para arremesso, ela bate mais forte, mas cabem poucas unidades e, depois de lançada, ela deixa de servir no corpo a corpo.\n\nÉ uma escolha de compromisso: uma única arma, boa nas duas situações, mas não especialista em nenhuma delas.",
       "exemplos": [
         "Um guerreiro lança a própria lança contra o inimigo que se aproxima antes de sacar a espada.",
         "Sem outra arma de combate corpo a corpo, o lanceiro pensa duas vezes antes de arremessar a única lança que tem.",
@@ -296,7 +296,7 @@
       "relacionados": ["azagaia-distancia", "arremessador-de-lanca"]
     },
     "azagaia-distancia": {
-      "descricao": "A azagaia é uma lança leve, feita especificamente para ser arremessada a distâncias maiores do que uma lança comum alcançaria, usando a mesma perícia Arma de Arremesso (Lança). Por ser mais leve, você consegue carregar mais de uma, mas ela bate mais fraco que uma lança de combate e não é tão boa em combate corpo a corpo se sobrar só ela na mão.\n\nÉ a arma de quem planeja o combate à distância desde o início, não de quem está improvisando.",
+      "descricao": "A azagaia é uma lança leve, feita especificamente para ser arremessada a distâncias maiores do que uma lança comum alcançaria, usando a mesma perícia Arma de Arremesso (Lança). Por ser mais leve, dá para carregar mais de uma, mas ela bate mais fraco que uma lança de combate e não é tão boa em combate corpo a corpo se sobrar só ela na mão.\n\nÉ a arma de quem planeja o combate à distância desde o início, não de quem está improvisando.",
       "exemplos": [
         "Um batedor carrega um feixe de azagaias, prontas para serem lançadas antes do inimigo se aproximar.",
         "Um caçador prefere a azagaia à lança comum justamente por poder carregar várias.",

@@ -2,7 +2,7 @@
   "lista": "vantagens",
   "itens": {
     "abafador-de-mana": {
-      "descricao": "Abafador de Mana cria ao seu redor uma zona onde a magia fica mais fraca ou simplesmente para de funcionar, dependendo do quanto você investiu na vantagem. Quem tenta lançar um feitiço dentro dessa área sente a energia arcana escapar por entre os dedos: o efeito falha, sai capenga ou custa muito mais esforço, conforme o narrador decidir pelo nível da vantagem.\n\nA vantagem é passiva: não exige ação nem concentração, só estar por perto. Ela não distingue amigo de inimigo — se você anda com um conjurador aliado, o abafador atrapalha os dois igualmente, o que costuma gerar discussão de grupo sobre onde e quando usá-la.",
+      "descricao": "Abafador de Mana cria ao redor do personagem uma zona onde a magia fica mais fraca ou simplesmente para de funcionar, dependendo do quanto foi investido na vantagem. Quem tenta lançar um feitiço dentro dessa área sente a energia arcana escapar por entre os dedos: o efeito falha, sai capenga ou custa muito mais esforço, conforme o narrador decidir pelo nível da vantagem.\n\nA vantagem é passiva: não exige ação nem concentração, só estar por perto. Ela não distingue amigo de inimigo — quem anda com um conjurador aliado vê o abafador atrapalhar, os dois igualmente, o que costuma gerar discussão de grupo sobre onde e quando usá-la.",
       "exemplos": [
         "Um guardião amaldiçoado protege uma cripta e qualquer feitiço lançado perto dele simplesmente racha e se desfaz.",
         "Um exilado usa a presença constante do dom para escapar de perseguidores que dependiam de magia para rastreá-lo.",
@@ -16,7 +16,7 @@
       ]
     },
     "aderencia": {
-      "descricao": "Aderência deixa você grudar em paredes, tetos e outras superfícies verticais como uma lagartixa ou uma aranha, andando por elas sem precisar de corda, gancho ou apoio. Na maior parte das vezes você nem precisa testar perícia para isso: simplesmente sobe, desce e anda de cabeça para baixo dentro do seu passo normal, exceto quando a superfície é escorregadia demais (gelo liso, óleo) ou está sendo atacado enquanto escala.\n\nÉ diferente de escalar com perícia: aqui não há corda, não há cansaço extra e não há risco de queda por falha, salvo circunstâncias especiais que o narrador decida impor.",
+      "descricao": "Aderência permite grudar em paredes, tetos e outras superfícies verticais como uma lagartixa ou uma aranha, andando por elas sem precisar de corda, gancho ou apoio. Na maior parte das vezes nem é preciso testar perícia para isso: o personagem simplesmente sobe, desce e anda de cabeça para baixo dentro do passo normal, exceto quando a superfície é escorregadia demais (gelo liso, óleo) ou está sendo atacado enquanto escala.\n\nÉ diferente de escalar com perícia: aqui não há corda, não há cansaço extra e não há risco de queda por falha, salvo circunstâncias especiais que o narrador decida impor.",
       "exemplos": [
         "Algo sobe pela parede externa da torre e surge por uma janela que ninguém vigiava.",
         "Uma criatura foge de um combate correndo pelo teto de uma cripta, fora do alcance das armas comuns.",
@@ -42,7 +42,7 @@
       ]
     },
     "anfibio": {
-      "descricao": "Anfíbio significa que seu corpo está tão adaptado à água quanto à terra: você nada com a mesma naturalidade com que caminha, sem penalidade nos seus testes físicos dentro d'água e sem o cansaço extra que um humano comum sentiria tentando nadar por muito tempo. Isso não quer dizer que você respira debaixo d'água — para isso existe uma vantagem separada; aqui você só se move tão bem molhado quanto seco.\n\nÉ uma vantagem de corpo, não de talento: não te dá perícia de Natação de graça, só tira a maior parte das desvantagens de estar na água.",
+      "descricao": "Anfíbio significa que o corpo está tão adaptado à água quanto à terra: o personagem nada com a mesma naturalidade com que caminha, sem penalidade nos testes físicos dentro d'água e sem o cansaço extra que um humano comum sentiria tentando nadar por muito tempo. Isso não quer dizer que ele respira debaixo d'água — para isso existe uma vantagem separada; aqui ele só se move tão bem molhado quanto seco.\n\nÉ uma vantagem de corpo, não de talento: não dá perícia de Natação de graça, só tira a maior parte das desvantagens de estar na água.",
       "exemplos": [
         "Um povo lendário de beira de lago atravessa correntezas fortes sem esforço, deixando perseguidores comuns para trás.",
         "Uma criatura de pântano ataca viajantes tanto na margem quanto na água funda, sem perder ritmo na transição.",
@@ -52,7 +52,7 @@
       "dica_mesa": "Não confunda com respirar debaixo d'água: são vantagens diferentes, e um narrador pode dar uma sem a outra."
     },
     "apagado": {
-      "descricao": "Apagado representa não existir em nenhum registro oficial: sem certidão, sem cadastro, sem ficha em arquivo de autoridade nenhuma. Documentos, sistemas de identificação e verificações administrativas simplesmente não encontram nada sobre você, mesmo que você seja bem conhecido pessoalmente por quem já te viu.\n\nÉ uma vantagem pensada para cenários com burocracia, arquivos e identificação formal — o tipo de estrutura que um mundo mais moderno tem e que Adamar, feudal e de tecnologia simples, não possui do mesmo jeito.",
+      "descricao": "Apagado representa não existir em nenhum registro oficial: sem certidão, sem cadastro, sem ficha em arquivo de autoridade nenhuma. Documentos, sistemas de identificação e verificações administrativas simplesmente não encontram nada sobre o personagem, mesmo que ele seja bem conhecido pessoalmente por quem já o viu.\n\nÉ uma vantagem pensada para cenários com burocracia, arquivos e identificação formal — o tipo de estrutura que um mundo mais moderno tem e que Adamar, feudal e de tecnologia simples, não possui do mesmo jeito.",
       "exemplos": [
         "Um espião de uma cidade grande sumiria de qualquer lista de cidadãos, mesmo sob investigação oficial.",
         "Um fugitivo não aparece em nenhum cadastro de impostos ou recrutamento, por mais que as autoridades procurem.",
@@ -62,7 +62,7 @@
       "dica_mesa": "Se quiser o mesmo efeito narrativo em Adamar, resolva por interpretação e relações sociais, não por vantagem de ficha."
     },
     "arrebatador": {
-      "descricao": "Arrebatador dá a você um fascínio sobrenatural sobre quem olha para você: à primeira vista, testemunhas sentem uma atração ou admiração fora do normal, capaz de fazê-las hesitar em atacar, baixar a guarda ou simplesmente ficar paradas admirando você por um instante. Vítimas com vontade forte ou motivos fortes o bastante podem resistir, mas o efeito é automático e não exige esforço nenhum da sua parte — é só olhar para você.\n\nÉ um poder de presença, não de persuasão: não convence ninguém de nada, só distrai e desarma pela impressão que causa.",
+      "descricao": "Arrebatador dá ao personagem um fascínio sobrenatural sobre quem olha para ele: à primeira vista, testemunhas sentem uma atração ou admiração fora do normal, capaz de fazê-las hesitar em atacar, baixar a guarda ou simplesmente ficar paradas admirando-o por um instante. Vítimas com vontade forte ou motivos fortes o bastante podem resistir, mas o efeito é automático e não exige esforço nenhum: basta olhar para ele.\n\nÉ um poder de presença, não de persuasão: não convence ninguém de nada, só distrai e desarma pela impressão que causa.",
       "exemplos": [
         "Guardas de um portão hesitam um instante longo demais ao ver o rosto de quem se aproxima, tempo suficiente para passar sem ser detido.",
         "Uma criatura de conto de fadas usa esse encanto para atrair viajantes incautos para longe da estrada.",
@@ -72,7 +72,7 @@
       "dica_mesa": "Como toda vantagem de fascínio automático, use com moderação para não tirar a autonomia dos outros jogadores por rodadas inteiras."
     },
     "ataque-adicional": {
-      "descricao": "Ataque Adicional permite golpear mais de uma vez no seu turno, além do ataque normal que qualquer personagem já pode tentar. Cada nível representa mais um ataque extra, geralmente vindo de membros, órgãos ou reflexos fora do padrão humano — um monstro com várias garras, uma criatura com braços demais para contar.\n\nÉ uma vantagem de ofensiva pura: não melhora sua defesa nem sua pontaria, só multiplica quantas vezes você tenta bater por rodada, o que a torna cara e reservada a criaturas feitas para serem ameaças de combate memoráveis.",
+      "descricao": "Ataque Adicional permite golpear mais de uma vez no seu turno, além do ataque normal que qualquer personagem já pode tentar. Cada nível representa mais um ataque extra, geralmente vindo de membros, órgãos ou reflexos fora do padrão humano — um monstro com várias garras, uma criatura com braços demais para contar.\n\nÉ uma vantagem de ofensiva pura: não melhora a defesa nem a pontaria, só multiplica quantas vezes se tenta bater por rodada, o que a torna cara e reservada a criaturas feitas para serem ameaças de combate memoráveis.",
       "exemplos": [
         "Uma fera com garras nas quatro patas ataca com todas ao mesmo tempo, encurralando quem tenta fugir.",
         "Um horror de masmorra golpeia com cada um dos seus braços extras na mesma rodada de combate.",
@@ -86,7 +86,7 @@
       ]
     },
     "ataque-constritivo": {
-      "descricao": "Ataque Constritivo é a capacidade de prender e esmagar um alvo entre seus membros ou seu corpo, como uma serpente que se enrola na presa. Uma vez que você agarra o alvo, ele fica preso e sofre dano contínuo a cada rodada que continua enlaçado, e soltar-se exige força e sorte contra a sua.\n\nÉ pensado para criaturas de corpo alongado ou muito flexível — tentáculos, caudas, corpos serpentiformes — e costuma vir acompanhado de alguma vantagem de agarrão ou alcance extra para funcionar bem em jogo.",
+      "descricao": "Ataque Constritivo é a capacidade de prender e esmagar um alvo entre seus membros ou seu corpo, como uma serpente que se enrola na presa. Uma vez agarrado o alvo, ele fica preso e sofre dano contínuo a cada rodada que continua enlaçado, e soltar-se exige força e sorte contra a do atacante.\n\nÉ pensado para criaturas de corpo alongado ou muito flexível — tentáculos, caudas, corpos serpentiformes — e costuma vir acompanhado de alguma vantagem de agarrão ou alcance extra para funcionar bem em jogo.",
       "exemplos": [
         "Uma serpente gigante das ruínas se enrola em um viajante e aperta cada vez mais enquanto ele luta para se libertar.",
         "Algo com tentáculos saído da água prende um pescador pela cintura e o arrasta para o fundo.",
@@ -99,7 +99,7 @@
       ]
     },
     "ataque-inato": {
-      "descricao": "Ataque Inato é a vantagem genérica usada para dar a uma criatura ou personagem um ataque natural que não vem de arma comum: sopro de fogo, rajada de energia, ferrão venenoso, disparo de espinhos. Você escolhe o tipo de dano e alguns detalhes (alcance, se precisa de mira, se pode ser usado repetidas vezes), e o custo em pontos varia bastante conforme essas escolhas — por isso o custo aparece como \"variável\".\n\nEla é a base de muitos outros poderes exóticos deste livro: sempre que uma criatura tem \"um sopro\" ou \"uma rajada\" como parte do que faz, é essa vantagem, com sabores diferentes, que está por trás.",
+      "descricao": "Ataque Inato é a vantagem genérica usada para dar a uma criatura ou personagem um ataque natural que não vem de arma comum: sopro de fogo, rajada de energia, ferrão venenoso, disparo de espinhos. O jogador escolhe o tipo de dano e alguns detalhes (alcance, se precisa de mira, se pode ser usado repetidas vezes), e o custo em pontos varia bastante conforme essas escolhas — por isso o custo aparece como \"variável\".\n\nEla é a base de muitos outros poderes exóticos deste livro: sempre que uma criatura tem \"um sopro\" ou \"uma rajada\" como parte do que faz, é essa vantagem, com sabores diferentes, que está por trás.",
       "exemplos": [
         "Uma fera cospe uma rajada corrosiva quando encurralada, forçando o grupo a se espalhar.",
         "Um guardião de pedra dispara estilhaços afiados de dentro do próprio corpo contra quem se aproxima demais.",
@@ -127,7 +127,7 @@
       ]
     },
     "audicao-discriminatoria": {
-      "descricao": "Audição Discriminatória dá um ouvido tão apurado que você consegue distinguir sons que se misturariam para qualquer outra pessoa: reconhecer uma voz específica em meio a uma multidão, notar o batimento cardíaco de alguém escondido, perceber diferenças finas entre passos parecidos. Funciona como um sentido quase sobre-humano de análise sonora, não apenas de captar sons distantes.\n\nNão é o mesmo que ouvir mais longe (isso é Audição Parabólica) nem ouvir frequências que humanos não ouvem (isso é Audição Subsônica) — aqui o que muda é a precisão em separar e identificar o que já está ao alcance do ouvido.",
+      "descricao": "Audição Discriminatória dá um ouvido tão apurado que consegue distinguir sons que se misturariam para qualquer outra pessoa: reconhecer uma voz específica em meio a uma multidão, notar o batimento cardíaco de alguém escondido, perceber diferenças finas entre passos parecidos. Funciona como um sentido quase sobre-humano de análise sonora, não apenas de captar sons distantes.\n\nNão é o mesmo que ouvir mais longe (isso é Audição Parabólica) nem ouvir frequências que humanos não ouvem (isso é Audição Subsônica) — aqui o que muda é a precisão em separar e identificar o que já está ao alcance do ouvido.",
       "exemplos": [
         "Uma criatura reconhece pelo som dos passos qual dos guardas está se aproximando, mesmo sem vê-lo.",
         "Algo percebe que há um coração batendo rápido demais atrás de uma porta trancada.",
@@ -167,7 +167,7 @@
       "dica_mesa": "Serve mais para o horror visual da criatura do que para mecânica; combine com uma vantagem de ataque para ter efeito real na mesa."
     },
     "bracos-adicionais": {
-      "descricao": "Braços Adicionais dá a uma criatura mais braços do que o par comum, cada um podendo segurar, atacar ou manipular objetos de forma independente. O custo varia conforme quantos braços extras e o quanto eles são plenamente funcionais (alguns podem ser mais fracos ou limitados que os principais).\n\nCombinada com Ataque Adicional, ela permite golpear várias vezes por rodada com armas ou garras diferentes; sozinha, ela só resolve o problema de \"quantas coisas você consegue segurar ao mesmo tempo\".",
+      "descricao": "Braços Adicionais dá a uma criatura mais braços do que o par comum, cada um podendo segurar, atacar ou manipular objetos de forma independente. O custo varia conforme quantos braços extras e o quanto eles são plenamente funcionais (alguns podem ser mais fracos ou limitados que os principais).\n\nCombinada com Ataque Adicional, ela permite golpear várias vezes por rodada com armas ou garras diferentes; sozinha, ela só resolve o problema de \"quantas coisas dá para segurar ao mesmo tempo\".",
       "exemplos": [
         "Uma criatura de seis braços empunha três armas diferentes ao mesmo tempo, uma para cada ameaça ao redor.",
         "Algo consegue escalar uma parede e ainda segurar a presa com os braços que sobram.",
@@ -190,7 +190,7 @@
       "dica_mesa": "Ótimo gancho de lenda e horror; use as cabeças extras para dar personalidade e não só números ao monstro."
     },
     "camaleao": {
-      "descricao": "Camaleão permite mudar a cor da própria pele para se misturar com o ambiente, tornando mais difícil ser visto enquanto parado ou se movendo devagar. Quanto mais pontos investidos, melhor o disfarce funciona, mas o efeito é sempre visual — não esconde cheiro, som ou calor.\n\nDiferente de simplesmente se esconder atrás de algo, essa vantagem funciona mesmo em espaços abertos, desde que você fique parado ou quieto o suficiente para o padrão de cor se ajustar.",
+      "descricao": "Camaleão permite mudar a cor da própria pele para se misturar com o ambiente, tornando mais difícil ser visto enquanto parado ou se movendo devagar. Quanto mais pontos investidos, melhor o disfarce funciona, mas o efeito é sempre visual — não esconde cheiro, som ou calor.\n\nDiferente de simplesmente se esconder atrás de algo, essa vantagem funciona mesmo em espaços abertos, desde que o personagem fique parado ou quieto o suficiente para o padrão de cor se ajustar.",
       "exemplos": [
         "Uma criatura de floresta se cala e, em poucos instantes, sua pele imita a casca da árvore ao lado.",
         "Algo emboscado numa masmorra passa despercebido encostado numa parede de pedra até o último momento.",
@@ -200,7 +200,7 @@
       "dica_mesa": "Lembre que o efeito cai muito se a criatura se move rápido ou ataca — é uma vantagem de emboscada, não de fuga."
     },
     "caminhar-no-ar": {
-      "descricao": "Caminhar no Ar permite literalmente andar sobre o ar como se houvesse um chão invisível sob os pés, sem voar de verdade nem flutuar livremente — você ainda se move como se estivesse andando, só que no espaço vazio. É diferente de Voo, que dá controle total de movimento em três dimensões.\n\nCostuma ser um poder de aparição impressionante: alguém subindo uma escada que não existe, ou cruzando um abismo sem tocar as bordas.",
+      "descricao": "Caminhar no Ar permite literalmente andar sobre o ar como se houvesse um chão invisível sob os pés, sem voar de verdade nem flutuar livremente: o movimento continua sendo o de quem anda, só que no espaço vazio. É diferente de Voo, que dá controle total de movimento em três dimensões.\n\nCostuma ser um poder de aparição impressionante: alguém subindo uma escada que não existe, ou cruzando um abismo sem tocar as bordas.",
       "exemplos": [
         "Uma aparição sobe degraus invisíveis até o topo de uma torre em ruínas, para o espanto de quem observa.",
         "Algo atravessa um precipício em linha reta, como se pisasse em pedras que ninguém mais vê.",
@@ -214,7 +214,7 @@
       ]
     },
     "caminhar-sobre-liquidos": {
-      "descricao": "Caminhar sobre Líquidos permite andar sobre a superfície de água, lama ou outros líquidos como se fosse chão firme, sem afundar nem precisar nadar. Você ainda pode ser empurrado, agarrado ou puxado para dentro do líquido por uma força externa — a vantagem só resolve o problema de flutuar em cima, não de ser imune ao que está embaixo.\n\nÉ uma vantagem de deslocamento, não de proteção: não te deixa mais rápido nem imune a correntezas fortes, só tira o líquido do caminho como obstáculo de piso.",
+      "descricao": "Caminhar sobre Líquidos permite andar sobre a superfície de água, lama ou outros líquidos como se fosse chão firme, sem afundar nem precisar nadar. O personagem ainda pode ser empurrado, agarrado ou puxado para dentro do líquido por uma força externa — a vantagem só resolve o problema de flutuar em cima, não de ser imune ao que está embaixo.\n\nÉ uma vantagem de deslocamento, não de proteção: não deixa ninguém mais rápido nem imune a correntezas fortes, só tira o líquido do caminho como obstáculo de piso.",
       "exemplos": [
         "Um espírito de lago atravessa a água parada sem deixar uma única onda para trás.",
         "Algo cruza um pântano traiçoeiro em linha reta enquanto o resto do grupo tenta achar terreno firme.",
@@ -247,7 +247,7 @@
       "dica_mesa": "Se aparecer em jogo, provavelmente é como artefato estranho de fora do mundo conhecido, não como opção normal de personagem."
     },
     "clarisenciencia": {
-      "descricao": "Clarisenciência permite projetar sua visão e audição para um lugar distante sem sair do lugar onde está seu corpo, como se abrisse uma janela invisível para outro ponto do mundo. Enquanto o poder está ativo, você normalmente fica alheio ao que acontece ao seu redor de verdade, então costuma ser usada em momentos de segurança, não no meio de um combate.\n\nÉ diferente de viajar de verdade ou de ler mentes: você só vê e ouve à distância, sem interagir com o que está observando.",
+      "descricao": "Clarisenciência permite projetar sua visão e audição para um lugar distante sem sair do lugar onde está seu corpo, como se abrisse uma janela invisível para outro ponto do mundo. Enquanto o poder está ativo, o personagem normalmente fica alheio ao que acontece ao redor dele de verdade, então costuma ser usada em momentos de segurança, não no meio de um combate.\n\nÉ diferente de viajar de verdade ou de ler mentes: só se vê e ouve à distância, sem interagir com o que está observando.",
       "exemplos": [
         "Um vidente fecha os olhos junto à fogueira e \"vê\" o que se passa no vilarejo vizinho.",
         "Algo observa uma emboscada se armar a quilômetros de distância, tempo o bastante para avisar os viajantes por outro meio.",
@@ -257,7 +257,7 @@
       "dica_mesa": "Um bom gancho de narrador quando ele quer que um NPC \"saiba de tudo\" sem explicar como uma rede de espiões chegaria tão longe."
     },
     "consumo-reduzido": {
-      "descricao": "Consumo Reduzido significa que seu corpo precisa de muito menos comida e água do que um humano comum para se manter saudável. Quanto mais pontos investidos, menos você precisa comer e beber, podendo chegar ao ponto de sobreviver quase sem se alimentar por longos períodos.\n\nNão muda seu apetite nem o prazer de comer — só o quanto seu corpo realmente exige para não sofrer com fome ou sede.",
+      "descricao": "Consumo Reduzido significa que seu corpo precisa de muito menos comida e água do que um humano comum para se manter saudável. Quanto mais pontos investidos, menos o personagem precisa comer e beber, podendo chegar ao ponto de sobreviver quase sem se alimentar por longos períodos.\n\nNão muda seu apetite nem o prazer de comer — só o quanto seu corpo realmente exige para não sofrer com fome ou sede.",
       "exemplos": [
         "Um eremita das montanhas passa semanas com quase nenhuma comida sem mostrar sinais de fraqueza.",
         "Uma criatura sobrevive a um cerco prolongado enquanto todos ao redor já sentem fome severa.",
@@ -324,7 +324,7 @@
       "dica_mesa": "Boa vantagem para criaturas de perseguição ou fuga; pense em como isso muda a geografia de uma cena de caça."
     },
     "digestao-universal": {
-      "descricao": "Digestão Universal permite comer praticamente qualquer coisa de origem orgânica sem passar mal, mesmo o que estaria estragado, cru demais ou impróprio para um humano comum. Não te faz precisar comer menos (isso é Consumo Reduzido) nem te protege de venenos de verdade — só tira o risco de intoxicação alimentar comum.\n\nÉ uma vantagem discreta, mas útil em situações de sobrevivência: nunca falta o que comer quando quase tudo serve.",
+      "descricao": "Digestão Universal permite comer praticamente qualquer coisa de origem orgânica sem passar mal, mesmo o que estaria estragado, cru demais ou impróprio para um humano comum. Não faz o personagem precisar comer menos (isso é Consumo Reduzido) nem protege de venenos de verdade — só tira o risco de intoxicação alimentar comum.\n\nÉ uma vantagem discreta, mas útil em situações de sobrevivência: nunca falta o que comer quando quase tudo serve.",
       "exemplos": [
         "Uma criatura de masmorra se alimenta de carne havia muito apodrecida sem qualquer problema.",
         "Um sobrevivente de terras arrasadas come raízes e restos que deixariam qualquer outro doente.",
@@ -334,7 +334,7 @@
       "dica_mesa": "Boa vantagem de cor para criaturas ou eremitas de sobrevivência extrema; raramente muda o resultado de um combate."
     },
     "dobra": {
-      "descricao": "Dobra é a capacidade de se teleportar: desaparecer de um lugar e reaparecer em outro sem atravessar o espaço entre os dois pontos. Normalmente exige que você já conheça ou consiga ver o destino, e tem limites de alcance e de quantas vezes pode ser usada, definidos pelo nível investido e pelas escolhas do narrador.\n\nÉ uma das vantagens de deslocamento mais poderosas do jogo, porque ignora portas trancadas, fossos, muralhas e qualquer obstáculo puramente físico entre origem e destino.",
+      "descricao": "Dobra é a capacidade de se teleportar: desaparecer de um lugar e reaparecer em outro sem atravessar o espaço entre os dois pontos. Normalmente exige já conhecer ou conseguir ver o destino, e tem limites de alcance e de quantas vezes pode ser usada, definidos pelo nível investido e pelas escolhas do narrador.\n\nÉ uma das vantagens de deslocamento mais poderosas do jogo, porque ignora portas trancadas, fossos, muralhas e qualquer obstáculo puramente físico entre origem e destino.",
       "exemplos": [
         "Uma aparição sombria desaparece de dentro de uma cela trancada e reaparece do lado de fora dos muros.",
         "Algo se desloca instantaneamente para escapar de um golpe certeiro, reaparecendo alguns passos atrás do atacante.",
@@ -403,7 +403,7 @@
       "dica_mesa": "Boa vantagem visual para criaturas de horror sutil: o corpo errado se movendo do jeito errado incomoda mais do que um monstro óbvio."
     },
     "elo-mental": {
-      "descricao": "Elo Mental cria uma ligação telepática permanente entre você e uma ou mais pessoas específicas, permitindo trocar pensamentos, sensações ou emoções à distância, dependendo de quanto foi investido na vantagem. Diferente de Leitura da Mente, aqui a comunicação é de mão dupla e combinada previamente — não serve para espionar quem não faz parte do vínculo.\n\nÉ comum em duplas ou grupos com um laço especial (irmãos, animais de estimação incomuns, aliados de longa data), e o alcance e a profundidade da ligação variam conforme o custo pago.",
+      "descricao": "Elo Mental cria uma ligação telepática permanente entre o personagem e uma ou mais pessoas específicas, permitindo trocar pensamentos, sensações ou emoções à distância, dependendo de quanto foi investido na vantagem. Diferente de Leitura da Mente, aqui a comunicação é de mão dupla e combinada previamente — não serve para espionar quem não faz parte do vínculo.\n\nÉ comum em duplas ou grupos com um laço especial (irmãos, animais de estimação incomuns, aliados de longa data), e o alcance e a profundidade da ligação variam conforme o custo pago.",
       "exemplos": [
         "Duas irmãs separadas na infância sempre souberam quando a outra estava em perigo, mesmo a quilômetros de distância.",
         "Um caçador e seu companheiro animal trocam impressões simples de perigo sem precisar de palavras.",
@@ -420,7 +420,7 @@
         "Um espírito travesso encolhe para escapar de mãos que tentam agarrá-lo, escorregando por entre os dedos."
       ],
       "em_adamar": "Existe em Adamar, mas não está liberado na criação de personagem: é coisa de forasteiros, criaturas, magia, bênçãos ou maldições. Um personagem pode ganhar ao longo do jogo (por magia, transformação, pacto ou encontro com o sobrenatural), sempre combinado com o narrador.",
-      "dica_mesa": "Combine com boas descrições de escala — o mundo parece enorme quando você encolhe, e isso vale a pena narrar.",
+      "dica_mesa": "Combinar com boas descrições de escala: o mundo parece enorme para quem encolhe, e isso vale a pena narrar.",
       "relacionados": [
         "crescimento"
       ]
@@ -436,7 +436,7 @@
       "dica_mesa": "Pense no tipo de solo da cena antes de usar: pedra maciça e masmorras construídas costumam limitar bastante essa vantagem."
     },
     "escorregadio": {
-      "descricao": "Escorregadio torna você muito mais difícil de agarrar, prender ou manter preso, seja por causa de pele oleosa, escamas lisas ou apenas flexibilidade fora do comum. Quem tenta te segurar, imobilizar ou lutar corpo a corpo sente que você sempre escapa um pouco do controle esperado.\n\nNão ajuda a evitar ser atingido por golpes normais, só a evitar ser mantido preso depois que alguém já te agarrou ou tenta fazê-lo.",
+      "descricao": "Escorregadio torna o personagem muito mais difícil de agarrar, prender ou manter preso, seja por causa de pele oleosa, escamas lisas ou apenas flexibilidade fora do comum. Quem tenta segurá-lo, imobilizá-lo ou lutar com ele corpo a corpo sente que ele sempre escapa um pouco do controle esperado.\n\nNão ajuda a evitar ser atingido por golpes normais, só a evitar ser mantido preso depois que alguém já agarrou o personagem ou tenta fazê-lo.",
       "exemplos": [
         "Um guarda tenta prender uma criatura pelas mãos e ela simplesmente escorrega do aperto.",
         "Algo se solta de uma corda que deveria estar bem amarrada, para frustração de quem a amarrou.",
@@ -446,7 +446,7 @@
       "dica_mesa": "Ótima para uma criatura que o grupo tenta capturar viva: ela sempre parece prestes a escapar."
     },
     "espinhos": {
-      "descricao": "Espinhos cobre o corpo com pontas naturais que ferem quem tenta te agarrar, te atacar corpo a corpo de perto ou até mesmo tocar sem cuidado. Existem versões mais simples, que só incomodam, e versões mais perigosas, capazes de ferir de verdade quem se aproxima demais.\n\nÉ uma defesa passiva: você não precisa fazer nada para ela funcionar, só estar perto o suficiente de quem tentou o contato.",
+      "descricao": "Espinhos cobre o corpo com pontas naturais que ferem quem tenta agarrar o personagem, atacá-lo corpo a corpo de perto ou até mesmo tocar sem cuidado. Existem versões mais simples, que só incomodam, e versões mais perigosas, capazes de ferir de verdade quem se aproxima demais.\n\nÉ uma defesa passiva: não é preciso fazer nada para ela funcionar, só estar perto o suficiente de quem tentou o contato.",
       "exemplos": [
         "Um guarda aprende da pior forma que agarrar aquela criatura pelo braço tem um custo doloroso.",
         "Uma fera coberta de espinhos afasta predadores maiores só de ser tocada de leve.",
@@ -456,7 +456,7 @@
       "dica_mesa": "Boa vantagem defensiva para uma criatura que não quer ser agarrada nem por aliados descuidados."
     },
     "estatica-psiquica": {
-      "descricao": "Estática Psíquica cria uma interferência que anula ou atrapalha poderes psíquicos e mentais ao seu redor, de um jeito parecido com o que o Abafador de Mana faz com a magia arcana. Quem depende de telepatia, controle mental ou sentidos psíquicos perto de você sente o próprio poder falhar ou enfraquecer.\n\nComo toda vantagem de interferência de área, ela não escolhe quem afeta: um aliado com dons psíquicos sofre tanto quanto um inimigo.",
+      "descricao": "Estática Psíquica cria uma interferência que anula ou atrapalha poderes psíquicos e mentais ao seu redor, de um jeito parecido com o que o Abafador de Mana faz com a magia arcana. Quem depende de telepatia, controle mental ou sentidos psíquicos perto do personagem sente o próprio poder falhar ou enfraquecer.\n\nComo toda vantagem de interferência de área, ela não escolhe quem afeta: um aliado com dons psíquicos sofre tanto quanto um inimigo.",
       "exemplos": [
         "Uma vítima de controle mental recupera a própria vontade assim que alguém com esse dom se aproxima.",
         "Um vidente sente a própria visão embaçar sem explicação sempre que essa pessoa está por perto.",
@@ -470,7 +470,7 @@
       ]
     },
     "expectativa-de-vida-ampliada": {
-      "descricao": "Expectativa de Vida Ampliada faz você envelhecer mais devagar do que um humano comum, vivendo consideravelmente mais e demorando muito mais para sentir os efeitos da velhice. Não te torna imune a acidentes, doenças ou combate — só estica o relógio biológico.\n\nÉ diferente de Idade Imutável, que trava a idade num ponto fixo: aqui você ainda envelhece, só que num ritmo bem mais lento.",
+      "descricao": "Expectativa de Vida Ampliada faz o personagem envelhecer mais devagar do que um humano comum, vivendo consideravelmente mais e demorando muito mais para sentir os efeitos da velhice. Não torna ninguém imune a acidentes, doenças ou combate — só estica o relógio biológico.\n\nÉ diferente de Idade Imutável, que trava a idade num ponto fixo: aqui o personagem ainda envelhece, só que num ritmo bem mais lento.",
       "exemplos": [
         "Um sábio é procurado justamente porque ainda se lembra, com clareza, de eventos que os outros só conhecem por lenda.",
         "Uma linhagem antiga é conhecida por seus membros viverem muito além do esperado para qualquer família comum.",
@@ -483,7 +483,7 @@
       ]
     },
     "experiencia-g": {
-      "descricao": "Experiência-G representa estar acostumado a níveis de gravidade diferentes do normal, evitando as penalidades que qualquer outra pessoa sentiria ao operar em um lugar muito mais pesado ou muito mais leve do que está habituada. Quanto mais pontos investidos, mais ampla a faixa de gravidades em que você se sente em casa.\n\nÉ uma vantagem de nicho bem específico, praticamente só relevante em cenários com viagens entre lugares de gravidade muito diferente.",
+      "descricao": "Experiência-G representa estar acostumado a níveis de gravidade diferentes do normal, evitando as penalidades que qualquer outra pessoa sentiria ao operar em um lugar muito mais pesado ou muito mais leve do que está habituada. Quanto mais pontos investidos, mais ampla a faixa de gravidades em que o personagem se sente em casa.\n\nÉ uma vantagem de nicho bem específico, praticamente só relevante em cenários com viagens entre lugares de gravidade muito diferente.",
       "exemplos": [
         "Um viajante de terras muito distantes se move com naturalidade onde outros tropeçam, pesados demais ou leves demais.",
         "Alguém acostumado a picos altíssimos não sente o mesmo desconforto de quem acabou de chegar da planície.",
@@ -493,7 +493,7 @@
       "dica_mesa": "Raramente relevante fora de cenários com viagens muito exóticas; use só se o narrador criar esse tipo de cenário específico."
     },
     "fala-subaquatica": {
-      "descricao": "Fala Subaquática permite falar de forma compreensível enquanto está debaixo d'água, algo que normalmente seria impossível ou produziria só bolhas e sons abafados. Não te dá a capacidade de respirar debaixo d'água — isso é outra vantagem — só resolve o problema de se comunicar claramente enquanto está submerso.\n\nÉ uma vantagem de nicho, quase sempre combinada com outras vantagens aquáticas para fazer sentido em uma criatura ou personagem adaptado à água.",
+      "descricao": "Fala Subaquática permite falar de forma compreensível enquanto está debaixo d'água, algo que normalmente seria impossível ou produziria só bolhas e sons abafados. Não dá a capacidade de respirar debaixo d'água — isso é outra vantagem — só resolve o problema de se comunicar claramente enquanto está submerso.\n\nÉ uma vantagem de nicho, quase sempre combinada com outras vantagens aquáticas para fazer sentido em uma criatura ou personagem adaptado à água.",
       "exemplos": [
         "Um povo lendário de fundo de lago conversa normalmente entre si mesmo completamente submerso.",
         "Uma criatura aquática negocia com um mergulhador sem que nenhuma palavra se perca em bolhas.",
@@ -536,7 +536,7 @@
       "dica_mesa": "Ótimo recurso de mistério ambiental sem precisar de magia de detecção mais forte; use para pistas atmosféricas, não provas concretas."
     },
     "familiaridade-cultural": {
-      "descricao": "Familiaridade Cultural representa conhecer bem os costumes, gestos, tabus e formas de convivência de uma cultura que não é a sua, evitando gafes e mal-entendidos que alguém de fora sentiria. Sem ela, lidar com uma cultura estrangeira pode custar penalidades em testes sociais até você aprender na prática como aquele povo se comporta.\n\nÉ uma vantagem comprada por cultura: quanto mais culturas diferentes de Adamar você conhece bem, mais vezes precisa investir nela.",
+      "descricao": "Familiaridade Cultural representa conhecer bem os costumes, gestos, tabus e formas de convivência de uma cultura que não é a sua, evitando gafes e mal-entendidos que alguém de fora sentiria. Sem ela, lidar com uma cultura estrangeira pode custar penalidades em testes sociais até o personagem aprender na prática como aquele povo se comporta.\n\nÉ uma vantagem comprada por cultura: quanto mais culturas diferentes de Adamar o personagem conhece bem, mais vezes precisa investir nela.",
       "exemplos": [
         "Um mercador que conhece bem os costumes de um povo distante evita ofender um anfitrião logo na primeira visita.",
         "Um diplomata sabe exatamente como cumprimentar uma corte estrangeira sem parecer rude.",
@@ -545,7 +545,7 @@
       "dica_mesa": "A mesa de Adamar decidiu não usar a regra de culturas separadas; resolva choque cultural e sotaques por interpretação e pelos idiomas do personagem, sem gastar pontos nisso."
     },
     "forma-de-sombras": {
-      "descricao": "Forma de Sombras permite se transformar em uma sombra viva, deslizando por frestas, passando por baixo de portas e se movendo de um jeito que um corpo sólido jamais conseguiria. Nessa forma, você normalmente fica imune a ataques físicos comuns, mas também não consegue atacar ou manipular objetos normalmente.\n\nÉ uma vantagem de infiltração e fuga extrema, mais do que de combate: brilha ao entrar em lugares trancados, não ao lutar dentro deles.",
+      "descricao": "Forma de Sombras permite se transformar em uma sombra viva, deslizando por frestas, passando por baixo de portas e se movendo de um jeito que um corpo sólido jamais conseguiria. Nessa forma, o personagem normalmente fica imune a ataques físicos comuns, mas também não consegue atacar ou manipular objetos normalmente.\n\nÉ uma vantagem de infiltração e fuga extrema, mais do que de combate: brilha ao entrar em lugares trancados, não ao lutar dentro deles.",
       "exemplos": [
         "Uma aparição escorrega por baixo de uma porta trancada como uma mancha escura no chão.",
         "Algo escapa de uma cela apertando-se pelas frestas da grade como se fosse feito de fumaça negra.",
@@ -558,7 +558,7 @@
       ]
     },
     "garras": {
-      "descricao": "Garras dá a você garras naturais afiadas o bastante para funcionar como arma, além de ajudar a escalar e segurar superfícies. Existem graus diferentes: garras que só arranham de leve e garras verdadeiramente perigosas, capazes de rasgar como uma lâmina curta.\n\nÉ uma das vantagens de ataque natural mais comuns em criaturas do bestiário, muitas vezes combinada com Ataque Adicional para golpes múltiplos por rodada.",
+      "descricao": "Garras dá ao personagem garras naturais afiadas o bastante para funcionar como arma, além de ajudar a escalar e segurar superfícies. Existem graus diferentes: garras que só arranham de leve e garras verdadeiramente perigosas, capazes de rasgar como uma lâmina curta.\n\nÉ uma das vantagens de ataque natural mais comuns em criaturas do bestiário, muitas vezes combinada com Ataque Adicional para golpes múltiplos por rodada.",
       "exemplos": [
         "Um urso das montanhas rasga a armadura de couro de um caçador com um só golpe de pata.",
         "Uma criatura das cavernas escala paredes de pedra usando as próprias garras como apoio.",
@@ -602,7 +602,7 @@
       "dica_mesa": "Vantagem de identidade e interpretação, quase sem efeito mecânico; use para dar profundidade a um NPC, não a combates."
     },
     "idade-imutavel": {
-      "descricao": "Idade Imutável trava a sua aparência e as condições físicas ligadas à idade num ponto fixo: você para de envelhecer visivelmente e não sofre as penalidades da velhice, mesmo vivendo por muito tempo. Diferente de Expectativa de Vida Ampliada, aqui não é que você envelhece devagar — você simplesmente não muda mais.\n\nNão te torna imortal nem imune a ferimentos: você ainda pode morrer normalmente, só não vai morrer de velhice nem parecer mais velho com o tempo.",
+      "descricao": "Idade Imutável trava a aparência e as condições físicas ligadas à idade num ponto fixo: o personagem para de envelhecer visivelmente e não sofre as penalidades da velhice, mesmo vivendo por muito tempo. Diferente de Expectativa de Vida Ampliada, aqui não é que ele envelhece devagar: ele simplesmente não muda mais.\n\nNão torna ninguém imortal nem imune a ferimentos: o personagem ainda pode morrer normalmente, só não vai morrer de velhice nem parecer mais velho com o tempo.",
       "exemplos": [
         "Um guardião de um lugar sagrado tem exatamente a mesma aparência descrita em relatos de várias gerações atrás.",
         "Alguém que deveria ser um ancião ainda se move como um jovem, para espanto de quem o conheceu há décadas.",
@@ -648,7 +648,7 @@
       "dica_mesa": "Lembre-se que essa visão falha contra criaturas de temperatura corporal igual ao ambiente, como mortos-vivos frios ou constructos de pedra."
     },
     "insubstancialidade": {
-      "descricao": "Insubstancialidade permite atravessar objetos sólidos — paredes, portas, grades — como se você mesmo não tivesse substância física, geralmente incapaz de tocar ou ser tocado por coisas físicas enquanto o efeito está ativo. É uma das formas mais extremas de escapar de qualquer prisão ou obstáculo físico do jogo.\n\nCostuma vir com limitações importantes (não poder atacar fisicamente enquanto insubstancial, vulnerabilidade a certos tipos específicos de efeito) definidas pelo narrador junto da vantagem.",
+      "descricao": "Insubstancialidade permite atravessar objetos sólidos — paredes, portas, grades — como se o próprio personagem não tivesse substância física, geralmente incapaz de tocar ou ser tocado por coisas físicas enquanto o efeito está ativo. É uma das formas mais extremas de escapar de qualquer prisão ou obstáculo físico do jogo.\n\nCostuma vir com limitações importantes (não poder atacar fisicamente enquanto insubstancial, vulnerabilidade a certos tipos específicos de efeito) definidas pelo narrador junto da vantagem.",
       "exemplos": [
         "Uma aparição atravessa a porta trancada de uma cripta como se ela nem estivesse ali.",
         "Algo escapa de uma cela de pedra maciça sem deixar vestígio de como saiu.",
@@ -674,7 +674,7 @@
       ]
     },
     "invisibilidade": {
-      "descricao": "Invisibilidade torna você impossível de ver a olho nu, embora ainda possa ser detectado por outros sentidos (som, cheiro, tato) dependendo de como você se move e do que está fazendo. Objetos e roupas que você carrega geralmente também precisam de uma escolha específica para ficarem invisíveis junto com você.\n\nÉ uma das vantagens de furtividade mais fortes do jogo, mas está longe de ser indetectável por completo: passos, cheiro e o próprio ambiente ainda podem denunciar sua presença.",
+      "descricao": "Invisibilidade torna o personagem impossível de ver a olho nu, embora ainda possa ser detectado por outros sentidos (som, cheiro, tato) dependendo de como ele se move e do que está fazendo. Objetos e roupas carregados geralmente também precisam de uma escolha específica para ficarem invisíveis junto com ele.\n\nÉ uma das vantagens de furtividade mais fortes do jogo, mas está longe de ser indetectável por completo: passos, cheiro e o próprio ambiente ainda podem denunciar sua presença.",
       "exemplos": [
         "Uma aparição observa uma reunião secreta sem que ninguém saiba que está ali.",
         "Algo se move por um corredor guardado sem ser visto, ainda que os passos ecoem levemente.",
@@ -684,7 +684,7 @@
       "dica_mesa": "Lembre a todos que invisível não é indetectável: sons, cheiro e pegadas ainda contam a história."
     },
     "inercia-temporal": {
-      "descricao": "Inércia Temporal protege você de ser afetado por mudanças retroativas no tempo: se alguém reescrever a história, apagar um evento ou criar uma linha do tempo alternativa, você se lembra do que realmente aconteceu e permanece do jeito que era antes da mudança. É uma vantagem quase conceitual, pensada para cenários com viagem no tempo ou realidades instáveis.\n\nFora desse tipo específico de ameaça, ela não tem efeito perceptível em jogo — não te protege de nada além dessa forma muito particular de perigo.",
+      "descricao": "Inércia Temporal protege o personagem de ser afetado por mudanças retroativas no tempo: se alguém reescrever a história, apagar um evento ou criar uma linha do tempo alternativa, ele se lembra do que realmente aconteceu e permanece do jeito que era antes da mudança. É uma vantagem quase conceitual, pensada para cenários com viagem no tempo ou realidades instáveis.\n\nFora desse tipo específico de ameaça, ela não tem efeito perceptível em jogo — não protege de nada além dessa forma muito particular de perigo.",
       "exemplos": [
         "Um viajante percebe que a cidade mudou de nome do dia para a noite, mas ele ainda se lembra do nome antigo.",
         "Uma entidade nota que os outros esqueceram um evento que ela recorda com perfeita clareza.",
@@ -694,7 +694,7 @@
       "dica_mesa": "Vantagem de nicho muito específico; só faz sentido se a campanha lidar com viagem no tempo ou realidades alteradas."
     },
     "lacrado": {
-      "descricao": "Lacrado significa que seu corpo é completamente selado contra gases, líquidos e substâncias externas, sem aberturas vulneráveis a venenos no ar, gases tóxicos ou líquidos corrosivos que penetrariam em um corpo comum. Você ainda respira e se alimenta normalmente (a menos que tenha outra vantagem para isso); só fica protegido do que tentaria entrar por vias indevidas.\n\nÉ uma vantagem defensiva bem específica: não protege contra golpes físicos nem contra venenos que entram por um ferimento aberto, só contra o que tentaria penetrar por poros, olhos ou vias respiratórias de fora para dentro.",
+      "descricao": "Lacrado significa que seu corpo é completamente selado contra gases, líquidos e substâncias externas, sem aberturas vulneráveis a venenos no ar, gases tóxicos ou líquidos corrosivos que penetrariam em um corpo comum. O personagem ainda respira e se alimenta normalmente (a menos que tenha outra vantagem para isso); só fica protegido do que tentaria entrar por vias indevidas.\n\nÉ uma vantagem defensiva bem específica: não protege contra golpes físicos nem contra venenos que entram por um ferimento aberto, só contra o que tentaria penetrar por poros, olhos ou vias respiratórias de fora para dentro.",
       "exemplos": [
         "Uma criatura de pântano atravessa uma nuvem de gás venenoso sem sentir efeito algum.",
         "Algo mergulha em água contaminada sem se preocupar em ser envenenado pelo contato.",
@@ -704,7 +704,7 @@
       "dica_mesa": "Vantagem específica de defesa; útil principalmente contra armadilhas de gás e ambientes tóxicos."
     },
     "leitura-da-mente": {
-      "descricao": "Leitura da Mente permite acessar pensamentos alheios, indo de impressões superficiais de emoção até, em níveis mais altos, informações detalhadas guardadas na memória de alguém, dependendo de quanto foi investido e de quanto a vítima resiste. É invasiva por natureza: a maioria das vítimas tem direito de perceber ou resistir ao toque na própria mente, conforme o narrador decidir.\n\nDiferente de Elo Mental, aqui não existe consentimento prévio nem via de mão dupla — é sempre você entrando na cabeça de outra pessoa, o que a torna uma das vantagens mentais mais delicadas de usar em mesa.",
+      "descricao": "Leitura da Mente permite acessar pensamentos alheios, indo de impressões superficiais de emoção até, em níveis mais altos, informações detalhadas guardadas na memória de alguém, dependendo de quanto foi investido e de quanto a vítima resiste. É invasiva por natureza: a maioria das vítimas tem direito de perceber ou resistir ao toque na própria mente, conforme o narrador decidir.\n\nDiferente de Elo Mental, aqui não existe consentimento prévio nem via de mão dupla — é sempre o personagem entrando na cabeça de outra pessoa, o que a torna uma das vantagens mentais mais delicadas de usar em mesa.",
       "exemplos": [
         "Um vidente sente o medo genuíno por trás da calma fingida de um suspeito durante um interrogatório.",
         "Uma entidade sombria extrai de um prisioneiro a localização exata de um esconderijo secreto.",

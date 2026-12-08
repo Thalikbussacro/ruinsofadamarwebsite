@@ -271,7 +271,7 @@
       el('h2', { id: 'jogar-titulo', text: 'Como quer começar?' }),
       el('div', { className: 'jogar-opcoes' }, [
         opcao('mesa/criador.html', 'Criar meu personagem', 'Monte a ficha agora. Há modelos prontos para começar em um minuto.', '⚔︎'),
-        opcao('jogar.html', 'Chamar o narrador', 'Conte sua ideia em poucas perguntas e o narrador ajuda a montar com você.', '✉︎'),
+        opcao('jogar.html', 'Chamar o narrador', 'Contar a ideia em poucas perguntas; o narrador ajuda a montar o personagem.', '✉︎'),
         opcao('mesa/personagens.html', 'Já tenho personagem', 'Abra o cofre para ver, editar ou enviar uma ficha salva.', '⛨')
       ])
     ]);

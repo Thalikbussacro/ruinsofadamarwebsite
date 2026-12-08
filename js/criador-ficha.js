@@ -545,7 +545,7 @@
       if (ficha.qualidades.some(function (q) { return !preenchido(q); })) incompleto('vantagens', 'Há uma qualidade em branco: escreva ou remova.');
       if (ficha.peculiaridades.some(function (q) { return !preenchido(q); })) incompleto('desvantagens', 'Há uma peculiaridade em branco: escreva ou remova.');
       if (-peculiaridades > LIMITE_PECULIARIDADES) {
-        erro('desvantagens', 'No máximo ' + LIMITE_PECULIARIDADES + ' peculiaridades; você tem ' + (-peculiaridades) + '.');
+        erro('desvantagens', 'No máximo ' + LIMITE_PECULIARIDADES + ' peculiaridades; a ficha tem ' + (-peculiaridades) + '.');
       }
       var idiomas = custoIdiomas(ficha);
 

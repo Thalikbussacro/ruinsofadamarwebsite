@@ -1612,7 +1612,7 @@
       var e = estadoSim();
       var disp = tem();
       var bioma = SIM.BIOMAS.filter(function (bi) { return bi.id === e.bioma; })[0];
-      d.appendChild(el('p', 'combate-nota', 'Onde você está: ' + (bioma ? bioma.nome.toLowerCase() : '—') + '. O que tem por perto: ' + (bioma ? bioma.recursos.map(nomeItem).join(', ').toLowerCase() : '—') + '.'));
+      d.appendChild(el('p', 'combate-nota', 'Onde o personagem está: ' + (bioma ? bioma.nome.toLowerCase() : '—') + '. O que tem por perto: ' + (bioma ? bioma.recursos.map(nomeItem).join(', ').toLowerCase() : '—') + '.'));
       SIM.RECEITAS.forEach(function (rec) {
         var av = SIM.avaliarReceita(rec, disp, e.bioma);
         var c = el('div', 'jg-receita' + (av.pode ? '' : ' falta'));
@@ -1837,12 +1837,12 @@
           if (locais.length) bp.appendChild(el('p', 'combate-nota', 'Somando tudo: ' + locais.map(function (l) { return l + ' ' + termo('RD') + ' ' + cb.protecao[l].rd; }).join(' · ')));
           s.appendChild(bp);
         }
-        // com você: o resto do que está equipado, o que vai levado e o que está dentro de cada coisa
+        // com o personagem: o resto do que está equipado, o que vai levado e o que está dentro de cada coisa
         var comVoce = itens.filter(function (x) { return x.local !== 'guardado' && !(x.local === 'equipado' && tipoDeItem(x.item) !== 'mochila'); });
-        var bm = bloco('Com você', 'ficha-largo');
+        var bm = bloco('Com o personagem', 'ficha-largo');
         if (!comVoce.length) bm.appendChild(el('p', 'pericia-vazio', 'Nada além do que está equipado.'));
         else {
-          if (comVoce.length > 8) bm.appendChild(buscaNaSecao(bm, 'Buscar no que você leva…'));
+          if (comVoce.length > 8) bm.appendChild(buscaNaSecao(bm, 'Buscar no que leva…'));
           var arvComVoce = arvore(comVoce);
           var tm = tabela(['Item', 'Qtd.', 'Peso', 'Onde'], arvComVoce.map(function (par) {
             return [nomeDoItem(par[0], par[1]), contadorUsos(par[0]), pesoDe(par[0]), seletorLocal(par[0])];

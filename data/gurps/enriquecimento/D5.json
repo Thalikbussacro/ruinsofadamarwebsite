@@ -2,20 +2,20 @@
   "lista": "desvantagens",
   "itens": {
     "amnesia": {
-      "descricao": "Amnésia tira de você parte ou toda a memória do próprio passado. Na versão parcial, faltam pedaços específicos — quem você era, o que fez, pessoas importantes — que o narrador guarda em segredo e pode revelar aos poucos. Na versão total, você não lembra nada da sua vida anterior ao início da história: nem nome verdadeiro, nem o motivo de saber o que sabe, nem relações antigas.\n\nMecanicamente, o narrador controla informações da sua ficha que você mesmo desconhece até recuperar a memória, algo que normalmente acontece através da história, não por escolha do jogador.",
+      "descricao": "Amnésia tira do personagem parte ou toda a memória do próprio passado. Na versão parcial, faltam pedaços específicos — quem ele era, o que fez, pessoas importantes — que o narrador guarda em segredo e pode revelar aos poucos. Na versão total, o personagem não lembra nada da vida anterior ao início da história: nem nome verdadeiro, nem o motivo de saber o que sabe, nem relações antigas.\n\nMecanicamente, o narrador controla informações da ficha que o próprio jogador desconhece até o personagem recuperar a memória, algo que normalmente acontece através da história, não por escolha do jogador.",
       "exemplos": [
-        "Você acorda numa vala à beira da estrada sem lembrar como chegou ali nem quem é.",
-        "Um rosto familiar na multidão desperta uma sensação estranha que você não consegue explicar.",
+        "Acordar numa vala à beira da estrada sem lembrar como chegou ali nem quem é.",
+        "Um rosto familiar na multidão desperta uma sensação estranha impossível de explicar.",
         "Descobre, através de uma carta antiga, um fragmento perturbador do seu próprio passado esquecido."
       ],
       "em_adamar": "Como o narrador precisa guardar e controlar o que foi esquecido, essa desvantagem só entra combinando com ele.",
       "dica_mesa": "Decida com o narrador, antes de jogar, quanto do seu passado real ele vai revelar e quando."
     },
     "assustar-animais": {
-      "descricao": "Assustar Animais faz com que bichos comuns sintam medo instintivo perto de você: cães latem e recuam, cavalos ficam nervosos e difíceis de montar, animais selvagens fogem ou reagem com agressividade defensiva. Não é algo que você controla — é uma reação automática do animal à sua presença, geralmente ligada a algo sutilmente errado ou sobrenatural em você.\n\nIsso complica qualquer atividade que dependa de animais dóceis: cavalgar, usar cães de guarda, se aproximar de gado ou até caçar, já que a fauna ao redor percebe algo estranho antes mesmo de você chegar perto.",
+      "descricao": "Assustar Animais faz com que bichos comuns sintam medo instintivo perto do personagem: cães latem e recuam, cavalos ficam nervosos e difíceis de montar, animais selvagens fogem ou reagem com agressividade defensiva. Não é algo que o personagem controla: é uma reação automática do animal à presença dele, geralmente ligada a algo sutilmente errado ou sobrenatural nele.\n\nIsso complica qualquer atividade que dependa de animais dóceis: cavalgar, usar cães de guarda, se aproximar de gado ou até caçar, já que a fauna ao redor percebe algo estranho antes mesmo de o personagem chegar perto.",
       "exemplos": [
-        "O cavalo da estalagem se recusa a deixar você montar, nervoso sem motivo aparente.",
-        "Cães de guarda latem freneticamente assim que você se aproxima do portão.",
+        "O cavalo da estalagem se recusa a ser montado, nervoso sem motivo aparente.",
+        "Cães de guarda latem freneticamente assim que o personagem se aproxima do portão.",
         "A caça foge muito antes do alcance do seu arco, como se sentisse sua chegada."
       ],
       "em_adamar": "Por ligar o personagem a algo sobrenatural sutil, essa desvantagem depende de combinar a causa com o narrador."

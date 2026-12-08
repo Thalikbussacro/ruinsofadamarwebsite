@@ -189,6 +189,7 @@
     seguir.hidden = i === etapas.length - 1;
     try { localStorage.setItem(ARMAZENAMENTO_ETAPA, String(i)); } catch (e) { /* sem armazenamento */ }
     if (etapas[i].getAttribute('data-id') === 'revisao') mostrarIncompletos = true;
+    if (typeof explicarEtapa === 'function') explicarEtapa(etapas[i].getAttribute('data-id'));
     atualizar();
     var corpo = etapas[i].querySelector('.app-corpo');
     if (corpo) corpo.scrollTop = 0;
@@ -447,32 +448,34 @@
   });
 
   // ---------- guias das etapas: custos lidos das regras do sistema, faixas pelo orçamento ----------
-  (function () {
+  function textoCustoAtributos() {
     var porCusto = {};
     R.atributos.forEach(function (a) { (porCusto[a.custo_por_nivel] = porCusto[a.custo_por_nivel] || []).push(a.sigla); });
-    var partes = Object.keys(porCusto).map(Number).sort(function (a, b) { return a - b; }).map(function (c) {
+    return Object.keys(porCusto).map(Number).sort(function (a, b) { return a - b; }).map(function (c) {
       return porCusto[c].join(' e ') + ': ' + c + ' pontos por nível';
-    });
-    var ga = document.getElementById('c-guia-atributos');
-    ga.textContent = '';
-    ga.appendChild(el('span', null, 'Custo'));
-    ga.appendChild(document.createTextNode(' ' + partes.join('. ') + '. Abaixo de 10, devolve o mesmo valor.'));
+    }).join('. ') + '. Abaixo de 10, devolve o mesmo valor.';
+  }
+  function textoCustoPericias() {
     var cp = R.custo_pericias;
     var rel = cp.nivel_relativo_minimo;
-    var gp = document.getElementById('c-guia-pericias');
-    gp.textContent = '';
-    gp.appendChild(el('span', null, 'Custo'));
     var subir = [];
     for (var i = 1; i < cp.custos.length; i++) subir.push(cp.custos[i] - cp.custos[i - 1]);
     while (subir.length && subir[subir.length - 1] === cp.acrescimo_por_nivel) subir.pop(); // passos iguais ao fixo viram só "+N"
     var passos = subir.length
       ? subir.map(function (x) { return '+' + x; }).join(', ') + ' e depois +' + cp.acrescimo_por_nivel
       : '+' + cp.acrescimo_por_nivel;
-    var txt = ' 1 ponto compra o primeiro nível' +
+    return '1 ponto compra o primeiro nível' +
       (rel ? ': NH igual ao atributo nas Fáceis, ' + (-rel['Média']) + ' abaixo nas Médias, ' + (-rel['Difícil']) + ' nas Difíceis e ' + (-rel['Muito Difícil']) + ' nas Muito Difíceis' : '') +
       '. Cada nível a mais custa ' + passos + ' pontos.';
-    gp.appendChild(document.createTextNode(txt));
-  })();
+  }
+  function linhaGuia(id, rotulo, texto) {
+    var g = document.getElementById(id);
+    g.textContent = '';
+    g.appendChild(el('span', null, rotulo));
+    g.appendChild(document.createTextNode(' ' + texto));
+  }
+  linhaGuia('c-guia-atributos', 'Custo', textoCustoAtributos());
+  linhaGuia('c-guia-pericias', 'Custo', textoCustoPericias());
   var telaLarga = window.matchMedia ? window.matchMedia('(min-width: 900px)') : { matches: true };
   function abrirGuias() {
     Array.prototype.forEach.call(document.querySelectorAll('.app-guias'), function (d) { d.open = telaLarga.matches; });
@@ -2060,7 +2063,131 @@
     catalogoEquip.desenhar();
   }
 
+  // ---------- guia para quem cria pela primeira vez (textos em criador-guia.js) ----------
+  // A pergunta aparece uma vez por navegador, numa ficha que ainda não foi salva. Com o guia ligado,
+  // cada etapa mostra a sua explicação ao ser aberta pela primeira vez. Leitura obrigatória:
+  // a janela não fecha com Esc e "Continuar" só libera depois de rolar até o fim.
+  var ARMAZENAMENTO_GUIA = 'adamar-criador-guia';
+  var estadoGuia;
+  try { estadoGuia = JSON.parse(localStorage.getItem(ARMAZENAMENTO_GUIA) || 'null'); } catch (e) { estadoGuia = null; }
+  function guardarGuia() { try { localStorage.setItem(ARMAZENAMENTO_GUIA, JSON.stringify(estadoGuia)); } catch (e) { /* sem armazenamento */ } }
+  var janelaGuia = document.getElementById('c-guia');
+  var guiaPronto = false;
+  function textosGuia() {
+    var cp = R.custo_pericias;
+    var rel = (cp.nivel_relativo_minimo || {})['Média'];
+    if (rel == null) rel = -1;
+    var pontosEx = cp.custos[Math.min(2, cp.custos.length - 1)];
+    var faixa = function (a, b) { return arredonda5(ficha.orcamento * a) + ' e ' + arredonda5(ficha.orcamento * b); };
+    return window.guiaCriador({
+      orcamento: ficha.orcamento,
+      limite: -calc.limiteDesvantagens(ficha.orcamento, ((R.campanha || {}).limite_desvantagens || {}).percentual_padrao),
+      custoAtributos: textoCustoAtributos(),
+      custoPericias: textoCustoPericias(),
+      exemploPontos: pontosEx,
+      exemploNH: 12 + rel + Math.min(2, cp.custos.length - 1),
+      faixaVantagens: faixa(0.2, 0.35),
+      faixaPericias: faixa(0.25, 0.4)
+    });
+  }
+  function mostrarPaginas(paginas, aoFim) {
+    if (!janelaGuia || typeof janelaGuia.showModal !== 'function' || !paginas.length) { if (aoFim) aoFim(); return; }
+    var k = 0;
+    var corpo = document.getElementById('c-guia-corpo');
+    var seguirG = document.getElementById('c-guia-seguir');
+    var voltarG = document.getElementById('c-guia-voltar');
+    var falta = document.getElementById('c-guia-falta');
+    document.getElementById('c-guia-pe').hidden = false;
+    function chegouAoFim() { return corpo.scrollTop + corpo.clientHeight >= corpo.scrollHeight - 12; }
+    function conferir() {
+      var ok = chegouAoFim();
+      seguirG.disabled = !ok;
+      falta.hidden = ok;
+    }
+    function pagina() {
+      var pg = paginas[k];
+      document.getElementById('c-guia-passo').textContent = paginas.length > 1 ? (k + 1) + ' de ' + paginas.length : '';
+      document.getElementById('c-guia-titulo').textContent = pg.titulo;
+      corpo.innerHTML = pg.html; // textos fixos de criador-guia.js
+      corpo.scrollTop = 0;
+      voltarG.hidden = k === 0;
+      seguirG.textContent = k === paginas.length - 1 ? 'Entendi' : 'Continuar ›';
+      conferir();
+    }
+    corpo.onscroll = conferir;
+    voltarG.onclick = function () { if (k > 0) { k--; pagina(); } };
+    seguirG.onclick = function () {
+      if (seguirG.disabled) return;
+      if (k < paginas.length - 1) { k++; pagina(); return; }
+      janelaGuia.close();
+      if (aoFim) aoFim();
+    };
+    if (!janelaGuia.open) janelaGuia.showModal();
+    pagina();
+    // as imagens de fonte podem mudar a altura depois de abrir
+    setTimeout(conferir, 300);
+    corpo.focus();
+  }
+  if (janelaGuia) janelaGuia.addEventListener('cancel', function (ev) { ev.preventDefault(); });
+  function perguntarPrimeiraVez() {
+    if (!janelaGuia || typeof janelaGuia.showModal !== 'function') return;
+    document.getElementById('c-guia-passo').textContent = '';
+    document.getElementById('c-guia-titulo').textContent = 'Primeira vez criando um personagem?';
+    var corpo = document.getElementById('c-guia-corpo');
+    corpo.onscroll = null;
+    corpo.innerHTML = '<p>Para quem nunca montou uma ficha, há um guia curto: explica cada etapa com exemplos, antes de começar a escolher.</p>' +
+      '<p>Leva uns cinco minutos de leitura e evita os erros mais comuns.</p>';
+    var opcoes = el('div', 'guia-opcoes');
+    var sim = el('button', 'btn btn-primary', 'Sim, é a primeira vez');
+    sim.type = 'button';
+    var nao = el('button', 'btn btn-ghost', 'Não, já sei montar');
+    nao.type = 'button';
+    opcoes.appendChild(sim);
+    opcoes.appendChild(nao);
+    corpo.appendChild(opcoes);
+    document.getElementById('c-guia-pe').hidden = true;
+    sim.addEventListener('click', function () { comecarGuia(); });
+    nao.addEventListener('click', function () {
+      estadoGuia = { ativo: false, vistas: {} };
+      guardarGuia();
+      janelaGuia.close();
+    });
+    janelaGuia.showModal();
+    sim.focus();
+  }
+  function comecarGuia() {
+    estadoGuia = { ativo: true, vistas: {} };
+    guardarGuia();
+    mostrarPaginas(textosGuia().intro, function () {
+      if (botoesEtapa[atual].id !== 'conceito') irParaEtapa('conceito'); else explicarEtapa('conceito');
+    });
+  }
+  function explicarEtapa(id, sempre) {
+    if (!guiaPronto) return;
+    if (!sempre && (!estadoGuia || !estadoGuia.ativo || estadoGuia.vistas[id])) return;
+    var pg = textosGuia().etapas[id];
+    if (!pg) return;
+    mostrarPaginas([pg], function () {
+      if (estadoGuia) { estadoGuia.vistas[id] = true; guardarGuia(); }
+    });
+  }
+  // em cada etapa, um link para reler a explicação
+  etapas.forEach(function (s) {
+    var id = s.getAttribute('data-id');
+    var cab = s.querySelector('.app-cab');
+    if (!cab) return;
+    var b = el('button', 'btn-link app-explicar', 'Ler a explicação desta etapa');
+    b.type = 'button';
+    b.addEventListener('click', function () { explicarEtapa(id, true); });
+    var antesDe = cab.querySelector('.app-guias, .app-extras');
+    if (antesDe) cab.insertBefore(b, antesDe); else cab.appendChild(b);
+  });
+  document.getElementById('c-guia-recomecar').addEventListener('click', comecarGuia);
+
   desenharTudo();
   irPara(atual);
+  guiaPronto = true;
+  if (!estadoGuia && !ficha.id_salvo && !fichaTemMecanica(ficha)) perguntarPrimeiraVez();
+  else explicarEtapa(botoesEtapa[atual].id);
   window.addEventListener('load', function () { centralizarEtapa(atual, false); });
 })();

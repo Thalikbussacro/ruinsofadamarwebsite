@@ -2221,6 +2221,40 @@ body.modo-app .deco { display: none; }
 /* em jogo: PV, PF e efeitos durante a sessão */
 .em-jogo { margin: 1rem 0; padding: 0.8rem 0.9rem; background: rgba(110, 31, 26, 0.12); border: 1px solid var(--ouro-linha); border-left: 3px solid var(--sangue-vivo); }
 .em-jogo-compacto { margin: 0.8rem 0 0.4rem; }
+.em-jogo-coroas { margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px solid var(--ouro-fio); }
+.em-jogo-coroas-topo { display: flex; align-items: center; gap: 0.6rem; }
+.em-jogo-coroas-topo .em-jogo-valor { width: 6.5rem; }
+.em-jogo-mexer { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; }
+.em-jogo-mexer input { min-width: 0; padding: 0.3rem 0.4rem; font: inherit; font-size: 0.92rem; color: var(--osso-claro); background: rgba(0, 0, 0, 0.4); border: 1px solid var(--ouro-linha); }
+.em-jogo-mexer input[type="number"] { flex: 1 1 5rem; }
+.em-jogo-mexer input:not([type]) { order: 4; flex: 1 1 100%; }
+.em-jogo-mexer .btn { flex: 0 0 auto; padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+.em-jogo-aviso { margin: 0.3rem 0 0; font-size: 0.85rem; color: #e08a5e; }
+.em-jogo-aviso:empty { display: none; }
+/* pegar, largar e vender itens durante o jogo */
+.fx-eq-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.8rem; }
+.fx-eq-topo .fx-eq-resumo { flex: 1 1 16rem; margin: 0; }
+.fx-pegar-btn { flex: 0 0 auto; padding: 0.4rem 0.8rem; }
+.jg-inv-cab .fx-pegar-btn { margin-left: auto; }
+.fx-aviso-item { margin: 0.5rem 0; }
+.fx-item-jogo { width: min(34rem, calc(100vw - 1.5rem)); }
+.fx-pegar-busca { width: 100%; padding: 0.5rem 0.6rem; font: inherit; color: var(--osso-claro); background: rgba(0, 0, 0, 0.4); border: 1px solid var(--ouro-linha); }
+.fx-pegar-lista { display: grid; gap: 0.2rem; max-height: min(55vh, 26rem); margin-top: 0.5rem; overflow: auto; }
+.fx-pegar-lista[hidden], .fx-pegar-passo[hidden], .fx-pegar-busca[hidden] { display: none; }
+.fx-pegar-item { display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.4rem 0.5rem; font: inherit; font-size: 0.95rem; text-align: left; color: var(--osso); background: rgba(0, 0, 0, 0.25); border: 1px solid transparent; cursor: pointer; }
+.fx-pegar-item:hover, .fx-pegar-item:focus-visible { border-color: var(--ouro); background: rgba(110, 31, 26, 0.3); }
+.fx-pegar-item span { flex: 1 1 auto; min-width: 0; }
+.fx-pegar-item small { flex: none; color: #a39780; }
+.fx-pegar-passo { display: grid; gap: 0.6rem; }
+.fx-pegar-nome { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 1.05rem; color: var(--osso-claro); }
+.fx-item-campo { display: grid; gap: 0.2rem; }
+.fx-item-campo span, .fx-pegar-modo legend { font-family: var(--f-titulo); font-size: 0.78rem; letter-spacing: 0.06em; color: #a39780; }
+.fx-item-campo input { width: 9rem; padding: 0.35rem 0.45rem; font: inherit; color: var(--osso-claro); background: rgba(0, 0, 0, 0.4); border: 1px solid var(--ouro-linha); }
+.fx-item-campo[hidden] { display: none; }
+.fx-pegar-modo { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 0; padding: 0; border: 0; }
+.fx-pegar-modo label { cursor: pointer; }
+.fx-pegar-acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 0.4rem; }
+.fx-item-jogo > .fx-item-campo, .fx-item-jogo > .combate-nota { margin: 0 0 0.6rem; }
 .em-jogo-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
 .scroll .em-jogo-cab h3, .em-jogo-cab h3 { margin: 0; font-size: 1rem; letter-spacing: 0.06em; color: var(--ouro-claro); }
 .em-jogo-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 0.6rem 1rem; margin-top: 0.5rem; }
@@ -2747,11 +2781,25 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 .jg-slot-qtd.acabou { color: #e08a5e; }
 .jg-slot-vazio { cursor: default; opacity: 0.4; }
 .rolagens.embutido { position: static; width: auto; max-height: 24rem; box-shadow: none; }
+/* fora do computador: uma coluna na ordem de quem está jogando (PV/PF e bolsa, armas, defesas, perícias, inventário; corpo e retrato por último) */
 @media (max-width: 1099px) {
-  .jg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "esq esq" "meio meio" "dir dir" "inv inv"; }
+  .jg { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
+  .jg-col { display: contents; }
+  .jg > *, .jg-col > * { grid-area: auto; }
+  .jg .em-jogo-compacto { order: 1; margin: 0; }
+  .jg-barra { order: 2; }
+  .jg-defesas { order: 3; }
+  .jg-atributos { order: 4; }
+  .jg-pericias { order: 5; }
+  .jg-inventario { order: 6; }
+  .jg-situacoes { order: 7; }
+  .jg-saude { order: 8; }
+  .jg-sim { order: 9; }
+  .jg-figura { order: 10; }
+  .jg-quem { order: 11; }
+  .jg-log { order: 12; }
 }
 @media (max-width: 599px) {
-  .jg { grid-template-columns: minmax(0, 1fr); grid-template-areas: "esq" "meio" "dir" "inv"; }
   .jg-figura { max-width: 13rem; }
   .fx-jogar { padding: 0.35rem 0.55rem; font-size: 0.75rem; }
   .jg-slots { grid-template-columns: repeat(auto-fill, 4rem); }

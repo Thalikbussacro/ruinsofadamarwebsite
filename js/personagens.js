@@ -353,6 +353,27 @@
     return box;
   }
 
+  function arred(n) { return Math.round(n * 100) / 100; }
+  // já foi jogado: tem alguma coisa de sessão guardada (bolsa, PV/PF mexidos, diário, pontos ganhos)
+  function jaJogou(f) {
+    var j = f.em_jogo || {};
+    return typeof j.dinheiro === 'number' || typeof j.pv === 'number' || typeof j.pf === 'number' ||
+      (j.diario && j.diario.length > 0) || (j.historico && j.historico.length > 0) || (j.pontos || 0) > 0;
+  }
+  // põe uma entrada no topo do diário da ficha salva (sv)
+  function entradaNoDiario(sv, entrada) {
+    sv.em_jogo = sv.em_jogo || {};
+    var agora = new Date();
+    var lista = (sv.em_jogo.diario || []).slice();
+    lista.unshift(Object.assign({ data: agora.toISOString().slice(0, 10), hora: agora.toTimeString().slice(0, 5) }, entrada));
+    sv.em_jogo.diario = lista.slice(0, 300);
+  }
+  // a bolsa passa a valer por si: daqui em diante, pôr ou tirar itens não mexe nas coroas pelo preço de criação
+  function congelarBolsa(sv, r) {
+    sv.em_jogo = sv.em_jogo || {};
+    if (typeof sv.em_jogo.dinheiro !== 'number') sv.em_jogo.dinheiro = r.dinheiro_restante;
+  }
+
   // ---------- em jogo: PV, PF, pontos ganhos, dinheiro e anotações da sessão (salvos no personagem) ----------
   function painelEmJogo(idFicha, compacto, aoMudar) {
     var box = el('section', 'em-jogo' + (compacto ? ' em-jogo-compacto' : ''));
@@ -399,10 +420,62 @@
     function registrarNoDiario(entrada) {
       var salvo = arquivo.obter(idFicha);
       if (!salvo) return;
-      var agora = new Date();
-      var lista = ((salvo.em_jogo || {}).diario || []).slice();
-      lista.unshift(Object.assign({ data: agora.toISOString().slice(0, 10), hora: agora.toTimeString().slice(0, 5) }, entrada));
-      salvarEmJogo({ diario: lista.slice(0, 300) });
+      entradaNoDiario(salvo, entrada);
+      salvarEmJogo({ diario: salvo.em_jogo.diario });
+    }
+    // coroas: valor da bolsa (dá para corrigir direto) e gastar ou receber com motivo, que vai para o diário
+    function blocoCoroas(e) {
+      var c = el('div', 'em-jogo-coroas');
+      var topo = el('div', 'em-jogo-coroas-topo');
+      topo.appendChild(el('span', 'em-jogo-rotulo', 'Coroas na bolsa'));
+      var campo = el('input', 'em-jogo-valor');
+      campo.type = 'number';
+      campo.step = 'any';
+      campo.value = e.dinheiro;
+      campo.setAttribute('aria-label', 'Coroas na bolsa');
+      campo.addEventListener('change', function () {
+        var n = parseFloat(campo.value);
+        if (isNaN(n) || n === e.dinheiro) return;
+        var salvo = arquivo.obter(idFicha);
+        if (!salvo) return;
+        entradaNoDiario(salvo, { tipo: 'dinheiro', texto: 'Bolsa corrigida: ' + moeda(e.dinheiro) + ' → ' + moeda(arred(n)) });
+        salvarEmJogo({ dinheiro: arred(n), diario: salvo.em_jogo.diario });
+      });
+      topo.appendChild(campo);
+      c.appendChild(topo);
+      var form = el('form', 'em-jogo-mexer');
+      form.setAttribute('aria-label', 'Gastar ou receber coroas');
+      var qtd = el('input');
+      qtd.type = 'number';
+      qtd.min = 0;
+      qtd.step = 'any';
+      qtd.placeholder = 'quanto';
+      qtd.setAttribute('aria-label', 'Quantas coroas');
+      var motivo = el('input');
+      motivo.placeholder = 'motivo (opcional)';
+      motivo.maxLength = 60;
+      motivo.setAttribute('aria-label', 'Motivo');
+      var gastar = el('button', 'btn btn-ghost', 'Gastar');
+      var receber = el('button', 'btn btn-ghost', 'Receber');
+      gastar.type = receber.type = 'button';
+      var aviso = el('p', 'em-jogo-aviso');
+      function mexer(sinalDe) {
+        var q = parseFloat(qtd.value);
+        if (!(q > 0)) { aviso.textContent = 'Informar quanto.'; return; }
+        if (sinalDe < 0 && q > e.dinheiro) { aviso.textContent = 'Só há ' + moeda(e.dinheiro) + ' na bolsa.'; return; }
+        var novo = arred(e.dinheiro + sinalDe * q);
+        var salvo = arquivo.obter(idFicha);
+        if (!salvo) return;
+        entradaNoDiario(salvo, { tipo: 'dinheiro', texto: (sinalDe < 0 ? '−' : '+') + moeda(arred(q)) + (motivo.value.trim() ? ': ' + motivo.value.trim() : '') + ' (fica ' + moeda(novo) + ')' });
+        salvarEmJogo({ dinheiro: novo, diario: salvo.em_jogo.diario });
+      }
+      gastar.addEventListener('click', function () { mexer(-1); });
+      receber.addEventListener('click', function () { mexer(1); });
+      form.addEventListener('submit', function (ev) { ev.preventDefault(); });
+      [qtd, motivo, gastar, receber].forEach(function (x) { form.appendChild(x); });
+      c.appendChild(form);
+      c.appendChild(aviso);
+      return c;
     }
     if (!compacto) diarioAlvo = { registrar: registrarNoDiario };
     function desenhar() {
@@ -420,11 +493,9 @@
       var grade = el('div', 'em-jogo-grade');
       grade.appendChild(contador(termo('PV'), e.pv, e.pv_max, 'pv'));
       grade.appendChild(contador(termo('PF'), e.pf, e.pf_max, 'pf'));
-      if (!compacto) {
-        grade.appendChild(contador('Pontos ganhos', e.pontos, null, 'pontos'));
-        grade.appendChild(contador('Coroas', e.dinheiro, null, 'dinheiro'));
-      }
+      if (!compacto) grade.appendChild(contador('Pontos ganhos', e.pontos, null, 'pontos'));
       box.appendChild(grade);
+      box.appendChild(blocoCoroas(e));
       if (!compacto) {
         // ganhar pontos com motivo: fica registrado no histórico do personagem
         var ganho = el('form', 'em-jogo-ganho');
@@ -668,7 +739,7 @@
       painel.appendChild(sec);
       var saldo = el('p', 'cofre-saldo');
       saldo.textContent = f.orcamento + ' pontos' + (r.pontos_ganhos ? ' + ' + r.pontos_ganhos + ' ganhos' : '') + ' · ' + (r.restante >= 0 ? (r.restante ? r.restante + ' guardados' : 'todos usados') : 'saldo negativo ' + r.restante) +
-        ' · ' + moeda(r.dinheiro_restante) + ' na bolsa';
+        ' · ' + moeda(criador.estadoEmJogo(f, r).dinheiro) + ' na bolsa';
       painel.appendChild(saldo);
       painel.appendChild(blocoCombate(r, true));
 
@@ -1225,9 +1296,20 @@
           op.value = o[0];
           s0.appendChild(op);
         });
+      // tirar da ficha: largar (some) ou vender (vira coroas)
+      var tirar = el('optgroup');
+      tirar.label = 'Tirar da ficha';
+      [['acao:largar', 'Largar…'], ['acao:vender', 'Vender…']].forEach(function (o) {
+        var op = el('option', null, o[1]);
+        op.value = o[0];
+        tirar.appendChild(op);
+      });
+      s0.appendChild(tirar);
       s0.value = x.sel.dentro ? 'dentro:' + x.sel.dentro : x.sel.local === 'equipado' ? 'lugar:' + x.sel.lugar : (x.sel.local || 'levado');
+      var antes = s0.value;
       s0.addEventListener('change', function () {
         var val = s0.value;
+        if (val.indexOf('acao:') === 0) { s0.value = antes; abrirTirarItem(x, val.slice(5)); return; }
         if (val.indexOf('lugar:') === 0) { porNoCorpo(uid, val.slice(6)); return; }
         mudarFicha(function (sv) {
           var alvo = (sv.equipamento || []).filter(function (z) { return z.uid === uid; })[0];
@@ -1501,8 +1583,11 @@
       var btR = el('button', 'jg-acao', 'Fazer (receitas)');
       btR.type = 'button';
       btR.addEventListener('click', abrirReceitas);
+      cab.appendChild(botaoPegarItem());
       cab.appendChild(btR);
       inv.appendChild(cab);
+      var avI = notaAvisoItem();
+      if (avI) { inv.appendChild(avI); avisoItem = ''; }
       var comigo = itens.filter(function (x) { return x.local !== 'guardado'; });
       var recipientes = comigo.filter(function (x) { var rc = RECIPIENTES[slug(x.item.nome)]; return rc && rc.largura; });
       var grades = recipientes.map(function (c) {
@@ -1618,6 +1703,238 @@
       });
     }
     // receitas: o que dá para fazer agora, o que falta, e fazer (teste de perícia, gasto, tempo)
+    // ---------- pegar e tirar itens durante o jogo (sem passar pelo criador) ----------
+    // item ganho em jogo fica marcado como criado: não conta no dinheiro inicial da criação
+    var avisoItem = '';
+    function dialogoItem(titulo) {
+      var d = document.getElementById('fx-item-jogo') || document.body.appendChild(el('dialog', 'item-dialogo fx-item-jogo'));
+      d.id = 'fx-item-jogo';
+      d.textContent = '';
+      var fechar = el('button', 'jogar-fechar', '×');
+      fechar.type = 'button';
+      fechar.setAttribute('aria-label', 'Fechar');
+      fechar.addEventListener('click', function () { d.close(); });
+      d.appendChild(fechar);
+      d.appendChild(el('h2', null, titulo));
+      return d;
+    }
+    function campoRotulado(rotulo, campo) {
+      var l = el('label', 'fx-item-campo');
+      l.appendChild(el('span', null, rotulo));
+      l.appendChild(campo);
+      return l;
+    }
+    function botaoPegarItem() {
+      var b = el('button', 'jg-acao fx-pegar-btn', '+ Item');
+      b.type = 'button';
+      b.title = 'Comprar ou ganhar um item sem abrir o criador';
+      b.addEventListener('click', abrirPegarItem);
+      return b;
+    }
+    function notaAvisoItem() {
+      if (!avisoItem) return null;
+      var n = el('p', 'combate-nota tem-aviso fx-aviso-item', avisoItem);
+      return n;
+    }
+    function abrirPegarItem() {
+      var d = dialogoItem('Pegar item');
+      var bolsa = criador.estadoEmJogo(f, r).dinheiro;
+      d.appendChild(el('p', 'combate-nota', 'Comprado desconta da bolsa; achado ou ganho entra de graça. Nenhum dos dois conta no dinheiro inicial da criação. Na bolsa: ' + moeda(bolsa) + '.'));
+      var busca = el('input', 'fx-pegar-busca');
+      busca.type = 'search';
+      busca.placeholder = 'Buscar item (corda, tocha, espada…)';
+      busca.setAttribute('aria-label', 'Buscar item');
+      var lista = el('div', 'fx-pegar-lista');
+      var passo = el('div', 'fx-pegar-passo');
+      passo.hidden = true;
+      d.appendChild(busca);
+      d.appendChild(lista);
+      d.appendChild(passo);
+      var todos = (G.equipamento || []).filter(function (i) { return i.adamar !== 'nao'; })
+        .sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
+      function desenharLista() {
+        lista.textContent = '';
+        var q = semAcento(busca.value.trim());
+        var achados = todos.filter(function (i) { return !q || semAcento(i.nome).indexOf(q) !== -1; });
+        achados.slice(0, 40).forEach(function (it) {
+          var b = el('button', 'fx-pegar-item');
+          b.type = 'button';
+          var ic = window.iconeSvg && window.iconeSvg(it.icone, 'icone-item');
+          if (ic) b.appendChild(ic);
+          b.appendChild(el('span', null, it.nome));
+          b.appendChild(el('small', null, it.preco ? moeda(it.preco.valor) : 'sem preço'));
+          b.addEventListener('click', function () { escolher(it); });
+          lista.appendChild(b);
+        });
+        if (!achados.length) lista.appendChild(el('p', 'pericia-vazio', 'Nada com esse nome.'));
+        else if (achados.length > 40) lista.appendChild(el('p', 'combate-nota', '+' + (achados.length - 40) + ' itens; refinar a busca.'));
+      }
+      function escolher(it) {
+        busca.hidden = lista.hidden = true;
+        passo.hidden = false;
+        passo.textContent = '';
+        var cab = el('p', 'fx-pegar-nome');
+        var ic = window.iconeSvg && window.iconeSvg(it.icone, 'icone-item');
+        if (ic) cab.appendChild(ic);
+        cab.appendChild(el('strong', null, it.nome));
+        passo.appendChild(cab);
+        if (it.adamar === 'narrador') passo.appendChild(el('p', 'combate-nota tem-aviso', 'Item que só entra com o narrador.'));
+        var qtd = el('input');
+        qtd.type = 'number';
+        qtd.min = 1;
+        qtd.max = 999;
+        qtd.value = 1;
+        passo.appendChild(campoRotulado('Quantidade', qtd));
+        var modo = el('fieldset', 'fx-pegar-modo');
+        modo.appendChild(el('legend', null, 'Como veio'));
+        var radios = {};
+        [['comprado', 'Comprado'], ['achado', 'Achado ou ganho']].forEach(function (o, k) {
+          var l = el('label');
+          var rd = el('input');
+          rd.type = 'radio';
+          rd.name = 'fx-pegar-modo';
+          rd.value = o[0];
+          rd.checked = k === (it.preco ? 0 : 1);
+          radios[o[0]] = rd;
+          l.appendChild(rd);
+          l.appendChild(document.createTextNode(' ' + o[1]));
+          modo.appendChild(l);
+        });
+        passo.appendChild(modo);
+        var preco = el('input');
+        preco.type = 'number';
+        preco.min = 0;
+        preco.step = 'any';
+        var precoMexido = false;
+        function precoSugerido() { return it.preco ? arred(it.preco.valor * (parseInt(qtd.value, 10) || 1)) : 0; }
+        preco.value = precoSugerido();
+        preco.addEventListener('input', function () { precoMexido = true; });
+        qtd.addEventListener('input', function () { if (!precoMexido) preco.value = precoSugerido(); });
+        var linhaPreco = campoRotulado('Preço pago (total, em coroas)', preco);
+        passo.appendChild(linhaPreco);
+        function verModo() { linhaPreco.hidden = !radios.comprado.checked; }
+        Object.keys(radios).forEach(function (k) { radios[k].addEventListener('change', verModo); });
+        verModo();
+        var aviso = el('p', 'em-jogo-aviso');
+        passo.appendChild(aviso);
+        var acoes = el('div', 'fx-pegar-acoes');
+        var voltar = el('button', 'btn btn-ghost', '‹ Outro item');
+        var pegar = el('button', 'btn btn-primary', 'Pegar');
+        voltar.type = pegar.type = 'button';
+        voltar.addEventListener('click', function () { passo.hidden = true; busca.hidden = lista.hidden = false; busca.focus(); });
+        pegar.addEventListener('click', function () {
+          var n = parseInt(qtd.value, 10);
+          if (!(n >= 1)) { aviso.textContent = 'Quantidade inválida.'; return; }
+          var comprado = radios.comprado.checked;
+          var pago = comprado ? parseFloat(preco.value) : 0;
+          if (comprado && !(pago >= 0)) { aviso.textContent = 'Informar o preço pago.'; return; }
+          if (comprado && pago > bolsa) { aviso.textContent = 'Faltam ' + moeda(arred(pago - bolsa)) + ' na bolsa.'; return; }
+          d.close();
+          mudarFicha(function (sv) {
+            congelarBolsa(sv, r);
+            if (comprado) sv.em_jogo.dinheiro = arred(sv.em_jogo.dinheiro - pago);
+            sv.equipamento = sv.equipamento || [];
+            var ex = sv.equipamento.filter(function (z) { return z.criado && z.id === it.id && z.local === 'levado' && !z.dentro && !(z.qualidade > 0); })[0];
+            if (ex) ex.quantidade += n;
+            else {
+              var novo = criador.novoItem(it.id);
+              novo.quantidade = n;
+              novo.local = 'levado';
+              novo.criado = true;
+              sv.equipamento.push(novo);
+            }
+            var qual = (n > 1 ? n + '× ' : '') + it.nome;
+            var texto = comprado ? 'Comprou: ' + qual + ' (' + moeda(arred(pago)) + ')' : 'Achou ou ganhou: ' + qual;
+            entradaNoDiario(sv, { tipo: 'item', texto: texto + '.' });
+            avisoItem = texto + '. Entrou como levado; para equipar ou guardar, mudar em "Onde".';
+          });
+        });
+        acoes.appendChild(voltar);
+        acoes.appendChild(pegar);
+        passo.appendChild(acoes);
+        qtd.focus();
+      }
+      busca.addEventListener('input', desenharLista);
+      desenharLista();
+      if (!d.open) d.showModal();
+      busca.focus();
+    }
+    // largar ou vender: sai da ficha; vender põe as coroas na bolsa
+    function tirarDoSv(sv, uid, n) {
+      var lista = sv.equipamento || [];
+      var sel = lista.filter(function (z) { return z.uid === uid; })[0];
+      if (!sel) return;
+      sv.em_jogo = sv.em_jogo || {};
+      var usados = Object.assign({}, sv.em_jogo.usados || {});
+      var disp = (sel.quantidade || 1) - (usados[uid] || 0);
+      if (n >= disp) {
+        // o que estava dentro fica com o personagem, solto
+        lista.forEach(function (z) { if (z.dentro === uid) { delete z.dentro; z.local = 'levado'; } });
+        sv.equipamento = lista.filter(function (z) { return z.uid !== uid; });
+        delete usados[uid];
+      } else sel.quantidade -= n;
+      sv.em_jogo.usados = usados;
+    }
+    function abrirTirarItem(x, modo) {
+      var vender = modo === 'vender';
+      var d = dialogoItem((vender ? 'Vender: ' : 'Largar: ') + x.item.nome);
+      var disp = x.atual != null ? x.atual : (x.sel.quantidade || 1);
+      var temDentro = itens.some(function (y) { return y.sel.dentro === x.sel.uid; });
+      if (!(disp > 0)) {
+        d.appendChild(el('p', 'pericia-vazio', 'Não sobrou nenhum para ' + (vender ? 'vender' : 'largar') + '.'));
+        d.showModal();
+        return;
+      }
+      var qtd = el('input');
+      qtd.type = 'number';
+      qtd.min = 1;
+      qtd.max = disp;
+      qtd.value = disp > 1 ? 1 : disp;
+      if (disp > 1) d.appendChild(campoRotulado('Quantos (de ' + disp + ')', qtd));
+      var preco = el('input');
+      preco.type = 'number';
+      preco.min = 0;
+      preco.step = 'any';
+      var precoMexido = false;
+      var unit = x.item.preco ? x.item.preco.valor * (x.qualidade ? x.qualidade.preco : 1) : 0;
+      function precoSugerido() { return arred(unit / 2 * (parseInt(qtd.value, 10) || 1)); }
+      preco.value = precoSugerido();
+      preco.addEventListener('input', function () { precoMexido = true; });
+      qtd.addEventListener('input', function () { if (!precoMexido) preco.value = precoSugerido(); });
+      if (vender) {
+        d.appendChild(campoRotulado('Recebido (total, em coroas)', preco));
+        d.appendChild(el('p', 'combate-nota', 'Sugestão: metade do preço de catálogo' + (unit ? ' (' + moeda(arred(unit)) + ' cada)' : '') + '. Vale o que for combinado na mesa.'));
+      } else d.appendChild(el('p', 'combate-nota', 'Some da ficha, sem coroas.'));
+      if (temDentro && disp <= 1) d.appendChild(el('p', 'combate-nota', 'O que está dentro fica com o personagem, solto (em Levado).'));
+      var aviso = el('p', 'em-jogo-aviso');
+      d.appendChild(aviso);
+      var acoes = el('div', 'fx-pegar-acoes');
+      var cancelar = el('button', 'btn btn-ghost', 'Cancelar');
+      var ok = el('button', 'btn btn-primary', vender ? 'Vender' : 'Largar');
+      cancelar.type = ok.type = 'button';
+      cancelar.addEventListener('click', function () { d.close(); });
+      ok.addEventListener('click', function () {
+        var n = parseInt(qtd.value, 10);
+        if (!(n >= 1) || n > disp) { aviso.textContent = 'Escolher de 1 a ' + disp + '.'; return; }
+        var valor = vender ? parseFloat(preco.value) : 0;
+        if (vender && !(valor >= 0)) { aviso.textContent = 'Informar quanto recebeu.'; return; }
+        d.close();
+        mudarFicha(function (sv) {
+          congelarBolsa(sv, r);
+          tirarDoSv(sv, x.sel.uid, n);
+          if (vender) sv.em_jogo.dinheiro = arred(sv.em_jogo.dinheiro + valor);
+          var qual = (n > 1 ? n + '× ' : '') + x.item.nome;
+          var texto = vender ? 'Vendeu: ' + qual + ' (' + moeda(arred(valor)) + ')' : 'Largou: ' + qual;
+          entradaNoDiario(sv, { tipo: 'item', texto: texto + '.' });
+          avisoItem = texto + '.';
+        });
+      });
+      acoes.appendChild(cancelar);
+      acoes.appendChild(ok);
+      d.appendChild(acoes);
+      d.showModal();
+      qtd.focus();
+    }
     function abrirReceitas() {
       var d = document.getElementById('jg-receitas') || document.body.appendChild(el('dialog', 'item-dialogo'));
       d.id = 'jg-receitas';
@@ -1821,8 +2138,15 @@
       },
       equipamento: function (s) {
         var cb = r.combate;
-        s.appendChild(el('p', 'calc-detalhe fx-eq-resumo', num(cb.peso_total) + ' kg carregados · carga ' + cb.carga.nome + ' (deslocamento ' + cb.carga.deslocamento + ') · gasto ' + moeda(r.gasto_equipamento) + ' de ' + moeda(r.recursos) + ' · ' +
-          (r.dinheiro_restante >= 0 ? 'sobram ' + moeda(r.dinheiro_restante) : 'faltam ' + moeda(-r.dinheiro_restante))));
+        var topoEq = el('div', 'fx-eq-topo');
+        // depois que o personagem joga, o que vale é a bolsa; antes, a conta da criação
+        topoEq.appendChild(el('p', 'calc-detalhe fx-eq-resumo', num(cb.peso_total) + ' kg carregados · carga ' + cb.carga.nome + ' (deslocamento ' + cb.carga.deslocamento + ') · ' +
+          (jaJogou(f) ? moeda(criador.estadoEmJogo(f, r).dinheiro) + ' na bolsa'
+            : 'gasto ' + moeda(r.gasto_equipamento) + ' de ' + moeda(r.recursos) + ' · ' + (r.dinheiro_restante >= 0 ? 'sobram ' + moeda(r.dinheiro_restante) : 'faltam ' + moeda(-r.dinheiro_restante)))));
+        topoEq.appendChild(botaoPegarItem());
+        s.appendChild(topoEq);
+        var avE = notaAvisoItem();
+        if (avE) { s.appendChild(avE); avisoItem = ''; }
         if (!itens.length) { s.appendChild(el('p', 'pericia-vazio', 'Nada.')); s.appendChild(blocoCarga()); return; }
         // armas equipadas: prontas para rolar acerto e dano
         var equipadas = itens.filter(function (x) { return x.local === 'equipado'; });
@@ -1906,7 +2230,7 @@
         esq.appendChild(painelEmJogo(idFicha, true, aoMudarEmJogo));
         if (SIM) esq.appendChild(blocoSim());
         if (r.situacoes.length) {
-          var sit = el('div', 'jg-painel');
+          var sit = el('div', 'jg-painel jg-situacoes');
           sit.appendChild(el('h3', null, 'Situações'));
           var ligadas = (f.em_jogo && f.em_jogo.situacoes) || [];
           r.situacoes.forEach(function (x) {
@@ -2172,7 +2496,8 @@
     // para imprimir, todas as seções aparecem
     window.addEventListener('beforeprint', function () { Array.prototype.forEach.call(document.querySelectorAll('details.fx-recolhe'), function (d) { d.open = true; }); });
     window.addEventListener('beforeprint', function () { SECOES.forEach(function (x) { if (x[0] !== atual && x[0] !== 'geral') montar(x[0]); }); });
-    abrirSecao(decodeURIComponent(location.hash.slice(1)) || 'geral');
+    // personagem que já jogou abre direto no Jogar; quem acabou de criar vê a visão geral
+    abrirSecao(decodeURIComponent(location.hash.slice(1)) || (jaJogou(f) && r.valida ? 'jogando' : 'geral'));
   }
   // ?id=<id> abre a ficha completa; sem isso, o cofre
   var id = (/[?&]id=([^&]+)/.exec(location.search) || [])[1];

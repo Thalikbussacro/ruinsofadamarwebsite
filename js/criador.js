@@ -1,7 +1,9 @@
 // js/criador.js — tela do criador de personagem (modo aplicativo): etapas, catálogos com filtros, validação e salvar.
 // A lógica de pontos, NH e validação fica em criador-ficha.js.
 (function () {
-  // o sistema de regras vem da ficha que vai abrir: ?editar=, ?sistema=, ou o rascunho guardado
+  // o sistema de regras vem da ficha que vai abrir: ?editar=, ?sistema=, ou o rascunho guardado.
+  // Personagem novo é sempre Adamar RPG; fichas e rascunhos feitos no GURPS continuam abrindo no GURPS.
+  var NOVO = 'adamar-rpg';
   function sistemaDaVez() {
     try {
       var ed = /[?&]editar=([^&]+)/.exec(location.search);
@@ -11,10 +13,10 @@
       }
       var pedido = /[?&]sistema=([a-z-]+)/.exec(location.search);
       if (pedido) return pedido[1];
-      if (/[?&]novo=1/.test(location.search)) return 'gurps';
+      if (/[?&]novo=1/.test(location.search)) return NOVO;
       var rasc = JSON.parse(window.localStorage.getItem('adamar-criador') || 'null');
-      return (rasc && rasc.sistema) || 'gurps';
-    } catch (e) { return 'gurps'; }
+      return rasc ? (rasc.sistema || 'gurps') : NOVO;
+    } catch (e) { return NOVO; }
   }
   var SISTEMA = sistemaDaVez();
   var G = window.Sistemas ? window.Sistemas.obter(SISTEMA) : window.GURPS;
@@ -608,8 +610,10 @@
   // sistema de regras: trocar recarrega o criador com o outro conjunto (a ficha e o que já foi escolhido vão junto)
   var seletorSistema = document.getElementById('c-sistema');
   if (seletorSistema && window.Sistemas) {
-    window.Sistemas.LISTA.forEach(function (x) { var o = el('option', null, x.nome); o.value = x.id; seletorSistema.appendChild(o); });
+    // na escolha só entra o Adamar RPG; uma ficha que já é de outro sistema mostra o dela, e pode passar para o Adamar RPG
+    window.Sistemas.LISTA.filter(function (x) { return x.id === NOVO || x.id === SISTEMA; }).forEach(function (x) { var o = el('option', null, x.nome); o.value = x.id; seletorSistema.appendChild(o); });
     seletorSistema.value = SISTEMA;
+    seletorSistema.disabled = seletorSistema.options.length < 2;
     seletorSistema.addEventListener('change', function () {
       ficha.sistema = seletorSistema.value;
       guardarRascunho();

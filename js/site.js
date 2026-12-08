@@ -35,10 +35,10 @@
     ]},
     // daqui para baixo, o que se usa para jogar
     { label: 'À Mesa', children: [
+      { label: 'Regras rápidas', href: 'mesa/combate.html' },
       { label: 'Regras da mesa', href: 'mesa/regras.html' },
       { label: 'Sessão zero', href: 'mesa/sessao-zero.html' },
-      { label: 'Sugestões aos jogadores', href: 'mesa/sugestoes.html' },
-      { label: 'Combate (consulta rápida)', href: 'mesa/combate.html' }
+      { label: 'Sugestões aos jogadores', href: 'mesa/sugestoes.html' }
     ]},
     { label: 'GURPS', children: [
       { label: 'Atributos', href: 'mesa/ficha-gurps.html' },

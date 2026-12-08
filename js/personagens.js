@@ -333,7 +333,7 @@
         var det = el('details', 'manobras');
         det.appendChild(el('summary', null, 'Manobras de combate (resumo, pág. ' + R.manobras.ref.pagina + '–' + (R.manobras.ref.pagina + 1) + ')'));
         var lk = el('p', 'combate-nota');
-        var aLk = el('a', null, 'Consulta rápida de combate completa');
+        var aLk = el('a', null, 'Regras rápidas: ataque, defesa, armadura e dano');
         aLk.href = 'combate.html';
         lk.appendChild(aLk);
         det.appendChild(lk);

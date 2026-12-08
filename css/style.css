@@ -2336,6 +2336,22 @@ body.modo-app .deco { display: none; }
 @media print { .manobras { display: none !important; } }
 
 .combate-indice { margin: 1rem 0 0; padding: 0.5rem 0.8rem; font-family: var(--f-titulo); font-size: 0.9rem; letter-spacing: 0.04em; text-align: center; background: rgba(14, 13, 12, 0.45); border: 1px solid var(--ouro-fio); }
+/* regras rápidas: manobras em cartões, passos numerados, as três defesas lado a lado */
+.rr-manobras { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.6rem; margin: 0.8rem 0; }
+.rr-manobra { display: grid; align-content: start; gap: 0.35rem; padding: 0.7rem 0.8rem; background: rgba(14, 13, 12, 0.45); border: 1px solid var(--ouro-fio); border-top: 2px solid var(--ouro-escuro); }
+.scroll .rr-manobra h3 { margin: 0; font-size: 1rem; }
+.scroll .rr-manobra p { margin: 0; font-size: 0.95rem; }
+.scroll .rr-manobra .rr-manobra-pe { display: grid; gap: 0.15rem; padding-top: 0.35rem; font-size: 0.88rem; color: #c4b89f; border-top: 1px solid var(--ouro-fio); }
+.rr-manobra-pe strong { color: #a39780; }
+.rr-manobra-pe .rr-custa { color: #f0c7a8; }
+.rr-passos > li { margin-bottom: 0.45rem; }
+.rr-defesas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.6rem; margin: 0.8rem 0; }
+.rr-defesa { padding: 0.7rem 0.8rem; background: rgba(14, 13, 12, 0.45); border: 1px solid var(--ouro-fio); border-left: 3px solid var(--ouro); }
+.scroll .rr-defesa h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.scroll .rr-defesa p { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.scroll .rr-defesa .rr-conta { font-family: var(--f-titulo); font-size: 0.88rem; letter-spacing: 0.02em; color: var(--ouro-claro); }
+.rr-tabela td:first-child { white-space: nowrap; color: var(--osso-claro); }
+.rr-curta { max-width: 26rem; }
 
 /* diário da sessão */
 .diario { margin-top: 0.8rem; }

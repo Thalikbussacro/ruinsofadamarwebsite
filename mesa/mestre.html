@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área do mestre — Ruínas de Adamar</title>
+  <meta name="description" content="Consulta rápida para quem narra: perícias por grupo, quem do grupo rola melhor, criaturas comuns e uma mesa com o que vai ser usado na sessão.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=d2846f83">
+  <script src="../js/whatsapp.js?v=dc5d4f61" defer></script>
+  <script src="../js/site.js?v=b0785f67" defer></script>
+  <script src="../js/dados-gurps.js?v=59e67e77" defer></script>
+  <script src="../js/dados-adamar-rpg.js?v=f3e09a9c" defer></script>
+  <script src="../js/sistemas.js?v=c7b84e02" defer></script>
+  <script src="../js/icones.js?v=bd7344e7" defer></script>
+  <script src="../js/detalhes.js?v=46c76ae0" defer></script>
+  <script src="../js/gurps-efeitos.js?v=0c7368a3" defer></script>
+  <script src="../js/gurps-calculo.js?v=528cc8c1" defer></script>
+  <script src="../js/criador-ficha.js?v=717fb4ba" defer></script>
+  <script src="../js/personagens-salvos.js?v=43bca76a" defer></script>
+  <script src="../js/mestre.js?v=fb019b8b" defer></script>
+</head>
+<body data-root="../" data-page="mesa/mestre.html">
+  <main id="conteudo" class="page page-wide page-mestre">
+    <article class="scroll">
+      <header class="page-head">
+        <p class="kicker">Cofre · Narrador</p>
+        <h1>Área do mestre</h1>
+        <p class="lede">Consulta rápida para a sessão: o que dá para rolar, quem do grupo rola melhor, criaturas prontas e uma mesa com o que vai ser usado.</p>
+      </header>
+
+      <nav class="mestre-abas" role="tablist" aria-label="Seções">
+        <button type="button" role="tab" data-aba="mesa" aria-selected="true">Mesa <span class="mestre-conta" id="m-conta-mesa"></span></button>
+        <button type="button" role="tab" data-aba="pericias" aria-selected="false">Perícias</button>
+        <button type="button" role="tab" data-aba="criaturas" aria-selected="false">Criaturas</button>
+        <button type="button" role="tab" data-aba="grupo" aria-selected="false">Grupo <span class="mestre-conta" id="m-conta-grupo"></span></button>
+      </nav>
+
+      <!-- Mesa: o que foi fixado para a sessão -->
+      <section class="mestre-aba" id="m-mesa" data-aba="mesa">
+        <p class="field-hint">O que vai ser usado nesta sessão. A ☆ em perícias e criaturas traz para cá. Fica guardado neste navegador.</p>
+        <div class="field"><label for="m-notas">Notas da sessão</label><textarea id="m-notas" rows="3" maxlength="4000" placeholder="Ganchos, nomes, o que aconteceu na última vez…"></textarea></div>
+        <h2 class="mestre-sub">Criaturas na mesa</h2>
+        <div id="m-mesa-criaturas" class="mestre-lista"></div>
+        <h2 class="mestre-sub">Perícias à mão</h2>
+        <div id="m-mesa-pericias" class="mestre-lista"></div>
+        <div class="mestre-rodape">
+          <button type="button" class="btn-link" id="m-limpar-mesa">Limpar a mesa</button>
+        </div>
+      </section>
+
+      <!-- Perícias: todas, por grupo, com o que dá para rolar -->
+      <section class="mestre-aba" id="m-pericias" data-aba="pericias" hidden>
+        <div class="mestre-filtros">
+          <input type="search" id="m-busca" class="criador-busca" placeholder="Buscar perícia…" aria-label="Buscar perícia">
+          <div class="mestre-chips" role="group" aria-label="Filtros">
+            <button type="button" class="chip chip-p" id="m-so-adamar" aria-pressed="true">Só as de Adamar</button>
+            <button type="button" class="chip chip-p" id="m-so-sem-treino" aria-pressed="false">Dá para tentar sem treino</button>
+          </div>
+        </div>
+        <ul class="mestre-legenda">
+          <li><span class="mestre-st st-livre">Livre</span> existe e qualquer um pode ter</li>
+          <li><span class="mestre-st st-narrador">Com o narrador</span> rara, só combinada</li>
+          <li><span class="mestre-st st-bloqueado">Bloqueada</span> só se ganha em jogo</li>
+          <li><span class="mestre-st st-nao">Não existe</span> fora do cenário</li>
+        </ul>
+        <div id="m-lista-pericias"></div>
+      </section>
+
+      <!-- Criaturas: prontas e as do narrador -->
+      <section class="mestre-aba" id="m-criaturas" data-aba="criaturas" hidden>
+        <div class="mestre-filtros">
+          <input type="search" id="m-busca-criatura" class="criador-busca" placeholder="Buscar criatura…" aria-label="Buscar criatura">
+          <button type="button" class="btn btn-ghost" id="m-nova-criatura">+ Nova criatura</button>
+        </div>
+        <p class="field-hint">Números de GURPS 4ª ed. As defesas já contam o escudo quando há. "Copiar e editar" cria uma versão própria, guardada neste navegador.</p>
+        <div id="m-lista-criaturas" class="mestre-lista"></div>
+      </section>
+
+      <!-- Grupo: quem está na mesa hoje -->
+      <section class="mestre-aba" id="m-grupo" data-aba="grupo" hidden>
+        <p class="field-hint">Os personagens salvos no cofre deste navegador. Marcar quem está na sessão: as perícias mostram o NH de cada um. Para incluir a ficha de um jogador, trazer o arquivo .json dele pelo <a href="personagens.html">cofre</a>.</p>
+        <div id="m-lista-grupo" class="mestre-lista"></div>
+      </section>
+    </article>
+  </main>
+
+  <!-- editor de criatura -->
+  <dialog class="guia mestre-editor" id="m-editor" aria-labelledby="m-editor-titulo">
+    <form method="dialog" id="m-editor-form">
+      <div class="guia-topo"><h2 id="m-editor-titulo">Nova criatura</h2></div>
+      <div class="guia-corpo">
+        <div class="mestre-campos">
+          <div class="field mestre-largo"><label for="e-nome">Nome</label><input id="e-nome" name="nome" maxlength="60" required></div>
+          <div class="field"><label for="e-tipo">Tipo</label><select id="e-tipo" name="tipo"><option value="pessoa">Pessoa</option><option value="animal">Animal</option><option value="outro">Outro</option></select></div>
+          <div class="field mestre-largo"><label for="e-resumo">Em uma frase</label><input id="e-resumo" name="resumo" maxlength="160"></div>
+        </div>
+        <div class="mestre-campos mestre-numeros">
+          <div class="field"><label for="e-st">ST</label><input id="e-st" name="st" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="e-dx">DX</label><input id="e-dx" name="dx" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="e-iq">IQ</label><input id="e-iq" name="iq" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="e-ht">HT</label><input id="e-ht" name="ht" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="e-pv">PV</label><input id="e-pv" name="pv" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="e-vontade">Vont</label><input id="e-vontade" name="vontade" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="e-per">Per</label><input id="e-per" name="per" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="e-pf">PF</label><input id="e-pf" name="pf" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="e-vel">Vel</label><input id="e-vel" name="vel" type="number" step="0.25" inputmode="decimal"></div>
+          <div class="field"><label for="e-desl">Desl</label><input id="e-desl" name="desl" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="e-esquiva">Esquiva</label><input id="e-esquiva" name="esquiva" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="e-aparar">Aparar</label><input id="e-aparar" name="aparar" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="e-bloqueio">Bloqueio</label><input id="e-bloqueio" name="bloqueio" type="number" inputmode="numeric"></div>
+        </div>
+        <div class="field"><label for="e-rd">RD</label><input id="e-rd" name="rd" maxlength="80" placeholder="ex.: 2 (couro); elmo 3"></div>
+        <div class="field"><label for="e-ataques">Ataques <span class="opcional">um por linha: nome | NH | dano | observação</span></label><textarea id="e-ataques" name="ataques" rows="3" placeholder="Mordida | 14 | 1d-1 corte | mira as pernas"></textarea></div>
+        <div class="field"><label for="e-pericias">Perícias</label><input id="e-pericias" name="pericias" maxlength="300" placeholder="Furtividade 12, Rastreamento 13"></div>
+        <div class="field"><label for="e-tracos">Traços</label><input id="e-tracos" name="tracos" maxlength="300"></div>
+        <div class="field"><label for="e-notas">Como age</label><textarea id="e-notas" name="notas" rows="3" maxlength="1000"></textarea></div>
+      </div>
+      <div class="guia-pe">
+        <button type="button" class="btn btn-ghost" id="m-editor-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="m-editor-salvar">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="app-aviso" id="m-aviso" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">A área do mestre precisa de JavaScript. Menu: <a href="../index.html">Início</a> · <a href="../mundo/visao-geral.html">O Mundo</a> · <a href="../canone/materialidade.html">Cânone</a> · <a href="../cronicas/mito-da-criacao.html">Crônicas</a> · <a href="../mesa/regras.html">À Mesa</a> · <a href="../mesa/pericias-gurps.html">GURPS</a> · <a href="../mesa/personagens.html">Cofre</a></p></noscript>
+</body>
+</html>

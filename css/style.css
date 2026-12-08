@@ -3048,3 +3048,121 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
   .guia-falta { order: -1; flex: 1 1 100%; text-align: center; }
   .guia-pe .btn { white-space: nowrap; }
 }
+
+/* ---------- 24. Área do mestre ---------- */
+.page-mestre, .mestre-editor { --texto-2: #c4b89f; --texto-3: #a39780; --fundo-card: rgba(255, 244, 220, 0.035); --fundo-card-hover: rgba(255, 244, 220, 0.06); --linha-app: rgba(201, 171, 107, 0.3); }
+.mestre-abas { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; margin: 0.6rem 0 1rem; padding: 0.35rem 0; background: #1a1714; border-bottom: 1px solid var(--linha-app); }
+.mestre-abas button { position: relative; min-height: 2.75rem; padding: 0.3rem 0.1rem; font-family: var(--f-titulo); font-size: clamp(0.74rem, 3.3vw, 0.95rem); letter-spacing: 0; color: var(--texto-2); background: var(--fundo-card); border: 1px solid transparent; cursor: pointer; }
+.mestre-abas button[aria-selected="true"] { color: #1b140c; background: var(--ouro-claro); }
+.mestre-abas button:focus-visible { outline: 2px solid var(--ouro-claro); outline-offset: 2px; }
+.mestre-conta { display: inline-block; min-width: 1.3em; margin-left: 0.2rem; padding: 0 0.3em; font-family: var(--f-corpo); font-size: 0.85rem; line-height: 1.35; border-radius: 1rem; background: rgba(201, 171, 107, 0.18); color: inherit; }
+.mestre-conta:empty { display: none; }
+.mestre-abas .mestre-conta { position: absolute; top: 0.1rem; right: 0.15rem; margin: 0; font-size: 0.72rem; }
+.mestre-abas button[aria-selected="true"] .mestre-conta { background: rgba(27, 20, 12, 0.2); }
+.mestre-marcas { display: flex; flex-wrap: wrap; gap: 0.25rem 0.4rem; margin-top: 0.2rem; }
+.mestre-aba[hidden] { display: none; }
+.mestre-sub { margin: 1.4rem 0 0.5rem; font-size: 1.1rem; color: var(--ouro-claro); }
+.mestre-lista { display: grid; gap: 0.5rem; }
+.mestre-vazio { margin: 0.3rem 0; font-style: italic; color: var(--texto-3); }
+.mestre-filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.7rem; }
+.mestre-filtros .criador-busca { flex: 1 1 14rem; min-height: 2.75rem; font-size: 16px; }
+.mestre-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.mestre-chips .chip-p { min-height: 2.5rem; padding: 0.3rem 0.8rem; font-size: 0.95rem; }
+.mestre-legenda { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0 0 0.9rem; padding: 0; list-style: none; font-size: 0.88rem; color: var(--texto-3); }
+.mestre-st { display: inline-block; padding: 0 0.45em; font-size: 0.8rem; line-height: 1.5; white-space: nowrap; border: 1px solid currentColor; border-radius: 1rem; }
+.mestre-st.st-livre { color: var(--ouro-claro); }
+.mestre-st.st-narrador { color: #e08a5e; }
+.mestre-st.st-bloqueado { color: #d27a6e; }
+.mestre-st.st-nao { color: var(--osso-fosco); }
+
+.mestre-grupo { margin: 0 0 0.5rem; border: 1px solid var(--linha-app); background: rgba(14, 13, 12, 0.35); }
+.mestre-grupo > summary { display: flex; align-items: center; justify-content: space-between; min-height: 2.9rem; padding: 0.4rem 0.8rem; font-family: var(--f-titulo); font-size: 1rem; color: var(--osso-claro); cursor: pointer; list-style: none; }
+.mestre-grupo > summary::-webkit-details-marker { display: none; }
+.mestre-grupo > summary::after { content: '▸'; margin-left: 0.5rem; color: var(--ouro-claro); }
+.mestre-grupo[open] > summary::after { content: '▾'; }
+.mestre-grupo > summary .mestre-conta { margin-left: auto; }
+.mestre-pericias { margin: 0; padding: 0; list-style: none; }
+.mestre-pericia { border-top: 1px solid var(--ouro-fio); border-left: 3px solid transparent; }
+.mestre-pericia.st-narrador { border-left-color: #e08a5e; }
+.mestre-pericia.st-bloqueado { border-left-color: #d27a6e; }
+.mestre-pericia.st-nao { border-left-color: #4a4640; }
+.mestre-pericia.st-nao .mestre-pericia-nomes strong { color: var(--osso-fosco); }
+.mestre-pericia-topo, .mestre-criatura-topo { display: flex; align-items: center; gap: 0.4rem; padding-right: 0.3rem; }
+.mestre-pericia-abrir, .mestre-criatura-abrir { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; gap: 0.55rem; min-height: 3rem; padding: 0.45rem 0.6rem; text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+@media (hover: hover) { .mestre-pericia-abrir:hover, .mestre-criatura-abrir:hover { background: var(--fundo-card-hover); } }
+.mestre-pericia-abrir .icone-item { flex: none; width: 1.5rem; height: 1.5rem; color: var(--ouro-claro); }
+.mestre-pericia-nomes { display: flex; flex-direction: column; min-width: 0; }
+.mestre-pericia-nomes strong { font-family: var(--f-titulo); font-size: 1rem; font-weight: 600; color: var(--osso-claro); }
+.mestre-pericia-meta { font-size: 0.9rem; color: var(--texto-3); }
+.mestre-melhor { padding: 0 0.45rem; font-size: 0.85rem; color: var(--osso-claro); background: rgba(201, 171, 107, 0.14); border-radius: 1rem; white-space: nowrap; }
+.mestre-estrela { flex: none; width: 2.75rem; height: 2.75rem; font-size: 1.35rem; line-height: 1; color: var(--texto-3); background: none; border: 0; cursor: pointer; }
+.mestre-estrela.ativa { color: var(--ouro-claro); }
+.mestre-estrela:focus-visible, .mestre-pericia-abrir:focus-visible, .mestre-criatura-abrir:focus-visible { outline: 2px solid var(--ouro-claro); outline-offset: -2px; }
+.mestre-pericia-corpo { padding: 0 0.8rem 0.8rem 2.6rem; font-size: 0.98rem; color: var(--texto-2); }
+.mestre-pericia-corpo p { margin: 0 0 0.5rem; }
+.mestre-nhs { margin: 0.3rem 0 0.5rem; padding: 0; list-style: none; }
+.mestre-nhs li { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.25rem 0; border-bottom: 1px dotted var(--ouro-fio); }
+.mestre-nh-valor { font-weight: 700; white-space: nowrap; color: var(--osso-claro); }
+.mestre-nhs .nh-sem-treino .mestre-nh-valor { font-weight: 400; color: var(--texto-2); }
+.mestre-nhs .nh-nao .mestre-nh-valor { font-weight: 400; font-style: italic; color: var(--texto-3); }
+
+.mestre-card { border: 1px solid var(--linha-app); background: var(--fundo-card); }
+.mestre-criatura-resumo { font-size: 0.92rem; font-style: italic; color: var(--texto-2); }
+.mestre-por { flex: none; min-height: 2.6rem; padding: 0.3rem 0.7rem; font-size: 0.92rem; white-space: nowrap; }
+.mestre-criatura-corpo { padding: 0.2rem 0.8rem 0.6rem; font-size: 0.98rem; color: var(--texto-2); }
+.mestre-criatura-corpo p { margin: 0.35rem 0; }
+.mestre-numeros-ver { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem; margin: 0.3rem 0 0.5rem; }
+.mestre-numeros-ver div { padding: 0.2rem 0; text-align: center; background: rgba(14, 13, 12, 0.45); }
+.mestre-numeros-ver dt { font-size: 0.78rem; color: var(--texto-3); }
+.mestre-numeros-ver dd { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--osso-claro); }
+.mestre-defesas { margin: 0.35rem 0; font-size: 0.95rem; color: var(--osso-claro); }
+.mestre-ataques { margin: 0.3rem 0; padding: 0; list-style: none; }
+.mestre-ataques li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.3rem 0; border-top: 1px dotted var(--ouro-fio); }
+.mestre-ataque-texto strong { color: var(--osso-claro); }
+.mestre-rolar { flex: none; min-height: 2.6rem; padding: 0.3rem 0.8rem; }
+.mestre-rolagem { margin: 0.3rem 0; font-size: 0.98rem; }
+.mestre-rolagem:empty { display: none; }
+.mestre-rolagem.ok { color: #9fc38a; }
+.mestre-rolagem.falhou { color: #e08a5e; }
+.mestre-rolagem.critico { font-weight: 700; }
+.mestre-notas-criatura { font-style: italic; }
+.mestre-acoes { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; padding: 0 0.8rem 0.6rem; }
+.mestre-acoes .btn-link { min-height: 2.5rem; }
+.mestre-apagar { color: #e08a5e; }
+
+.mestre-instancia, .mestre-fixada { padding: 0.5rem 0.7rem 0.6rem; }
+.mestre-instancia .mestre-criatura-topo, .mestre-fixada .mestre-criatura-topo { padding: 0; }
+.mestre-fixada .mestre-pericia-nomes { flex: 1 1 auto; }
+.mestre-instancia-nome { flex: 1 1 auto; min-width: 0; min-height: 2.6rem; padding: 0.2rem 0.4rem; font-family: var(--f-titulo); font-size: 16px; font-weight: 600; color: var(--osso-claro); background: transparent; border: 1px solid transparent; border-bottom-color: var(--ouro-fio); }
+.mestre-instancia-nome:focus { outline: none; border-color: var(--ouro-linha); background: rgba(14, 13, 12, 0.6); }
+.mestre-instancia .app-remover, .mestre-fixada .app-remover { flex: none; width: 2.6rem; height: 2.6rem; }
+.mestre-pv { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr) 2.9rem; margin: 0.5rem 0; }
+.mestre-pv .passo-botao { min-height: 2.9rem; }
+.mestre-pv-valor { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 0.3rem; padding: 0.2rem 0.4rem; text-align: center; font-size: 0.95rem; color: var(--texto-2); border-top: 1px solid var(--linha-app); border-bottom: 1px solid var(--linha-app); }
+.mestre-pv-valor strong { font-size: 1.2rem; color: var(--osso-claro); }
+.mestre-pv-valor.ferido strong { color: #e0c06e; }
+.mestre-pv-valor.grave strong, .mestre-pv-valor.caido strong { color: #e08a5e; }
+.mestre-pv-valor.morto { color: #d27a6e; }
+.mestre-mais summary { min-height: 2.5rem; padding: 0.4rem 0; color: var(--ouro-claro); cursor: pointer; }
+.mestre-mais .mestre-criatura-corpo { padding: 0; }
+
+.mestre-pers { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.7rem 0.8rem; cursor: pointer; }
+.mestre-pers input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0.15rem 0 0; accent-color: var(--ouro-claro); }
+.mestre-pers-texto { display: flex; flex-direction: column; gap: 0.1rem; }
+.mestre-pers-texto strong { font-family: var(--f-titulo); color: var(--osso-claro); }
+.mestre-pers-conceito { font-style: italic; color: var(--texto-2); }
+.mestre-pers-num { font-size: 0.92rem; color: var(--texto-3); }
+.mestre-notas textarea, #m-notas { font-size: 16px; }
+.mestre-rodape { margin-top: 1.4rem; }
+
+.mestre-editor form { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.mestre-campos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 0.7rem; }
+.mestre-largo { grid-column: 1 / -1; }
+.mestre-numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 0.5rem; }
+.mestre-editor .field { margin-top: 0.8rem; }
+.mestre-editor .field input, .mestre-editor .field textarea, .mestre-editor .field select { font-size: 16px; padding: 0.5rem 0.6rem; }
+.mestre-numeros .field label { font-size: 0.85rem; }
+@media (min-width: 700px) {
+  .mestre-numeros-ver { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .mestre-numeros { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}

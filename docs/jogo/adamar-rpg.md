@@ -103,6 +103,23 @@ Onde: `data/adamar-rpg/pericias.json` → `itens`.
 
 As receitas do jogo usavam isqueiro, cantil e cinturão de ferramentas, que o próprio site marca como "não existe em Adamar". Trocados por **pederneira e isca** (item novo) e **odre**.
 
+## 8. Status social moderado
+
+Na criação, o Status vai de **-2 a +2** (no GURPS vai até +8, "imperador ou rei-deus").
+
+| Status | Quem é |
+|---|---|
+| -2 | escravo ou indigente |
+| -1 | servo da gleba, pária |
+| 0 | homem livre: camponês, artesão, soldado |
+| +1 | mercador próspero, mestre de ofício, sargento, sacerdote de aldeia |
+| +2 | cavaleiro, pequeno senhor de terras, magistrado |
+
+Por quê: personagem de partida é gente comum ou da pequena nobreza; barões, condes e reis entram pela história, não pela ficha. O custo continua 5 pontos por nível.
+Onde: `data/adamar-rpg/regras.json` → `status`. Ficha antiga com status maior continua valendo e aparece no criador como "fora da faixa de criação".
+
+- [ ] Aprovo
+
 ## O que ainda é igual ao GURPS (próximas rodadas)
 
 - Os valores das vantagens e desvantagens que ficaram (custos e níveis).

@@ -732,11 +732,11 @@
     itens.forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; sel.appendChild(op); });
   }
   preencher(socAparencia, R.aparencia.niveis.filter(function (n) { return n.adamar !== 'nao'; }).map(function (n) {
-    return [n.id, n.nome + ' (' + sinal(n.custo) + ')' + (n.adamar === 'narrador' ? ' — com o narrador' : '')];
+    return [n.id, n.nome + ' (' + sinal(n.custo) + ')' + (n.adamar === 'narrador' ? ', com o narrador' : '')];
   }));
   var niveisStatus = [];
   for (var st = R.status.minimo; st <= R.status.maximo; st++) {
-    niveisStatus.push([String(st), sinal(st) + (R.status.exemplos[String(st)] ? ' — ' + R.status.exemplos[String(st)] : '') + ' (' + sinal(calc.custoStatus(st)) + ')']);
+    niveisStatus.push([String(st), sinal(st) + (R.status.exemplos[String(st)] ? ': ' + R.status.exemplos[String(st)] : '') + ' (' + sinal(calc.custoStatus(st)) + ')']);
   }
   preencher(socStatus, niveisStatus);
   preencher(socRiqueza, R.riqueza.niveis.map(function (n) { return [n.id, n.nome + ' (' + sinal(n.custo) + ')']; })
@@ -745,6 +745,12 @@
   function mostrarSocial() {
     var so = ficha.social;
     socAparencia.value = so.aparencia;
+    // ficha antiga com status fora da faixa de criação: mostra o valor dela em vez de deixar o campo vazio
+    if (!socStatus.querySelector('option[value="' + so.status + '"]')) {
+      var fora = el('option', null, sinal(so.status) + ' (fora da faixa de criação)');
+      fora.value = String(so.status);
+      socStatus.appendChild(fora);
+    }
     socStatus.value = String(so.status);
     socRiqueza.value = so.multimilionario ? 'multi-' + so.multimilionario : so.riqueza;
     socAlf.value = so.alfabetizacao;

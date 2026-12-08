@@ -2902,3 +2902,94 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 .app-legenda li.g-dev::before { background: transparent; border: 1px solid var(--texto-2); }
 .app-legenda li.g-total { font-weight: 700; color: var(--osso-claro); }
 .app-legenda li.g-total::before { background: transparent; }
+
+/* ---------- 22. Criador no celular: espaço para a lista, toques maiores, aviso ao adicionar ---------- */
+/* guias e "como funcionam os pontos": recolhíveis (no computador ficam abertas e sem o título) */
+.app-guias > summary { display: none; }
+.app-guias[open] > .app-guia:first-of-type { margin-top: 0.4rem; }
+.app-como > summary { display: flex; align-items: center; gap: 0.5rem; list-style: none; cursor: pointer; }
+.app-como > summary::-webkit-details-marker, .app-guias > summary::-webkit-details-marker { display: none; }
+.app-como > summary::after { content: '▾'; margin-left: auto; color: var(--ouro-claro); transition: transform 0.15s; }
+.app-como:not([open]) > summary::after { transform: rotate(-90deg); }
+.app-como:not([open]) { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.app-como:not([open]) > summary h2 { margin: 0; }
+.app-como[open] > summary h2 { margin-bottom: 0.5rem; }
+/* saldo no botão Ficha */
+.app-alterna button small { display: block; font-family: var(--f-corpo); font-size: 0.82rem; letter-spacing: 0; text-transform: none; color: var(--osso-claro); }
+.app-alterna button small.tem-erro { color: #e08a5e; font-weight: 700; }
+/* aviso curto ao pôr algo na ficha */
+.app-aviso { position: fixed; left: 50%; bottom: 4.6rem; z-index: 60; max-width: min(92vw, 26rem); padding: 0.5rem 0.9rem; font-size: 0.98rem; color: var(--osso-claro); text-align: center; background: #2a2017; border: 1px solid var(--ouro); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transform: translate(-50%, 0.6rem); transition: opacity 0.2s, transform 0.2s; }
+.app-aviso.visivel { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .app-aviso { transition: none; } }
+/* catálogo: ícone junto do nome mesmo quando o nome quebra */
+.app-cat-topo { flex-wrap: nowrap; align-items: flex-start; }
+.app-cat-topo .icone-item { flex: none; margin-top: 0.15em; }
+.app-cat-topo strong { min-width: 0; }
+/* equipamento recolhido: resumo na linha do nome */
+.app-item-escolha { cursor: pointer; }
+
+@media (max-width: 899px) {
+  /* a etapa inteira rola: o cabeçalho sai de cena e a lista ganha a tela; a busca fica presa no topo */
+  .app-etapa.is-current { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .app-etapa .app-corpo { overflow: visible; }
+  .app-etapa .app-duplo { display: block; overflow: visible; }
+  .app-cab { padding: 0.6rem 12px 0.5rem; }
+  .app-cab h1 { font-size: 1.25rem; }
+  .app-etapa .painel-filtros { position: sticky; top: 0; z-index: 4; margin: 0 -12px; padding: 0.5rem 12px; background: var(--fundo-app); box-shadow: 0 6px 10px -6px rgba(0, 0, 0, 0.6); }
+  /* guias recolhidas atrás de um "Custos e dicas" */
+  .app-guias > summary { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.35rem; padding: 0.35rem 0; font-size: 0.95rem; color: var(--ouro-claro); text-decoration: underline; text-underline-offset: 3px; list-style: none; cursor: pointer; }
+  .app-guias > summary::after { content: '▾'; text-decoration: none; }
+  .app-guias[open] > summary::after { content: '▴'; }
+  /* talento, qualidade, peculiaridade: o seletor ocupa a largura e o botão vai ao lado */
+  .app-extras { gap: 0.6rem; }
+  .app-extra { width: 100%; }
+  .app-extra .criador-inline select { flex: 1 1 auto; min-width: 0; }
+  /* campos com 16px: abaixo disso o iPhone dá zoom ao tocar */
+  .app input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .app select, .app textarea, .item-dialogo input, .item-dialogo select, .item-dialogo textarea { font-size: 16px !important; }
+  /* alvos de toque de pelo menos ~40px */
+  .app-remover { width: 2.5rem; height: 2.5rem; flex: none; }
+  .app-adicionar { width: 2.5rem; height: 2.5rem; flex: none; }
+  .app-abrir { width: 2.2rem; height: 2.2rem; flex: none; }
+  .boneco-tira { width: 2.2rem; height: 2.2rem; }
+  .boneco-por { min-height: 2.5rem; }
+  .app-pontos-pericia { min-height: 2.4rem; }
+  .app-item select, .app-item input, .criador-inline select, .filtro-ordem, .criador-busca { min-height: 2.6rem; }
+  .fv-ir { padding: 0.4rem 0; }
+  .chip-p { padding: 0.35rem 0.75rem; }
+  /* cards da ficha em duas linhas: nome e × em cima; custo, NH e pontos embaixo */
+  .app-item-topo > * { order: 2; }
+  .app-item-topo > .app-abrir, .app-item-topo > .icone-item, .app-item-topo > .app-item-nome, .app-item-topo > .app-item-nome-btn { order: 0; }
+  .app-item-topo > .app-item-nome, .app-item-topo > .app-item-nome-btn { flex: 1 1 0; min-width: 0; text-align: left; }
+  .app-item-topo > .app-remover { order: 1; margin-left: auto; }
+  .app-item-topo > .app-pontos-pericia { margin-left: 0; }
+  .app-item-topo > .app-item-escolha { flex: 1 1 auto; }
+  .app-item-texto { grid-template-columns: minmax(0, 1fr) auto; }
+  /* resumo do catálogo em até duas linhas */
+  .app-cat-resumo { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
+}
+@media (max-width: 899px) {
+  /* busca e "Filtros" numa linha; a ordem aparece com os filtros abertos */
+  .filtros-linha { flex-wrap: wrap; }
+  .filtros-linha .criador-busca { flex: 1 1 0; min-width: 0; }
+  .filtros-linha .filtro-ordem { display: none; order: 3; flex: 1 1 100%; max-width: none; }
+  .painel-filtros.filtros-abertos .filtros-linha .filtro-ordem { display: block; }
+  .filtro-toggle { margin-left: 0; padding: 0 0.3rem; min-height: 2.6rem; }
+}
+@media (max-width: 899px) {
+  .app-extra .criador-inline { flex-wrap: nowrap; }
+  .app-extra .criador-inline .btn { flex: none; }
+}
+@media (max-width: 899px) {
+  /* quebra fixa depois do ×: o que tem order 2 vai sempre para a segunda linha */
+  .app-item-topo::after { content: ''; order: 1; flex-basis: 100%; height: 0; }
+  .app-item-texto .app-item-topo::after { content: none; }
+}
+/* a coluna da ficha é estreita em qualquer tela: card em duas linhas (nome e × em cima; o resto embaixo) */
+.app-lado .app-item-topo > * { order: 2; }
+.app-lado .app-item-topo > .app-abrir, .app-lado .app-item-topo > .icone-item, .app-lado .app-item-topo > .app-item-nome, .app-lado .app-item-topo > .app-item-nome-btn { order: 0; }
+.app-lado .app-item-topo > .app-item-nome, .app-lado .app-item-topo > .app-item-nome-btn { flex: 1 1 0; min-width: 0; text-align: left; }
+.app-lado .app-item-topo > .app-remover { order: 1; margin-left: auto; }
+.app-lado .app-item-topo > .app-pontos-pericia { margin-left: 0; }
+.app-lado .app-item-topo > .app-item-escolha { flex: 1 1 auto; }
+.app-lado .app-item-topo::after { content: ''; order: 1; flex-basis: 100%; height: 0; }
+.app-lado .app-item-texto .app-item-topo::after { content: none; }

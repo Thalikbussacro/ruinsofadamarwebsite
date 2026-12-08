@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=f8c43b0b">
+  <link rel="stylesheet" href="../css/style.css?v=98787e6a">
   <script src="../js/whatsapp.js?v=dc5d4f61" defer></script>
   <script src="../js/site.js?v=8e7ff6b1" defer></script>
   <script src="../js/dados-gurps.js?v=d97882c4" defer></script>
@@ -21,12 +21,13 @@
   <script src="../js/gurps-calculo.js?v=528cc8c1" defer></script>
   <script src="../js/criador-ficha.js?v=717fb4ba" defer></script>
   <script src="../js/personagens-salvos.js?v=43bca76a" defer></script>
-  <script src="../js/criador.js?v=f91193ef" defer></script>
+  <script src="../js/criador.js?v=6c8dedb7" defer></script>
 </head>
 <body data-root="../" data-page="mesa/criador.html" class="modo-app">
   <main id="conteudo" class="app">
+    <div class="app-aviso" id="c-aviso-ficha" role="status" aria-live="polite"></div>
     <div class="app-alterna" role="tablist" aria-label="Ver">
-      <button type="button" role="tab" data-lado="ficha" aria-selected="false">Ficha <span id="c-alterna-pontos"></span></button>
+      <button type="button" role="tab" data-lado="ficha" aria-selected="false">Ficha <small id="c-alterna-pontos"></small></button>
       <button type="button" role="tab" data-lado="montar" aria-selected="true">Montar</button>
     </div>
     <!-- esquerda: a ficha viva (pontos, atributos, o que já está na ficha, salvar); direita: etapas em abas com os catálogos -->
@@ -88,15 +89,15 @@
             <p>Partir de um modelo pronto ou de uma ficha em branco. Tudo pode ser ajustado depois.</p>
           </header>
           <div class="app-corpo app-form">
-            <section class="app-como" aria-labelledby="c-como-titulo">
-              <h2 id="c-como-titulo">Como funcionam os pontos</h2>
+            <details class="app-como" id="c-como">
+              <summary><h2>Como funcionam os pontos</h2></summary>
               <ol>
                 <li><strong>O personagem começa com <span data-orcamento>80</span> pontos.</strong> O saldo fica sempre no alto da ficha.</li>
                 <li><strong>Atributos, vantagens e perícias gastam pontos.</strong> Cada item mostra quanto custa antes de entrar na ficha.</li>
                 <li><strong>Desvantagens devolvem pontos</strong>, até <span data-limite-desv>40</span> no total. Peculiaridades devolvem 1 cada, até 5.</li>
                 <li><strong>Sobrar é permitido.</strong> O que não for gasto fica guardado para depois.</li>
               </ol>
-            </section>
+            </details>
             <h2 class="app-sub">Ponto de partida</h2>
             <div class="modelos" id="c-modelos"></div>
             <p class="field-hint" id="c-modelo-aviso" role="status"></p>
@@ -148,8 +149,11 @@
           <header class="app-cab">
             <h1>Atributos</h1>
             <p>10 é a média humana e não custa nada. Entre 8 e 12 é gente comum; 13 ou 14 já chamam atenção.</p>
-            <p class="app-guia" id="c-guia-atributos"></p>
-            <p class="app-guia"><span>Dica</span> Um ou dois níveis no atributo principal do conceito já fazem diferença. DX e IQ pesam mais porque todas as perícias saem deles.</p>
+            <details class="app-guias">
+              <summary>Custos e dicas</summary>
+              <p class="app-guia" id="c-guia-atributos"></p>
+              <p class="app-guia"><span>Dica</span> Um ou dois níveis no atributo principal do conceito já fazem diferença. DX e IQ pesam mais porque todas as perícias saem deles.</p>
+            </details>
           </header>
           <div class="app-corpo app-form">
             <div class="app-atributos" id="c-atributos"></div>
@@ -165,7 +169,10 @@
           <header class="app-cab">
             <h1>Lugar no mundo</h1>
             <p>Aparência, posição, dinheiro e idiomas.</p>
-            <p class="app-guia"><span>Custo</span> Ficar no padrão não custa nada. O custo de cada nível aparece abaixo do campo; níveis ruins devolvem pontos.</p>
+            <details class="app-guias">
+              <summary>Custos e dicas</summary>
+              <p class="app-guia"><span>Custo</span> Ficar no padrão não custa nada. O custo de cada nível aparece abaixo do campo; níveis ruins devolvem pontos.</p>
+            </details>
           </header>
           <div class="app-corpo app-form">
             <div class="app-atributos">
@@ -191,7 +198,10 @@
           <header class="app-cab">
             <h1>Vantagens</h1>
             <p>O + põe o item na ficha, à esquerda. Aparência, riqueza, status e idiomas ficam em Sociedade.</p>
-            <p class="app-guia"><span>Custo</span> À direita de cada item. Com <span data-orcamento>80</span> pontos, entre <span data-faixa="0.2,0.35">15 e 30</span> aqui costuma bastar.</p>
+            <details class="app-guias">
+              <summary>Custos e dicas</summary>
+              <p class="app-guia"><span>Custo</span> À direita de cada item. Com <span data-orcamento>80</span> pontos, entre <span data-faixa="0.2,0.35">15 e 30</span> aqui costuma bastar.</p>
+            </details>
             <div class="app-extras">
               <div class="app-extra">
                 <label for="c-talento-novo">Talento <span class="opcional">+1 em um grupo de perícias por nível</span></label>
@@ -216,7 +226,10 @@
           <header class="app-cab">
             <h1>Desvantagens</h1>
             <p id="c-desv-limite"></p>
-            <p class="app-guia"><span>Dica</span> Duas ou três desvantagens ligadas à história rendem mais à mesa do que várias pequenas.</p>
+            <details class="app-guias">
+              <summary>Custos e dicas</summary>
+              <p class="app-guia"><span>Dica</span> Duas ou três desvantagens ligadas à história rendem mais à mesa do que várias pequenas.</p>
+            </details>
             <div class="app-extras">
               <div class="app-extra">
                 <label for="c-add-peculiaridade">Peculiaridade própria <span class="opcional">devolve 1 ponto, até 5, fora do limite</span></label>
@@ -234,8 +247,11 @@
           <header class="app-cab">
             <h1>Perícias</h1>
             <p>O NH é o número a rolar para acertar. Bônus de vantagens e Talentos já entram na conta.</p>
-            <p class="app-guia" id="c-guia-pericias"></p>
-            <p class="app-guia"><span>Dica</span> Com <span data-orcamento>80</span> pontos, <span data-faixa="0.25,0.4">20 a 30</span> em perícias cobrem o ofício do personagem e algumas de apoio.</p>
+            <details class="app-guias">
+              <summary>Custos e dicas</summary>
+              <p class="app-guia" id="c-guia-pericias"></p>
+              <p class="app-guia"><span>Dica</span> Com <span data-orcamento>80</span> pontos, <span data-faixa="0.25,0.4">20 a 30</span> em perícias cobrem o ofício do personagem e algumas de apoio.</p>
+            </details>
           </header>
           <div class="app-corpo app-duplo">
             <div class="painel" id="c-pericias-catalogo"></div>
@@ -247,7 +263,10 @@
           <header class="app-cab">
             <h1>Equipamento</h1>
             <p id="c-dinheiro"></p>
-            <p class="app-guia"><span>Custo</span> Em coroas, não em pontos. O dinheiro inicial vem da Riqueza, em Sociedade.</p>
+            <details class="app-guias">
+              <summary>Custos e dicas</summary>
+              <p class="app-guia"><span>Custo</span> Em coroas, não em pontos. O dinheiro inicial vem da Riqueza, em Sociedade.</p>
+            </details>
           </header>
           <div class="app-corpo app-duplo">
             <div class="painel" id="c-equipamento-catalogo"></div>

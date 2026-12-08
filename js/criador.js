@@ -192,6 +192,7 @@
     atualizar();
     var corpo = etapas[i].querySelector('.app-corpo');
     if (corpo) corpo.scrollTop = 0;
+    etapas[i].scrollTop = 0;
   }
   // no celular a faixa de etapas rola na horizontal: mantém a etapa atual no meio
   function centralizarEtapa(i, suave) {
@@ -274,6 +275,20 @@
     void b.offsetWidth;
     b.classList.add('pulsa');
   }
+  // aviso curto no rodapé quando algo entra na ficha: o nome e o que custou (útil no celular, onde a ficha fica em outra tela)
+  var caixaAviso = document.getElementById('c-aviso-ficha');
+  var tempoAviso = null;
+  function anunciar(nome, antes) {
+    if (!caixaAviso || !ultimo || !antes) return;
+    var dp = antes.restante - ultimo.restante;
+    var dm = antes.dinheiro - ultimo.dinheiro_restante;
+    var custo = dp > 0 ? 'custou ' + dp : dp < 0 ? 'devolveu ' + (-dp) : dm > 0 ? moeda(dm) : '';
+    caixaAviso.textContent = nome + ' na ficha' + (custo ? ' · ' + custo : '');
+    caixaAviso.classList.add('visivel');
+    clearTimeout(tempoAviso);
+    tempoAviso = setTimeout(function () { caixaAviso.classList.remove('visivel'); }, 2200);
+  }
+  function fotoSaldo() { return ultimo ? { restante: ultimo.restante, dinheiro: ultimo.dinheiro_restante } : null; }
   // os títulos das seções da ficha levam ao catálogo da etapa
   Array.prototype.forEach.call(document.querySelectorAll('.fv-ir'), function (b) {
     b.addEventListener('click', function () { irParaEtapa(b.getAttribute('data-ir')); mostrarLado('montar'); });
@@ -317,7 +332,9 @@
     var box = document.getElementById('c-ficha-resumo');
     if (!box) return;
     box.textContent = '';
-    document.getElementById('c-alterna-pontos').textContent = '· ' + r.restante;
+    var alt = document.getElementById('c-alterna-pontos');
+    alt.textContent = r.restante < 0 ? (-r.restante) + ' pontos a mais' : r.restante + (r.restante === 1 ? ' ponto livre' : ' pontos livres');
+    alt.className = r.restante < 0 ? 'tem-erro' : '';
     var v = r.valores;
     var atr = el('button', 'fv-atributos');
     atr.type = 'button';
@@ -456,6 +473,12 @@
       '. Cada nível a mais custa ' + passos + ' pontos.';
     gp.appendChild(document.createTextNode(txt));
   })();
+  var telaLarga = window.matchMedia ? window.matchMedia('(min-width: 900px)') : { matches: true };
+  function abrirGuias() {
+    Array.prototype.forEach.call(document.querySelectorAll('.app-guias'), function (d) { d.open = telaLarga.matches; });
+  }
+  abrirGuias();
+  if (telaLarga.addEventListener) telaLarga.addEventListener('change', abrirGuias);
   function arredonda5(v) { return Math.max(5, Math.round(v / 5) * 5); }
   atualizadores.push(function (r) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-orcamento]'), function (e) { e.textContent = String(ficha.orcamento); });
@@ -475,14 +498,18 @@
     return f.tracos.length || f.pericias.length || f.equipamento.length || f.talentos.length ||
       Object.keys(f.atributos).some(function (k) { return f.atributos[k] !== 10; });
   }
+  function mostrarComoFunciona() {
+    var como = document.getElementById('c-como');
+    if (como) como.open = !fichaTemMecanica(ficha);
+  }
   function desenharModelos() {
     boxModelos.textContent = '';
-    MODELOS.concat([{ id: 'zero', nome: 'Do zero', resumo: 'Ficha em branco: você monta tudo.', icone: 'pencil' }]).forEach(function (m) {
+    MODELOS.concat([{ id: 'zero', nome: 'Do zero', resumo: 'Ficha em branco, montada do zero.', icone: 'pencil' }]).forEach(function (m) {
       var b = el('button', 'modelo' + (modeloPendente === m.id ? ' confirmar' : ''));
       b.type = 'button';
       var ic = window.iconeSvg && window.iconeSvg(m.icone, 'modelo-icone');
       if (ic) b.appendChild(ic);
-      b.appendChild(el('strong', null, modeloPendente === m.id ? 'Clique de novo para trocar' : m.nome));
+      b.appendChild(el('strong', null, modeloPendente === m.id ? 'Tocar de novo para trocar' : m.nome));
       b.appendChild(el('span', null, modeloPendente === m.id ? 'A ficha atual será substituída (nome, era e história ficam).' : m.resumo));
       b.addEventListener('click', function () { escolherModelo(m); });
       boxModelos.appendChild(b);
@@ -501,13 +528,13 @@
       var limpa = criador.fichaNova();
       ['id_salvo', 'nome', 'jogador', 'conceito', 'era', 'origem', 'aparencia_fisica', 'historia', 'notas', 'orcamento', 'idade', 'altura', 'peso_corporal'].forEach(function (k) { limpa[k] = ficha[k]; });
       ficha = limpa;
-      avisoModelo.textContent = 'Ficha limpa. Monte do seu jeito nas próximas etapas.';
+      avisoModelo.textContent = 'Ficha limpa. O resto se monta nas próximas etapas.';
     } else {
       // conceito que veio de outro modelo é trocado; o que a pessoa escreveu fica
       var deModelo = MODELOS.some(function (x) { return x.ficha && x.ficha.conceito === ficha.conceito; });
       if (deModelo) ficha.conceito = '';
       ficha = criador.aplicarModelo(ficha, m);
-      avisoModelo.textContent = 'Modelo ' + m.nome + ' aplicado: atributos, vantagens, perícias e equipamento já estão prontos. Dê um nome e ajuste o que quiser.';
+      avisoModelo.textContent = 'Modelo ' + m.nome + ' aplicado: atributos, vantagens, perícias e equipamento já estão prontos. Falta o nome; o resto pode ser ajustado.';
     }
     desenharTudo();
     mudou();
@@ -923,9 +950,11 @@
         b.title = jaTem ? 'Já está na ficha' : 'Adicionar à ficha';
         b.setAttribute('aria-label', (jaTem ? 'Já na ficha: ' : 'Adicionar ') + it.nome);
         b.addEventListener('click', function () {
-          if (opcoes.adicionar(it, function () { mudou(); desenhar(); }) === false) return;
+          var antes = fotoSaldo();
+          if (opcoes.adicionar(it, function () { mudou(); desenhar(); anunciar(it.nome, antes); }) === false) return;
           mudou();
           desenhar();
+          anunciar(it.nome, antes);
         });
         li.appendChild(b);
         if (!jaTem) {
@@ -1279,7 +1308,7 @@
         var campo = inteiro(null, 1, 300, function (v) { e.valor = v == null ? null : (negativo ? -1 : 1) * v; atualizar(); });
         campo.placeholder = 'a combinar';
         if (c.exemplos && c.exemplos.length) {
-          corpo.appendChild(el('h3', null, 'Exemplos (clique para usar)'));
+          corpo.appendChild(el('h3', null, 'Exemplos (tocar para usar)'));
           var ex = el('div', 'exemplos-custo');
           c.exemplos.forEach(function (x) {
             var b = el('button', 'chip chip-p', x.descricao + ' (' + sinal(x.custo) + ')');
@@ -1291,7 +1320,7 @@
         }
         corpo.appendChild(el('h3', null, 'Pontos combinados'));
         corpo.appendChild(campo);
-        corpo.appendChild(el('p', 'config-dica', 'Pode deixar em branco e combinar depois: a ficha fica com esta pendência até você anotar.'));
+        corpo.appendChild(el('p', 'config-dica', 'Pode ficar em branco para combinar depois: a ficha fica com esta pendência até ser anotada.'));
       }
       if (c.autocontrole) {
         corpo.appendChild(el('h3', null, 'Autocontrole: com que frequência resiste?'));
@@ -1464,7 +1493,7 @@
         });
         box.appendChild(row);
       });
-      if (!box.children.length) box.appendChild(el('p', 'pericia-vazio', 'Nada ainda. Escolha no catálogo.'));
+      if (!box.children.length) box.appendChild(el('p', 'pericia-vazio', 'Nada ainda. O que vier do catálogo aparece aqui.'));
     }
     var catalogo = criarCatalogo(document.getElementById('c-' + prefixo + '-catalogo'), {
       itens: function () { return (negativo ? G.desvantagens : G.vantagens).filter(tracoEscolhivel); },
@@ -1548,9 +1577,11 @@
   atualizadores.push(function () { infosTalento.forEach(function (f) { f(); }); });
   document.getElementById('c-add-talento').addEventListener('click', function () {
     if (ficha.talentos.some(function (s) { return s.id === selTalento.value; })) return;
+    var antes = fotoSaldo();
     ficha.talentos.push({ id: selTalento.value, nivel: 1 });
     desenharTalentos();
     mudou();
+    anunciar('Talento ' + porId(R.talentos, selTalento.value).nome, antes);
     avisarFicha();
   });
 
@@ -1662,7 +1693,7 @@
       });
       box.appendChild(row);
     });
-    if (!box.children.length) box.appendChild(el('p', 'pericia-vazio', 'Nenhuma perícia ainda. Escolha no catálogo.'));
+    if (!box.children.length) box.appendChild(el('p', 'pericia-vazio', 'Nenhuma perícia ainda. O que vier do catálogo aparece aqui.'));
   }
   atualizadores.push(function (r) {
     infosPericia.forEach(function (f) { f(r); });
@@ -1717,7 +1748,8 @@
       var icE = window.iconeSvg && window.iconeSvg(it.icone, 'icone-item');
       if (icE) topo.appendChild(icE);
       topo.appendChild(nomeComDetalhes(it));
-      topo.appendChild(el('span', 'app-item-cat', textoPreco(it)));
+      var resumoItem = el('span', 'app-item-escolha');
+      topo.appendChild(resumoItem);
       var custoItem = el('span', 'criador-custo');
       topo.appendChild(custoItem);
       topo.appendChild(botaoRemover(it.nome, function () {
@@ -1754,12 +1786,18 @@
         mudou();
       });
       campos.appendChild(campoRotulado('Onde', onde));
-      row.appendChild(campos);
+      var precoUn = el('p', 'app-item-meta', 'Preço: ' + textoPreco(it) + (it.preco && !it.preco.por ? ' cada' : '') + '.');
       var notaQ = el('p', 'app-item-meta');
-      row.appendChild(notaQ);
+      var card = cardRetratil(row, sel, [campos, precoUn, notaQ]);
+      topo.insertBefore(card.botao, topo.firstChild);
+      resumoItem.addEventListener('click', function () { card.botao.click(); });
+      row.appendChild(card.corpo);
       infosEquip.push(function (r) {
         var x = r.equipamento[i];
         custoItem.textContent = x && x.preco != null ? moeda(x.preco) : '—';
+        var ondeTxt = onde.options[onde.selectedIndex] ? onde.options[onde.selectedIndex].textContent : '';
+        resumoItem.textContent = [(sel.quantidade || 1) > 1 ? sel.quantidade + '×' : '', ondeTxt,
+          x && x.qualidade && x.qualidade.nivel ? x.qualidade.nome : ''].filter(Boolean).join(' · ');
         notaQ.textContent = x && x.qualidade && x.qualidade.nivel && x.qualidade.nota ? x.qualidade.nome + ': ' + x.qualidade.nota + '.' : '';
         notaQ.hidden = !notaQ.textContent;
         row.classList.toggle('item-guardado', !!x && x.local === 'guardado');
@@ -1878,7 +1916,7 @@
       ? 'A ficha está completa. Salve e mande para o narrador.' + (r.avisos.length ? ' Os avisos são coisas para combinar com ele.' : '')
       : [r.problemas.length ? r.problemas.length + (r.problemas.length === 1 ? ' problema' : ' problemas') : '',
         r.incompletos.length ? r.incompletos.length + ' a preencher' : ''].filter(Boolean).join(' e ') +
-        ': resolva para salvar como pronta e enviar. Clique no nome da etapa para ir até lá.';
+        ': resolver para salvar como pronta e enviar. Tocar no nome da etapa leva até lá.';
     st.className = r.valida ? 'ok' : 'tem-erro';
     var t = criador.textoFicha(ficha, r);
     texto.textContent = t;
@@ -1888,7 +1926,7 @@
     whats.setAttribute('aria-disabled', r.valida ? 'false' : 'true');
   });
   whats.addEventListener('click', function (ev) {
-    if (ultimo && !ultimo.valida) { ev.preventDefault(); avisar('Resolva as pendências antes de enviar.'); }
+    if (ultimo && !ultimo.valida) { ev.preventDefault(); avisar('Resolver as pendências antes de enviar.'); }
   });
   function avisar(msg) {
     copiado.textContent = msg;
@@ -1929,7 +1967,7 @@
   var confirmando = null;
   nova.addEventListener('click', function () {
     if (!confirmando) {
-      nova.textContent = 'Clique de novo para apagar a ficha atual';
+      nova.textContent = 'Tocar de novo para apagar a ficha atual';
       confirmando = setTimeout(function () { nova.textContent = 'Ficha nova'; confirmando = null; }, 5000);
       return;
     }
@@ -2005,6 +2043,7 @@
 
   function desenharTudo() {
     desenharModelos();
+    mostrarComoFunciona();
     camposTexto.forEach(function (c) { c.value = ficha[c.getAttribute('data-campo')] || ''; });
     mostrarOrcamento();
     mostrarAtributos();

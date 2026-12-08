@@ -2819,3 +2819,86 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 .item-dialogo.st-bloqueado { border-top-color: #7a5fa0; }
 .marca-bloqueado { margin-left: 0.3rem; font-size: 0.8rem; color: #b49bd6; }
 .app-item.st-bloqueado { border-left-color: #7a5fa0; }
+
+/* ---------- 21. Criador: legibilidade, guia de pontos e atributos com − / + ---------- */
+/* só o criador usa o modo app: tons mais claros que o resto do site, para ler e preencher */
+.app {
+  --texto-2: #d8ccb2;
+  --texto-3: #b9ad94;
+  --fundo-app: #1e1b17;
+  --fundo-lado: #171411;
+  --fundo-campo: #2b2621;
+  --linha-app: rgba(201, 171, 107, 0.3);
+  --fundo-card: rgba(255, 244, 220, 0.05);
+  --fundo-card-hover: rgba(255, 244, 220, 0.09);
+}
+.app-principal { background: var(--fundo-app); }
+.app-lado { background: var(--fundo-lado); border-right-color: var(--linha-app); }
+.app-abas, .app-rodape { background: var(--fundo-lado); border-color: var(--linha-app); }
+.app-cab { border-bottom-color: var(--linha-app); }
+.app-abas .app-etapa-botao { color: var(--texto-2); }
+.app-etapa-marca:empty { display: none; }
+.criador-lista:empty { display: none; }
+/* rótulos e campos: letra do corpo, sem caixa alta, fundo distinguível do painel */
+.app .field label { font-family: var(--f-corpo); font-size: 1rem; font-weight: 700; letter-spacing: 0; color: var(--osso-claro); }
+.app .opcional { font-weight: 400; font-style: normal; color: var(--texto-3); }
+.app .field input, .app .field textarea, .app .field select,
+.app .app-item input, .app .app-item select, .app .criador-inline select, .app .painel-filtros .filtro-ordem, .app .criador-busca {
+  background: var(--fundo-campo);
+  border-color: var(--linha-app);
+  box-shadow: none;
+}
+.app .field input::placeholder, .app .field textarea::placeholder { color: var(--texto-3); }
+.app .field-hint, .app .calc-info { font-style: normal; font-size: 0.92rem; color: var(--texto-3); }
+.app .app-cat-item { border-bottom: 1px solid rgba(201, 171, 107, 0.1); border-radius: 0; }
+.app .app-cat-item:last-child { border-bottom: 0; }
+.app .fv-atr { background: var(--fundo-card); border-color: var(--linha-app); }
+/* número com − e + */
+.passo { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 2.6rem; }
+.app .passo input { padding: 0.45rem 0.3rem; font-size: 1.25rem; font-weight: 700; text-align: center; border-radius: 0; -moz-appearance: textfield; appearance: textfield; }
+.passo input::-webkit-inner-spin-button, .passo input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.passo-botao { padding: 0; font-family: var(--f-corpo); font-size: 1.35rem; line-height: 1; color: var(--ouro-claro); background: var(--fundo-card-hover); border: 1px solid var(--linha-app); cursor: pointer; }
+.passo-botao:first-child { border-right: 0; }
+.passo-botao:last-child { border-left: 0; }
+.passo-botao:hover { color: var(--osso-claro); background: var(--sangue-vivo); }
+.passo-botao:focus-visible { outline: 2px solid var(--ouro-claro); outline-offset: 1px; position: relative; }
+.app .calc-campo .calc-info { margin-top: 0.35rem; }
+/* guia de cada etapa */
+.app-guia { margin: 0.4rem 0 0; font-size: 0.95rem; line-height: 1.45; color: var(--texto-2); }
+.app-guia:empty { display: none; }
+.app-guia > span:first-child { display: inline-block; margin-right: 0.45rem; padding: 0.05rem 0.45rem; font-family: var(--f-titulo); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 0.12em; color: #1b140c; background: var(--ouro-claro); border-radius: 2px; }
+.app-como { margin: 0 0 0.6rem; padding: 0.9rem 1.1rem; background: rgba(168, 136, 74, 0.08); border: 1px solid var(--linha-app); border-left: 3px solid var(--ouro); }
+.app-como h2 { margin: 0 0 0.5rem; font-family: var(--f-corpo); font-size: 1.1rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ouro-claro); }
+.app-como ol { display: grid; gap: 0.35rem; margin: 0; padding-left: 1.3rem; font-size: 1rem; color: var(--texto-2); }
+.app-como strong { color: var(--osso-claro); }
+/* talento, qualidade e peculiaridade próprias: na etapa, logo abaixo do guia */
+.app-extras { display: flex; flex-wrap: wrap; align-items: end; gap: 0.7rem 1.8rem; margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px dashed var(--linha-app); }
+.app-extra { display: grid; gap: 0.3rem; }
+.app-extra label { font-size: 0.95rem; font-weight: 700; color: var(--osso-claro); }
+.app-extra .opcional { margin-left: 0.3rem; font-weight: 400; color: var(--texto-3); }
+.app-extra .criador-inline { display: flex; gap: 0.4rem; margin: 0; }
+.app-extra .criador-inline select { min-width: 14rem; padding: 0.4rem 0.6rem; font: inherit; font-size: 0.95rem; color: var(--osso-claro); border: 1px solid var(--linha-app); }
+.app-extra .btn { justify-self: start; padding: 0.4rem 0.9rem; font-size: 0.82rem; }
+.app-item-texto .app-item-cat { grid-column: 1 / -1; }
+/* painel de pontos: saldo, barra por grupo e legenda */
+.app-pontos { background: rgba(110, 31, 26, 0.25); }
+.app-total strong { font-size: 2.4rem; }
+.app-total span { font-size: 1.05rem; color: var(--osso-claro); }
+.app-pontos p#lado-restante { margin: 0.1rem 0 0.55rem; white-space: normal; color: var(--texto-2); }
+.app-barra { display: flex; height: 0.6rem; margin: 0 0 0.5rem; overflow: hidden; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--linha-app); }
+.app-barra.tem-erro { border-color: #e08a5e; }
+.app-barra-faixa { height: 100%; background: var(--g); }
+.g-atr { --g: #c9ab6b; }
+.g-soc { --g: #8fa5b8; }
+.g-van { --g: #a9c47f; }
+.g-per { --g: #d07a52; }
+.g-dev { --g: transparent; }
+.app-legenda { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.15rem 1rem; margin: 0 0 0.6rem; padding: 0 0 0.55rem; list-style: none; font-size: 0.9rem; border-bottom: 1px solid rgba(201, 171, 107, 0.18); }
+.app-legenda li { display: flex; align-items: center; gap: 0.4rem; color: var(--texto-2); }
+.app-legenda li::before { content: ''; flex: none; width: 0.6rem; height: 0.6rem; background: var(--g); border-radius: 1px; }
+
+.app-legenda li.zero { opacity: 0.5; }
+.app-legenda-valor { margin-left: auto; color: var(--osso-claro); font-variant-numeric: tabular-nums; }
+.app-legenda li.g-dev::before { background: transparent; border: 1px solid var(--texto-2); }
+.app-legenda li.g-total { font-weight: 700; color: var(--osso-claro); }
+.app-legenda li.g-total::before { background: transparent; }

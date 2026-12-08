@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=87b06665">
+  <link rel="stylesheet" href="../css/style.css?v=f8c43b0b">
   <script src="../js/whatsapp.js?v=dc5d4f61" defer></script>
   <script src="../js/site.js?v=8e7ff6b1" defer></script>
   <script src="../js/dados-gurps.js?v=d97882c4" defer></script>
@@ -21,7 +21,7 @@
   <script src="../js/gurps-calculo.js?v=528cc8c1" defer></script>
   <script src="../js/criador-ficha.js?v=717fb4ba" defer></script>
   <script src="../js/personagens-salvos.js?v=43bca76a" defer></script>
-  <script src="../js/criador.js?v=52ddf4c7" defer></script>
+  <script src="../js/criador.js?v=f91193ef" defer></script>
 </head>
 <body data-root="../" data-page="mesa/criador.html" class="modo-app">
   <main id="conteudo" class="app">
@@ -37,8 +37,10 @@
         <span class="selo-sistema" id="lado-sistema"></span>
       </div>
       <div class="app-pontos" aria-live="polite">
-        <div class="app-total"><strong id="lado-total">0</strong><span id="lado-orcamento">/ 80</span></div>
+        <div class="app-total"><strong id="lado-total">0</strong><span id="lado-orcamento">pontos livres</span></div>
         <p id="lado-restante"></p>
+        <div class="app-barra" id="lado-barra" aria-hidden="true"></div>
+        <ul class="app-legenda" id="lado-legenda"></ul>
         <dl class="app-medidores">
           <div><dt>Desvantagens</dt><dd id="lado-desv"></dd></div>
           <div><dt>Peculiaridades</dt><dd id="lado-pec"></dd></div>
@@ -50,28 +52,14 @@
         <div class="fv-boneco" id="c-ficha-boneco"></div>
         <section class="fv-secao" data-etapa-ir="vantagens">
           <div class="painel-cab"><h2><button type="button" class="fv-ir" data-ir="vantagens">Vantagens</button></h2><span class="painel-conta" id="c-vantagens-conta"></span></div>
-                  <div id="c-vantagens-escolhidas" class="criador-lista"></div>
-                  <h3 class="app-sub">Talentos</h3>
-                  <p class="field-hint">+1 por nível num grupo de perícias.</p>
-                  <div id="c-talentos" class="criador-lista"></div>
-                  <div class="criador-inline">
-                    <select id="c-talento-novo" aria-label="Talento"></select>
-                    <button type="button" class="btn btn-ghost" id="c-add-talento">+ Talento</button>
-                  </div>
-                  <h3 class="app-sub">Qualidades com suas palavras</h3>
-                  <p class="field-hint">Pequenas vantagens de 1 ponto que não estão no catálogo.</p>
-                  <div id="c-qualidades" class="criador-lista"></div>
-                  <button type="button" class="btn btn-ghost criador-add" id="c-add-qualidade">+ Qualidade</button>
-              
+          <div id="c-vantagens-escolhidas" class="criador-lista"></div>
+          <div id="c-talentos" class="criador-lista"></div>
+          <div id="c-qualidades" class="criador-lista"></div>
         </section>
         <section class="fv-secao" data-etapa-ir="desvantagens">
           <div class="painel-cab"><h2><button type="button" class="fv-ir" data-ir="desvantagens">Desvantagens</button></h2><span class="painel-conta" id="c-desvantagens-conta"></span></div>
-                  <div id="c-desvantagens-escolhidas" class="criador-lista"></div>
-                  <h3 class="app-sub">Peculiaridades com suas palavras</h3>
-                  <p class="field-hint">Manias de -1 ponto que não estão no catálogo. Até cinco no total; não contam no limite.</p>
-                  <div id="c-peculiaridades" class="criador-lista"></div>
-                  <button type="button" class="btn btn-ghost criador-add" id="c-add-peculiaridade">+ Peculiaridade</button>
-              
+          <div id="c-desvantagens-escolhidas" class="criador-lista"></div>
+          <div id="c-peculiaridades" class="criador-lista"></div>
         </section>
         <section class="fv-secao" data-etapa-ir="pericias">
           <div class="painel-cab"><h2><button type="button" class="fv-ir" data-ir="pericias">Perícias</button></h2><span class="painel-conta" id="c-pericias-conta"></span></div>
@@ -97,9 +85,18 @@
         <section class="app-etapa" data-id="conceito" data-etapa="Conceito">
           <header class="app-cab">
             <h1>Quem é o personagem?</h1>
-            <p>Escolha um ponto de partida pronto ou comece do zero. Depois ajuste tudo como quiser.</p>
+            <p>Partir de um modelo pronto ou de uma ficha em branco. Tudo pode ser ajustado depois.</p>
           </header>
           <div class="app-corpo app-form">
+            <section class="app-como" aria-labelledby="c-como-titulo">
+              <h2 id="c-como-titulo">Como funcionam os pontos</h2>
+              <ol>
+                <li><strong>O personagem começa com <span data-orcamento>80</span> pontos.</strong> O saldo fica sempre no alto da ficha.</li>
+                <li><strong>Atributos, vantagens e perícias gastam pontos.</strong> Cada item mostra quanto custa antes de entrar na ficha.</li>
+                <li><strong>Desvantagens devolvem pontos</strong>, até <span data-limite-desv>40</span> no total. Peculiaridades devolvem 1 cada, até 5.</li>
+                <li><strong>Sobrar é permitido.</strong> O que não for gasto fica guardado para depois.</li>
+              </ol>
+            </section>
             <h2 class="app-sub">Ponto de partida</h2>
             <div class="modelos" id="c-modelos"></div>
             <p class="field-hint" id="c-modelo-aviso" role="status"></p>
@@ -114,7 +111,7 @@
             </div>
             <div class="app-colunas">
               <div class="field"><label for="c-nome">Nome do personagem</label><input id="c-nome" data-campo="nome" maxlength="80" required></div>
-              <div class="field"><label for="c-jogador">Seu nome <span class="opcional">(opcional)</span></label><input id="c-jogador" data-campo="jogador" maxlength="80"></div>
+              <div class="field"><label for="c-jogador">Jogador <span class="opcional">(opcional)</span></label><input id="c-jogador" data-campo="jogador" maxlength="80"></div>
               <div class="field"><label for="c-sistema">Sistema de regras</label><select id="c-sistema"></select><span class="field-hint" id="c-sistema-dica"></span></div>
               <div class="field"><label for="c-orcamento">Pontos da campanha</label><select id="c-orcamento"></select></div>
               <div class="field" id="campo-orcamento-livre" hidden><label for="c-orcamento-livre">Quantos pontos?</label><input id="c-orcamento-livre" type="number" min="0" max="1000" step="5"></div>
@@ -151,11 +148,13 @@
           <header class="app-cab">
             <h1>Atributos</h1>
             <p>10 é a média humana e não custa nada. Entre 8 e 12 é gente comum; 13 ou 14 já chamam atenção.</p>
+            <p class="app-guia" id="c-guia-atributos"></p>
+            <p class="app-guia"><span>Dica</span> Um ou dois níveis no atributo principal do conceito já fazem diferença. DX e IQ pesam mais porque todas as perícias saem deles.</p>
           </header>
           <div class="app-corpo app-form">
             <div class="app-atributos" id="c-atributos"></div>
             <h2 class="app-sub">Características secundárias</h2>
-            <p class="field-hint">Começam no que os atributos dão. Mude para comprar ou vender.</p>
+            <p class="field-hint">Saem dos atributos. Ajustar só para comprar ou vender um pouco à parte.</p>
             <div class="app-atributos" id="c-secundarias"></div>
             <p class="calc-detalhe" id="c-derivadas"></p>
           </div>
@@ -166,6 +165,7 @@
           <header class="app-cab">
             <h1>Lugar no mundo</h1>
             <p>Aparência, posição, dinheiro e idiomas.</p>
+            <p class="app-guia"><span>Custo</span> Ficar no padrão não custa nada. O custo de cada nível aparece abaixo do campo; níveis ruins devolvem pontos.</p>
           </header>
           <div class="app-corpo app-form">
             <div class="app-atributos">
@@ -179,7 +179,7 @@
               <span>Na mesa, não saber ler é o normal: analfabetismo não conta no limite de desvantagens.</span>
             </label>
             <h2 class="app-sub">Idiomas</h2>
-            <p class="field-hint">A língua materna vem de graça. Outras custam conforme o quanto o personagem fala e escreve.</p>
+            <p class="field-hint">A língua materna é de graça. As outras custam conforme o quanto o personagem fala e escreve.</p>
             <div class="field app-estreito"><label for="c-idioma-materno">Língua materna</label><input id="c-idioma-materno" data-campo="idioma_materno" maxlength="60"></div>
             <div id="c-idiomas" class="criador-lista"></div>
             <button type="button" class="btn btn-ghost criador-add" id="c-add-idioma">+ Outro idioma</button>
@@ -190,7 +190,21 @@
         <section class="app-etapa app-etapa-lista" data-id="vantagens" data-etapa="Vantagens">
           <header class="app-cab">
             <h1>Vantagens</h1>
-            <p>Escolha no catálogo à esquerda; o que está na ficha fica à direita. Aparência, riqueza, status e idiomas ficam em Sociedade.</p>
+            <p>O + põe o item na ficha, à esquerda. Aparência, riqueza, status e idiomas ficam em Sociedade.</p>
+            <p class="app-guia"><span>Custo</span> À direita de cada item. Com <span data-orcamento>80</span> pontos, entre <span data-faixa="0.2,0.35">15 e 30</span> aqui costuma bastar.</p>
+            <div class="app-extras">
+              <div class="app-extra">
+                <label for="c-talento-novo">Talento <span class="opcional">+1 em um grupo de perícias por nível</span></label>
+                <div class="criador-inline">
+                  <select id="c-talento-novo"></select>
+                  <button type="button" class="btn btn-ghost" id="c-add-talento">+ Talento</button>
+                </div>
+              </div>
+              <div class="app-extra">
+                <label for="c-add-qualidade">Qualidade própria <span class="opcional">1 ponto, fora do catálogo</span></label>
+                <button type="button" class="btn btn-ghost" id="c-add-qualidade">+ Qualidade</button>
+              </div>
+            </div>
           </header>
           <div class="app-corpo app-duplo">
             <div class="painel" id="c-vantagens-catalogo"></div>
@@ -202,6 +216,13 @@
           <header class="app-cab">
             <h1>Desvantagens</h1>
             <p id="c-desv-limite"></p>
+            <p class="app-guia"><span>Dica</span> Duas ou três desvantagens ligadas à história rendem mais à mesa do que várias pequenas.</p>
+            <div class="app-extras">
+              <div class="app-extra">
+                <label for="c-add-peculiaridade">Peculiaridade própria <span class="opcional">devolve 1 ponto, até 5, fora do limite</span></label>
+                <button type="button" class="btn btn-ghost" id="c-add-peculiaridade">+ Peculiaridade</button>
+              </div>
+            </div>
           </header>
           <div class="app-corpo app-duplo">
             <div class="painel" id="c-desvantagens-catalogo"></div>
@@ -212,7 +233,9 @@
         <section class="app-etapa app-etapa-lista" data-id="pericias" data-etapa="Perícias">
           <header class="app-cab">
             <h1>Perícias</h1>
-            <p>O NH é o número que você rola para acertar. Os bônus de vantagens e Talentos já entram na conta.</p>
+            <p>O NH é o número a rolar para acertar. Bônus de vantagens e Talentos já entram na conta.</p>
+            <p class="app-guia" id="c-guia-pericias"></p>
+            <p class="app-guia"><span>Dica</span> Com <span data-orcamento>80</span> pontos, <span data-faixa="0.25,0.4">20 a 30</span> em perícias cobrem o ofício do personagem e algumas de apoio.</p>
           </header>
           <div class="app-corpo app-duplo">
             <div class="painel" id="c-pericias-catalogo"></div>
@@ -224,6 +247,7 @@
           <header class="app-cab">
             <h1>Equipamento</h1>
             <p id="c-dinheiro"></p>
+            <p class="app-guia"><span>Custo</span> Em coroas, não em pontos. O dinheiro inicial vem da Riqueza, em Sociedade.</p>
           </header>
           <div class="app-corpo app-duplo">
             <div class="painel" id="c-equipamento-catalogo"></div>

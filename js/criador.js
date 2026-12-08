@@ -160,6 +160,9 @@
   var botoesEtapa = [];
   var atual = 0;
   try { atual = limitar(parseInt(localStorage.getItem(ARMAZENAMENTO_ETAPA), 10) || 0, 0, etapas.length - 1); } catch (e) { atual = 0; }
+  // etapas já abertas: só elas ganham o ✓ (ficha salva conta como toda vista; rascunho, até a etapa em que parou)
+  var visitadas = {};
+  etapas.forEach(function (s, i) { if (ficha.id_salvo || i <= atual) visitadas[s.getAttribute('data-id')] = true; });
   etapas.forEach(function (s, i) {
     var b = el('button', 'app-etapa-botao');
     b.type = 'button';
@@ -175,6 +178,7 @@
   var seguir = document.querySelector('[data-seguir]');
   function irPara(i) {
     atual = i;
+    visitadas[etapas[i].getAttribute('data-id')] = true;
     etapas.forEach(function (s, k) { s.classList.toggle('is-current', k === i); });
     botoesEtapa.forEach(function (b, k) {
       b.botao.classList.toggle('is-current', k === i);
@@ -216,9 +220,10 @@
       var a = daEtapa(r.avisos, b.id).length;
       if (n) { b.marca.textContent = String(n); b.marca.className = 'app-etapa-marca tem-erro'; b.marca.title = n + ' problema(s)'; }
       else if (inc && mostrarIncompletos) { b.marca.textContent = String(inc); b.marca.className = 'app-etapa-marca tem-pendente'; b.marca.title = inc + ' coisa(s) a preencher'; }
-      else if (inc) { b.marca.textContent = '○'; b.marca.className = 'app-etapa-marca em-andamento'; b.marca.title = 'falta preencher'; }
+      else if (inc && visitadas[b.id]) { b.marca.textContent = '○'; b.marca.className = 'app-etapa-marca em-andamento'; b.marca.title = 'falta preencher'; }
       else if (a) { b.marca.textContent = '!'; b.marca.className = 'app-etapa-marca tem-aviso'; b.marca.title = a + ' aviso(s)'; }
-      else { b.marca.textContent = '✓'; b.marca.className = 'app-etapa-marca ok'; b.marca.title = 'tudo certo'; }
+      else if (visitadas[b.id]) { b.marca.textContent = '✓'; b.marca.className = 'app-etapa-marca ok'; b.marca.title = 'tudo certo'; }
+      else { b.marca.textContent = ''; b.marca.className = 'app-etapa-marca'; b.marca.title = ''; }
     });
     var id = botoesEtapa[atual].id;
     var n = daEtapa(r.problemas, id).length;
@@ -370,12 +375,49 @@
   atualizadores.push(function (r) {
     document.getElementById('lado-nome').textContent = ficha.nome || 'Sem nome';
     var total = document.getElementById('lado-total');
-    total.textContent = String(r.restante);
+    total.textContent = String(Math.abs(r.restante));
     total.className = r.restante < 0 ? 'tem-erro' : '';
-    document.getElementById('lado-orcamento').textContent = 'de saldo';
+    document.getElementById('lado-orcamento').textContent = r.restante < 0 ? 'pontos a mais' : (r.restante === 1 ? 'ponto livre' : 'pontos livres');
     var rest = document.getElementById('lado-restante');
-    rest.textContent = r.restante < 0 ? 'Saldo negativo' : 'de ' + ficha.orcamento + (r.pontos_ganhos ? ' + ' + r.pontos_ganhos + ' ganhos' : '') + ' · gastou ' + r.pontos_gastos + (r.pontos_devolvidos ? ' · voltou ' + r.pontos_devolvidos : '');
+    var ganhos = r.pontos_ganhos || 0;
+    rest.textContent = r.restante < 0
+      ? 'Passou do total. Tirar algo ou pegar desvantagens.'
+      : 'de ' + ficha.orcamento + ' iniciais' + (ganhos ? ' + ' + ganhos + ' ganhos em jogo' : '');
     rest.className = r.restante < 0 ? 'tem-erro' : '';
+    // onde os pontos foram, em valores líquidos por grupo (a soma fecha com o saldo).
+    // A barra é o total disponível: o que algum grupo devolve (desvantagens, atributo baixo) aumenta o espaço.
+    var c = r.custos;
+    var grupos = [
+      { nome: 'Atributos', classe: 'g-atr', v: c.atributos + c.secundarias },
+      { nome: 'Sociedade', classe: 'g-soc', v: c.social },
+      { nome: 'Vantagens', classe: 'g-van', v: c.vantagens + c.qualidades },
+      { nome: 'Perícias', classe: 'g-per', v: c.pericias },
+      { nome: 'Desvantagens', classe: 'g-dev', v: c.desvantagens + c.peculiaridades }
+    ];
+    var positivos = 0, devolve = 0;
+    grupos.forEach(function (g) { if (g.v > 0) positivos += g.v; else devolve -= g.v; });
+    var escala = Math.max(1, ficha.orcamento + ganhos + devolve, positivos);
+    var barra = document.getElementById('lado-barra');
+    barra.textContent = '';
+    barra.classList.toggle('tem-erro', r.restante < 0);
+    grupos.forEach(function (g) {
+      if (g.v <= 0) return;
+      var f = el('span', 'app-barra-faixa ' + g.classe);
+      f.style.width = (g.v / escala * 100) + '%';
+      barra.appendChild(f);
+    });
+    var leg = document.getElementById('lado-legenda');
+    leg.textContent = '';
+    grupos.forEach(function (g) {
+      var li = el('li', g.classe + (g.v ? '' : ' zero'));
+      li.appendChild(el('span', 'app-legenda-nome', g.nome));
+      li.appendChild(el('span', 'app-legenda-valor', g.v < 0 ? '−' + (-g.v) : String(g.v)));
+      leg.appendChild(li);
+    });
+    var tot = el('li', 'g-total');
+    tot.appendChild(el('span', 'app-legenda-nome', 'Total gasto'));
+    tot.appendChild(el('span', 'app-legenda-valor', String(ficha.orcamento + ganhos - r.restante)));
+    leg.appendChild(tot);
     var d = document.getElementById('lado-desv');
     d.textContent = (-r.desvantagens) + ' / ' + (-r.limite);
     d.className = r.desvantagens < r.limite ? 'tem-erro' : '';
@@ -385,6 +427,43 @@
     var m = document.getElementById('lado-dinheiro');
     m.textContent = moeda(r.dinheiro_restante);
     m.className = r.dinheiro_restante < 0 ? 'tem-erro' : '';
+  });
+
+  // ---------- guias das etapas: custos lidos das regras do sistema, faixas pelo orçamento ----------
+  (function () {
+    var porCusto = {};
+    R.atributos.forEach(function (a) { (porCusto[a.custo_por_nivel] = porCusto[a.custo_por_nivel] || []).push(a.sigla); });
+    var partes = Object.keys(porCusto).map(Number).sort(function (a, b) { return a - b; }).map(function (c) {
+      return porCusto[c].join(' e ') + ': ' + c + ' pontos por nível';
+    });
+    var ga = document.getElementById('c-guia-atributos');
+    ga.textContent = '';
+    ga.appendChild(el('span', null, 'Custo'));
+    ga.appendChild(document.createTextNode(' ' + partes.join('. ') + '. Abaixo de 10, devolve o mesmo valor.'));
+    var cp = R.custo_pericias;
+    var rel = cp.nivel_relativo_minimo;
+    var gp = document.getElementById('c-guia-pericias');
+    gp.textContent = '';
+    gp.appendChild(el('span', null, 'Custo'));
+    var subir = [];
+    for (var i = 1; i < cp.custos.length; i++) subir.push(cp.custos[i] - cp.custos[i - 1]);
+    while (subir.length && subir[subir.length - 1] === cp.acrescimo_por_nivel) subir.pop(); // passos iguais ao fixo viram só "+N"
+    var passos = subir.length
+      ? subir.map(function (x) { return '+' + x; }).join(', ') + ' e depois +' + cp.acrescimo_por_nivel
+      : '+' + cp.acrescimo_por_nivel;
+    var txt = ' 1 ponto compra o primeiro nível' +
+      (rel ? ': NH igual ao atributo nas Fáceis, ' + (-rel['Média']) + ' abaixo nas Médias, ' + (-rel['Difícil']) + ' nas Difíceis e ' + (-rel['Muito Difícil']) + ' nas Muito Difíceis' : '') +
+      '. Cada nível a mais custa ' + passos + ' pontos.';
+    gp.appendChild(document.createTextNode(txt));
+  })();
+  function arredonda5(v) { return Math.max(5, Math.round(v / 5) * 5); }
+  atualizadores.push(function (r) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-orcamento]'), function (e) { e.textContent = String(ficha.orcamento); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-limite-desv]'), function (e) { e.textContent = String(-r.limite); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-faixa]'), function (e) {
+      var f = e.getAttribute('data-faixa').split(',').map(Number);
+      e.textContent = arredonda5(ficha.orcamento * f[0]) + ' e ' + arredonda5(ficha.orcamento * f[1]);
+    });
   });
 
   // ---------- 1. conceito: ponto de partida (modelos em data/adamar/modelos.json) ----------
@@ -537,13 +616,30 @@
     }
     input.addEventListener('input', function () { var v = ler(); if (v != null) aoMudar(v); });
     input.addEventListener('change', function () { var v = ler(); if (v == null) v = min; aoMudar(v); mostrarAtributos(); });
+    function passoBotao(sinalPasso, texto, rotuloAcao) {
+      var b = el('button', 'passo-botao', texto);
+      b.type = 'button';
+      b.setAttribute('aria-label', rotuloAcao + ' ' + rotulo);
+      b.addEventListener('click', function () {
+        var atualV = ler();
+        if (atualV == null) atualV = min;
+        var v = limitar(Math.round((atualV + sinalPasso * passo) * 100) / 100, min, max);
+        aoMudar(v);
+        mostrarAtributos();
+      });
+      return b;
+    }
+    var linha = el('div', 'passo');
+    linha.appendChild(passoBotao(-1, '−', 'Diminuir'));
+    linha.appendChild(input);
+    linha.appendChild(passoBotao(1, '+', 'Aumentar'));
     var info = el('span', 'calc-info');
-    wrap.appendChild(label); wrap.appendChild(input); wrap.appendChild(info);
+    wrap.appendChild(label); wrap.appendChild(linha); wrap.appendChild(info);
     return { wrap: wrap, input: input, info: info };
   }
   var camposAtr = {}, camposSec = {};
   R.atributos.forEach(function (a) {
-    var c = campoNumero(a.id, a.sigla + ' — ' + a.nome, 1, 1, 30, function (v) {
+    var c = campoNumero(a.id, a.sigla + ' · ' + a.nome, 1, 1, 30, function (v) {
       ficha.atributos[a.id] = Math.round(v);
       mudou();
       mostrarSecundarias();
@@ -552,7 +648,7 @@
     document.getElementById('c-atributos').appendChild(c.wrap);
   });
   R.secundarias.forEach(function (s) {
-    var c = campoNumero(s.id, s.sigla + ' — ' + s.nome, s.passo, 0, 60, function (v) {
+    var c = campoNumero(s.id, s.sigla + ' · ' + s.nome, s.passo, 0, 60, function (v) {
       var base = calc.secundarias(ficha.atributos)[s.id];
       var aj = Math.round((v - base) / s.passo) * s.passo;
       if (aj) ficha.ajustes[s.id] = aj; else delete ficha.ajustes[s.id];
@@ -573,7 +669,7 @@
   }
   atualizadores.push(function (r) {
     R.atributos.forEach(function (a) {
-      camposAtr[a.id].info.textContent = custoTexto(calc.custoAtributo(a.id, ficha.atributos[a.id]));
+      camposAtr[a.id].info.textContent = a.custo_por_nivel + ' por nível · ' + custoTexto(calc.custoAtributo(a.id, ficha.atributos[a.id]));
     });
     R.secundarias.forEach(function (s) {
       var aj = ficha.ajustes[s.id] || 0;
@@ -1455,6 +1551,7 @@
     ficha.talentos.push({ id: selTalento.value, nivel: 1 });
     desenharTalentos();
     mudou();
+    avisarFicha();
   });
 
   // qualidades e peculiaridades escritas pelo jogador
@@ -1467,9 +1564,10 @@
       entradas = [];
       ficha[chave].forEach(function (texto, i) {
         var row = el('div', 'app-item app-item-texto');
+        row.appendChild(el('span', 'app-item-cat', placeholder));
         var input = el('input');
         input.value = texto;
-        input.placeholder = placeholder;
+        input.placeholder = 'Descrever em poucas palavras';
         input.maxLength = 120;
         input.setAttribute('aria-label', placeholder);
         input.addEventListener('input', function () { ficha[chave][i] = input.value; mudou(); });
@@ -1483,7 +1581,10 @@
       ficha[chave].push('');
       desenhar();
       mudou();
-      if (entradas.length) entradas[entradas.length - 1].focus();
+      // o campo novo fica na ficha: no celular, mostra a ficha para escrever nele
+      if (getComputedStyle(lado).display === 'none') mostrarLado('ficha');
+      var novo = entradas[entradas.length - 1];
+      if (novo) { novo.scrollIntoView({ block: 'center' }); novo.focus(); }
     });
     atualizadores.push(function (r) {
       entradas.forEach(function (i) { i.classList.toggle('campo-falta', !i.value.trim()); });

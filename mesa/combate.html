@@ -3,136 +3,258 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Combate: consulta rápida — Ruínas de Adamar</title>
-  <meta name="description" content="Consulta rápida de combate GURPS para a mesa de Adamar: ordem de ação, manobras, ataque, defesas, dano, ferimentos e fadiga, com a página do livro.">
+  <title>Regras rápidas — Ruínas de Adamar</title>
+  <meta name="description" content="Regras rápidas do Adamar RPG: testes, turno, manobras, ataque, defesas, armadura, tipos de dano, ferimentos e fadiga, com um exemplo completo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=2f238768">
+  <link rel="stylesheet" href="../css/style.css?v=65ebc681">
   <script src="../js/whatsapp.js?v=dc5d4f61" defer></script>
-  <script src="../js/site.js?v=65ade218" defer></script>
+  <script src="../js/site.js?v=678c401b" defer></script>
   <script src="../js/dados-gurps.js?v=3121bd9e" defer></script>
-  <script src="../js/combate.js?v=e7f0767d" defer></script>
+  <script src="../js/dados-adamar-rpg.js?v=7e38f333" defer></script>
+  <script src="../js/sistemas.js?v=c7b84e02" defer></script>
+  <script src="../js/combate.js?v=a8f350ea" defer></script>
 </head>
 <body data-root="../" data-page="mesa/combate.html">
   <main id="conteudo" class="page page-wide">
-    <article class="scroll">
+    <article class="scroll regras-rapidas">
       <header class="page-head">
-        <p class="kicker">À Mesa · GURPS</p>
-        <h1>Combate: consulta rápida</h1>
-        <p class="lede">Um segundo por turno, uma manobra por segundo. O resto está aqui.</p>
+        <p class="kicker">À Mesa · Adamar RPG</p>
+        <h1>Regras rápidas</h1>
+        <p class="lede">Três dados contra um número. Um segundo por turno, uma manobra por turno. O resto está aqui.</p>
       </header>
 
-      <p>Resumo com as nossas palavras das regras de combate do <em>Módulo Básico</em> (Combate Lite, págs. 324–328). Na dúvida, vale o livro e a palavra do narrador. Os números de cada personagem ficam na ficha, no <a href="personagens.html">Cofre</a>, onde dá para clicar e rolar.</p>
+      <p>Resumo das regras de testes e de combate do Adamar RPG, na ordem em que as coisas acontecem na mesa. Na dúvida, vale a palavra do narrador. Os números de cada personagem (Nível, defesas, dano, Proteção) já vêm calculados na ficha, no <a href="personagens.html">Cofre</a>, onde dá para clicar e rolar.</p>
 
       <nav class="combate-indice" aria-label="Nesta página">
-        <a href="#turno">Turno</a> · <a href="#manobras">Manobras</a> · <a href="#ataque">Ataque</a> · <a href="#defesa">Defesa</a> · <a href="#dano">Dano</a> · <a href="#ferimentos">Ferimentos</a> · <a href="#fadiga">Fadiga</a>
+        <a href="#testes">Testes</a> · <a href="#turno">Turno</a> · <a href="#manobras">Manobras</a> · <a href="#ataque">Ataque</a> · <a href="#defesa">Defesa</a> · <a href="#armadura">Armadura</a> · <a href="#dano">Dano</a> · <a href="#ferimentos">Ferimentos</a> · <a href="#fadiga">Fôlego</a> · <a href="#exemplo">Exemplo</a>
       </nav>
+
+      <section id="testes">
+        <h2>Testes: como qualquer rolagem funciona</h2>
+        <ul>
+          <li><strong>Rolar 3d</strong> (três dados de seis faces, somados) contra o <strong>Nível</strong> da perícia ou o valor do atributo. Tirar igual ou menos é sucesso.</li>
+          <li><strong>Margem:</strong> quanto sobrou ou faltou. Nível 12 e rolou 9: sucesso por 3.</li>
+          <li><strong>Modificadores</strong> mexem no Nível antes de rolar: tarefa fácil soma, tarefa difícil tira. O narrador diz quanto.</li>
+          <li><strong>Sucesso decisivo:</strong> 3 ou 4 sempre; 5 com Nível 15 ou mais; 6 com Nível 16 ou mais.</li>
+          <li><strong>Falha sempre:</strong> 17 ou 18, seja qual for o Nível. Um 18 é falha crítica: algo dá muito errado.</li>
+          <li><strong>Disputa:</strong> quando dois personagens se opõem (puxar a mesma corda, esconder e procurar), os dois rolam; vence quem tiver sucesso pela maior margem.</li>
+          <li><strong>Sem treino:</strong> perícia que o personagem não tem ainda pode ser tentada pelo atributo ou por uma perícia parecida, com redutor. A ficha mostra o número de cada perícia sem treino.</li>
+        </ul>
+        <p class="field-hint">Módulo Básico, págs. 343–349.</p>
+      </section>
+
+      <div class="ornament" aria-hidden="true"></div>
 
       <section id="turno">
         <h2>Turno e ordem de ação</h2>
-        <p id="c-iniciativa">Quem tem a maior Velocidade Básica age primeiro, e a ordem vale para o combate inteiro. Empate: age antes quem tem mais DX; se ainda empatar, o Mestre sorteia.</p>
-        <p>Cada turno representa um segundo. No seu turno, o personagem escolhe <strong>uma manobra</strong>. Ela diz o que ele faz, quanto se move e como pode se defender até o próximo turno.</p>
+        <p id="c-iniciativa">Quem tem a maior Velocidade Básica age primeiro, e a ordem vale para o combate inteiro. Empate: age antes quem tem mais DX; se ainda empatar, o narrador sorteia.</p>
+        <p>Cada turno representa <strong>um segundo</strong>. Na sua vez, o personagem escolhe <strong>uma manobra</strong>: ela diz o que ele faz, quanto se move e como pode se defender até a próxima vez dele.</p>
+        <p><strong>Defender não é manobra.</strong> A defesa é uma reação, feita na hora em que o personagem é atacado, mesmo fora da sua vez, quantas vezes for atacado.</p>
       </section>
 
       <div class="ornament" aria-hidden="true"></div>
 
       <section id="manobras">
         <h2>Manobras</h2>
-        <div class="table-wrap"><table id="c-manobras"></table></div>
-        <p class="field-hint">Págs. 324–325.</p>
+        <p>O que cada uma dá e o que custa. A coluna que mais pesa é a da defesa: atacar com tudo deixa o personagem aberto.</p>
+        <div class="rr-manobras" id="c-manobras"></div>
+        <p class="field-hint">Módulo Básico, págs. 324–325.</p>
       </section>
 
       <div class="ornament" aria-hidden="true"></div>
 
       <section id="ataque">
-        <h2>Ataque</h2>
-        <ol>
-          <li><strong>Jogada de ataque:</strong> 3d contra o NH na arma, com os modificadores da situação. Tirou o NH ou menos, acertou, a não ser que o alvo se defenda.</li>
-          <li><strong>Defesa do alvo:</strong> se ele puder e souber do ataque, rola uma defesa ativa (veja abaixo). Conseguiu, escapou.</li>
-          <li><strong>Dano:</strong> se a defesa falhou, rola o dano da arma.</li>
+        <h2>Ataque, do começo ao dano</h2>
+        <ol class="rr-passos">
+          <li><strong>Escolher onde mirar.</strong> Sem dizer nada, o golpe vai no tronco. Mirar em outro lugar tira do Nível (veja <a href="#locais">locais de acerto</a>).</li>
+          <li><strong>Rolar 3d contra o Nível na arma</strong>, já com os modificadores (mira, manobra, escuridão, distância). Igual ou menos: acertou, a não ser que o alvo se defenda.</li>
+          <li><strong>Sucesso decisivo</strong> (3 ou 4; 5 com Nível 15+; 6 com Nível 16+): o alvo <strong>não tem direito a defesa</strong>. Com 3, o dano é o máximo, sem rolar.</li>
+          <li><strong>O alvo se defende</strong> (veja <a href="#defesa">Defesa</a>). Se conseguir, o golpe não pega e acabou.</li>
+          <li><strong>Se a defesa falhou, rolar o dano</strong> da arma e seguir para <a href="#dano">Dano</a>.</li>
         </ol>
-        <h3>Crítico</h3>
+        <h3>Ajustes comuns no acerto</h3>
         <ul>
-          <li><strong>Golpe fulminante (sucesso decisivo):</strong> 3 ou 4 sempre; 5 com NH 15 ou mais; 6 com NH 16 ou mais. Ignora a defesa do alvo. Com 3, o dano é o máximo possível, sem rolar.</li>
-          <li><strong>Sempre erra:</strong> 17 ou 18, qualquer que seja o NH.</li>
+          <li><strong>Ataque Total:</strong> +4 corpo a corpo (+1 à distância), sem defesa até a próxima vez.</li>
+          <li><strong>Avançar e Atacar:</strong> −4 corpo a corpo, e o Nível conta no máximo como 9.</li>
+          <li><strong>Apontar</strong> antes de atirar: soma a Precisão da arma; +1 com 2 segundos mirando, +2 com 3 ou mais.</li>
+          <li><strong>Avaliar:</strong> +1 por turno estudando o oponente, até +3.</li>
+          <li><strong>Fintar:</strong> disputa de perícias; a margem que o atacante vencer sai da defesa do alvo no próximo ataque.</li>
+          <li><strong>À distância:</strong> longe, rápido ou pequeno tira do Nível; o narrador diz quanto.</li>
         </ul>
-        <h3>Ajustes comuns</h3>
-        <ul>
-          <li><strong>Apontar</strong> antes de atirar: soma a Precisão da arma (+1 com 2 segundos mirando, +2 com 3 ou mais).</li>
-          <li><strong>Ataque Total:</strong> +4 no acerto corpo a corpo (ou +1 à distância), sem defesa até o próximo turno.</li>
-          <li><strong>Avançar e Atacar:</strong> −4 corpo a corpo (NH no máximo 9) ou −2 (ou a Magnitude da arma) à distância.</li>
-          <li><strong>Distância, velocidade e tamanho do alvo</strong> também mudam o NH à distância: veja a tabela do livro (pág. 326).</li>
-        </ul>
+        <p class="field-hint">Módulo Básico, págs. 324–326.</p>
       </section>
 
       <div class="ornament" aria-hidden="true"></div>
 
       <section id="defesa">
-        <h2>Defesas ativas</h2>
-        <p>O alvo escolhe <strong>uma</strong> defesa e rola 3d contra ela. Quem não sabe do ataque, está inconsciente ou imobilizado não se defende.</p>
+        <h2>Defesa: quando e como</h2>
+        <p>A defesa acontece <strong>depois</strong> que o atacante acerta a rolagem e <strong>antes</strong> do dano. O alvo escolhe <strong>uma</strong> defesa e rola 3d contra ela: igual ou menos, escapou do golpe inteiro. Se falhar, não dá para tentar outra.</p>
+        <div class="rr-defesas">
+          <div class="rr-defesa">
+            <h3>Esquiva</h3>
+            <p class="rr-conta">Velocidade Básica + 3 (sem frações), menos o nível de carga.</p>
+            <p>Serve contra <strong>qualquer ataque que o personagem veja</strong>: espada, flecha, pedra, magia. Não precisa de arma.</p>
+            <p><strong>Limite:</strong> nenhum; esquiva quantas vezes for atacado.</p>
+          </div>
+          <div class="rr-defesa">
+            <h3>Aparar</h3>
+            <p class="rr-conta">3 + metade do Nível na arma (arredondando para baixo), mais o bônus de aparar da arma.</p>
+            <p>Só com <strong>arma de corpo a corpo pronta</strong> na mão (ou, desarmado, com uma mão livre). Não apara flechas nem virotes; arma arremessada, com −1.</p>
+            <p><strong>Limite:</strong> o primeiro do turno é livre; cada aparar a mais com a mesma arma leva −4 (armas de esgrima, −2).</p>
+            <p><strong>Arma desequilibrada</strong> (machado, maça, marcadas com U): depois de atacar com ela, não apara até a próxima vez do personagem.</p>
+          </div>
+          <div class="rr-defesa">
+            <h3>Bloqueio</h3>
+            <p class="rr-conta">3 + metade do Nível em Escudo (ou Capa).</p>
+            <p>Só com escudo ou capa. <strong>Bloqueia flechas</strong> e coisas arremessadas.</p>
+            <p><strong>Limite:</strong> um bloqueio por turno.</p>
+          </div>
+        </div>
+        <h3>Ajustes nas defesas</h3>
         <ul>
-          <li><strong>Esquiva:</strong> Velocidade Básica + 3 (sem frações), menos o nível de carga. Serve contra quase tudo que o personagem vê vindo.</li>
-          <li><strong>Aparar:</strong> metade do NH na arma + 3 (arredondando para baixo), mais o bônus de aparar da arma. Precisa de uma arma preparada ou, desarmado, de uma mão livre.</li>
-          <li><strong>Bloqueio:</strong> metade do NH em Escudo (ou Capa) + 3.</li>
-          <li><strong>Escudo:</strong> o bônus de defesa dele soma em todas as defesas contra ataques vindos da frente.</li>
-          <li><strong>Atordoado:</strong> −4 nas defesas.</li>
+          <li><strong>Escudo:</strong> o bônus de defesa dele (+1, +2…) soma em <strong>todas</strong> as defesas contra ataques vindos da frente ou do lado do escudo.</li>
+          <li><strong>Recuar:</strong> dar um passo para trás ao defender dá +3 na Esquiva e +1 no Aparar ou no Bloqueio (+3 no Aparar com armas de esgrima ou lutando desarmado). Uma vez por turno.</li>
+          <li><strong>Defesa Total:</strong> +2 numa defesa, ou uma segunda defesa diferente se a primeira falhar.</li>
+          <li><strong>Atordoado:</strong> −4 em todas as defesas.</li>
+          <li><strong>Sem defesa nenhuma:</strong> quem não viu o ataque, quem usou Ataque Total, quem está inconsciente ou preso, e contra sucesso decisivo.</li>
         </ul>
-        <p class="field-hint">Págs. 324–327.</p>
+        <p class="field-hint">Módulo Básico, págs. 324–327 e 374–377.</p>
+      </section>
+
+      <div class="ornament" aria-hidden="true"></div>
+
+      <section id="armadura">
+        <h2>Armadura e Proteção</h2>
+        <ul>
+          <li><strong>A armadura não deixa mais difícil de acertar.</strong> O golpe acerta igual; a <strong>Proteção</strong> da peça é tirada do dano.</li>
+          <li><strong>Cada peça protege só onde cobre.</strong> Elmo no crânio, couraça no tronco, grevas nas pernas. Golpe num lugar descoberto não tem Proteção nenhuma.</li>
+          <li><strong>Peças em camadas somam:</strong> gibão acolchoado (Proteção 1) por baixo de cota de malha (Proteção 4) dá 5 no tronco.</li>
+          <li><strong>Escudo não dá Proteção:</strong> dá bônus de defesa (ver acima).</li>
+          <li><strong>Peso conta:</strong> armadura pesada aumenta a carga, e carga tira da Esquiva e do Deslocamento.</li>
+        </ul>
+        <p>A ficha soma tudo o que está vestido e mostra a Proteção de cada lugar do corpo, em Equipamento e em Combate.</p>
+
+        <h3 id="locais">Locais de acerto</h3>
+        <p>Quanto tirar do Nível para acertar cada lugar, e o que muda no dano.</p>
+        <div class="table-wrap"><table class="rr-tabela">
+          <thead><tr><th>Local</th><th>Para acertar</th><th>Efeito no dano</th></tr></thead>
+          <tbody>
+            <tr><td>Tronco</td><td>0</td><td>Normal. É onde vai o golpe sem mira.</td></tr>
+            <tr><td>Braços, pernas</td><td>−2</td><td>Perfuração e perfurante grande valem ×1. Dano acima de metade da Vida aleija o membro; o que passar disso se perde.</td></tr>
+            <tr><td>Órgãos vitais</td><td>−3</td><td>Perfuração e perfurante valem ×3.</td></tr>
+            <tr><td>Virilha</td><td>−3</td><td>Normal, com o efeito que o narrador achar justo.</td></tr>
+            <tr><td>Mãos, pés</td><td>−4</td><td>Como braços e pernas, mas aleija com mais de 1/3 da Vida.</td></tr>
+            <tr><td>Rosto</td><td>−5</td><td>Normal; mais fácil de atordoar.</td></tr>
+            <tr><td>Pescoço</td><td>−5</td><td>Corte ×2; contusão ×1,5.</td></tr>
+            <tr><td>Crânio</td><td>−7</td><td>O osso dá Proteção 2 a mais; o dano que passar vale ×4.</td></tr>
+            <tr><td>Olhos</td><td>−9</td><td>Só perfuração ou perfurante; vale ×4.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="field-hint">Módulo Básico, págs. 398–400.</p>
       </section>
 
       <div class="ornament" aria-hidden="true"></div>
 
       <section id="dano">
-        <h2>Dano</h2>
-        <ol>
-          <li>Rola o dano da arma.</li>
-          <li>Tira a RD (proteção) da armadura no local atingido. O que passar é o <strong>dano penetrante</strong>; se não passar nada, a armadura segurou.</li>
-          <li>Multiplica pelo tipo do golpe: <strong>contusão ×1</strong>, <strong>corte ×1,5</strong>, <strong>perfuração ×2</strong>. Outros tipos no livro (pág. 326).</li>
-          <li>O resultado sai dos PV do alvo.</li>
+        <h2>Dano e tipos de dano</h2>
+        <ol class="rr-passos">
+          <li><strong>Rolar o dano</strong> da arma (ex.: 1d+2).</li>
+          <li><strong>Tirar a Proteção</strong> do lugar atingido. O que sobrar é o dano que passou; se não sobrar nada, a armadura segurou.</li>
+          <li><strong>Multiplicar pelo tipo de dano</strong> (tabela abaixo) e pelo local, se houver efeito. Arredondar para baixo; se passou alguma coisa, o mínimo é 1.</li>
+          <li><strong>Tirar o resultado da Vida</strong> do alvo.</li>
         </ol>
+        <div class="table-wrap"><table class="rr-tabela">
+          <thead><tr><th>Tipo</th><th>Na ficha</th><th>Multiplica por</th><th>Exemplos</th></tr></thead>
+          <tbody>
+            <tr><td>Contusão</td><td>cont</td><td>×1</td><td>soco, maça, bastão, pedra</td></tr>
+            <tr><td>Corte</td><td>corte</td><td>×1,5</td><td>espada em golpe, machado</td></tr>
+            <tr><td>Perfuração</td><td>perf</td><td>×2</td><td>lança, ponta da espada, flecha</td></tr>
+            <tr><td>Perfurante pequeno</td><td>pa−</td><td>×0,5</td><td>projéteis pequenos</td></tr>
+            <tr><td>Perfurante</td><td>pa</td><td>×1</td><td>projéteis comuns</td></tr>
+            <tr><td>Perfurante grande</td><td>pa+</td><td>×1,5</td><td>projéteis grandes</td></tr>
+            <tr><td>Perfurante enorme</td><td>pa++</td><td>×2</td><td>projéteis enormes</td></tr>
+            <tr><td>Queimadura, corrosão, tóxico</td><td>qmd, cor, tox</td><td>×1</td><td>fogo, ácido, veneno</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Golpe e Estocada: o dano da Força</h3>
+        <p>Armas de corpo a corpo partem da Força de quem usa. <strong>Golpe</strong> é o dano em arco (balançar a espada, o machado); <strong>Estocada</strong> é o dano de ponta (furar, socar). A arma diz quanto soma: uma espada larga dá Golpe+1 de corte e Estocada+1 de contusão.</p>
+        <div class="table-wrap"><table class="rr-tabela rr-curta">
+          <thead><tr><th>Força</th><th>Estocada</th><th>Golpe</th></tr></thead>
+          <tbody>
+            <tr><td>8</td><td>1d−2</td><td>1d−1</td></tr>
+            <tr><td>10</td><td>1d−1</td><td>1d</td></tr>
+            <tr><td>12</td><td>1d</td><td>1d+1</td></tr>
+            <tr><td>14</td><td>1d+1</td><td>1d+2</td></tr>
+            <tr><td>16</td><td>1d+2</td><td>2d−1</td></tr>
+            <tr><td>20</td><td>2d</td><td>2d+1</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Logo depois do dano</h3>
         <ul>
-          <li><strong>Choque:</strong> no turno seguinte, −1 em DX, IQ e perícias por PV perdido (no máximo −4).</li>
-          <li><strong>Ferimento grave:</strong> um único golpe que tira mais da metade dos PV. Teste de HT: falhou, fica atordoado ou cai; falhou por 5 ou mais, desmaia.</li>
+          <li><strong>Choque:</strong> no turno seguinte, −1 em DX, IQ e perícias por ponto de Vida perdido, no máximo −4. Não mexe nas defesas.</li>
+          <li><strong>Ferimento grave:</strong> um único golpe que tira mais da metade da Vida. Teste de HT: falhou, fica atordoado e cai; falhou por 5 ou mais, desmaia.</li>
         </ul>
+        <p class="field-hint">Módulo Básico, págs. 326, 379–381 e 419.</p>
       </section>
 
       <div class="ornament" aria-hidden="true"></div>
 
       <section id="ferimentos">
-        <h2>Ferimentos (PV)</h2>
+        <h2>Ferimentos (Vida)</h2>
         <ul>
-          <li><strong>Menos de 1/3 dos PV:</strong> cambaleando. Deslocamento e Esquiva pela metade (arredondando para cima).</li>
-          <li><strong>0 PV ou menos:</strong> teste de HT a cada turno para não desmaiar.</li>
-          <li><strong>−1× os PV</strong> (ex.: −10 para quem tem 10 PV): teste de HT para não morrer. Repete a cada novo múltiplo (−2×, −3×…).</li>
-          <li><strong>−5× os PV:</strong> morte.</li>
+          <li><strong>Menos de 1/3 da Vida:</strong> cambaleando. Deslocamento e Esquiva pela metade (arredondando para cima).</li>
+          <li><strong>Vida 0 ou menos:</strong> teste de HT a cada turno para não desmaiar.</li>
+          <li><strong>−1× a Vida</strong> (ex.: −10 para quem tem 10): teste de HT para não morrer. Repete a cada novo múltiplo (−2×, −3×…).</li>
+          <li><strong>−5× a Vida:</strong> morte.</li>
         </ul>
         <h3>Recuperação</h3>
         <ul>
-          <li><strong>Desmaiado com 1 PV ou mais:</strong> acorda sozinho depois de 15 minutos.</li>
-          <li><strong>Desmaiado com 0 PV ou menos:</strong> teste de HT por hora para acordar.</li>
-          <li><strong>Desmaiado a −1× os PV ou pior:</strong> um único teste de HT depois de 12 horas; sem ajuda médica, novos testes a cada 12 horas, e uma falha é a morte.</li>
-          <li><strong>Cura natural:</strong> descansando e comendo bem, teste de HT no fim de cada dia; sucesso recupera 1 PV.</li>
+          <li><strong>Desmaiado com 1 de Vida ou mais:</strong> acorda sozinho depois de 15 minutos.</li>
+          <li><strong>Desmaiado com Vida 0 ou menos:</strong> teste de HT por hora para acordar.</li>
+          <li><strong>Desmaiado a −1× a Vida ou pior:</strong> um único teste de HT depois de 12 horas; sem ajuda, novos testes a cada 12 horas, e uma falha é a morte.</li>
+          <li><strong>Cura natural:</strong> descansando e comendo bem, teste de HT no fim de cada dia; sucesso recupera 1 de Vida.</li>
         </ul>
-        <p class="field-hint">Págs. 327–328.</p>
+        <p class="field-hint">Módulo Básico, págs. 327–328.</p>
       </section>
 
       <div class="ornament" aria-hidden="true"></div>
 
       <section id="fadiga">
-        <h2>Fadiga (PF)</h2>
+        <h2>Cansaço (Fôlego)</h2>
         <ul>
-          <li><strong>Menos de 1/3 dos PF:</strong> muito cansado. Deslocamento, Esquiva e ST pela metade (não muda PV nem dano).</li>
-          <li><strong>0 PF ou menos:</strong> à beira do colapso. Cada PF perdido também tira 1 PV, e é preciso um teste de Vontade antes de qualquer manobra que não seja Fazer Nada.</li>
-          <li><strong>−1× os PF:</strong> desmaia de exaustão e só acorda quando os PF voltarem a ser positivos.</li>
-          <li><strong>Descanso:</strong> recupera 1 PF a cada 10 minutos (ler, falar e pensar não atrapalham).</li>
+          <li><strong>Menos de 1/3 do Fôlego:</strong> muito cansado. Deslocamento, Esquiva e ST pela metade (não muda Vida nem dano).</li>
+          <li><strong>Fôlego 0 ou menos:</strong> à beira do colapso. Cada ponto de Fôlego perdido tira também 1 de Vida, e é preciso um teste de Vontade antes de qualquer manobra que não seja Fazer Nada.</li>
+          <li><strong>−1× o Fôlego:</strong> desmaia de exaustão e só acorda quando o Fôlego voltar a ser positivo.</li>
+          <li><strong>Descanso:</strong> recupera 1 de Fôlego a cada 10 minutos (ler, falar e pensar não atrapalham).</li>
         </ul>
-        <p class="field-hint">Pág. 328.</p>
+        <p class="field-hint">Módulo Básico, pág. 328.</p>
+      </section>
+
+      <div class="ornament" aria-hidden="true"></div>
+
+      <section id="exemplo">
+        <h2>Exemplo completo</h2>
+        <p><strong>Bran</strong> tem Força 12 e Espada de Lâmina Larga Nível 13. Ele enfrenta um <strong>bandido</strong> com Vida 11, espada curta (Nível 12) e um gibão de Proteção 2 no tronco.</p>
+        <ol class="rr-passos">
+          <li><strong>Manobra:</strong> na vez dele, Bran escolhe Ataque e não diz onde mira: vai no tronco.</li>
+          <li><strong>Acerto:</strong> rola 3d e tira 10. É menos que 13: acertou.</li>
+          <li><strong>Defesa:</strong> o bandido apara com a espada curta. Aparar = 3 + metade de 12 = 9. Ele rola 11: falhou.</li>
+          <li><strong>Dano:</strong> com Força 12, o Golpe de Bran é 1d+1; a espada larga soma +1 em golpe, então 1d+2 de corte. O dado dá 5: dano 7.</li>
+          <li><strong>Proteção:</strong> 7 menos 2 do gibão = 5 passaram.</li>
+          <li><strong>Tipo:</strong> corte multiplica por 1,5: 5 × 1,5 = 7,5, arredondando para baixo, 7.</li>
+          <li><strong>Vida:</strong> o bandido vai de 11 para 4. Perdeu mais da metade (5,5) num golpe só: ferimento grave, teste de HT para não cair atordoado. Ainda não está abaixo de 1/3 da Vida (3,7), então se move e esquiva normalmente.</li>
+          <li><strong>Choque:</strong> no próximo turno, o bandido ataca com −4 (perdeu 7, mas o choque para em −4). As defesas dele não mudam.</li>
+        </ol>
+        <p><strong>E se Bran tivesse mirado no pescoço?</strong> Pescoço tira 5 do Nível: ele precisaria de 8 ou menos. O gibão não cobre o pescoço, então os 7 de dano passam inteiros, e corte no pescoço vale ×2: 14. O bandido iria a −3 de Vida, com teste de HT para não desmaiar a cada turno. Mirar é arriscar errar mais para ferir muito mais.</p>
       </section>
 
       <nav class="page-links">
-        <a rel="prev" href="sugestoes.html">‹ Sugestões aos jogadores</a>
-        <a class="next" rel="next" href="ficha-gurps.html">Atributos ›</a>
+        <a rel="prev" href="../cronicas/contos-de-invasoes.html">‹ Contos de Invasões</a>
+        <a class="next" rel="next" href="regras.html">Regras da mesa ›</a>
       </nav>
     </article>
   </main>

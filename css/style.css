@@ -2400,7 +2400,7 @@ body.modo-app .deco { display: none; }
 /* ---------- ficha em tela cheia (Cofre › personagem): barra no topo, seções à esquerda, conteúdo filtrado ---------- */
 body.modo-ficha .site-header { display: none; }
 body.modo-ficha main.page { flex: 1; min-height: 0; max-width: none; margin: 0; padding: 0; display: flex; }
-body.modo-ficha .fx { flex: 1; min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+body.modo-ficha .fx { flex: 1; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
 .fx-topo {
   display: flex;
   align-items: center;

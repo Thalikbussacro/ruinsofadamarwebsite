@@ -143,15 +143,20 @@
     };
 
     // NH de quem usa a perícia sem ter treinado (o "pré-definido"): o melhor caminho entre atributo−X e outra perícia−X.
-    function nhSemTreino(p, valores, nhTreinado) {
+    // melhor caminho sem treino: { nh, via } (via = o caminho do livro que deu o maior número) ou null
+    function semTreinoComo(p, valores, nhTreinado) {
       var melhor = null;
       ((p.predefinidos || {}).caminhos || []).forEach(function (c) {
         var v = null;
         if (c.tipo === 'atributo') v = valores[c.atributo] != null ? valores[c.atributo] + c.mod : null;
         else if (c.tipo === 'pericia' && nhTreinado[c.id] != null) v = nhTreinado[c.id] + c.mod;
-        if (v != null && (melhor == null || v > melhor)) melhor = v;
+        if (v != null && (melhor == null || v > melhor.nh)) melhor = { nh: v, via: c };
       });
       return melhor;
+    }
+    function nhSemTreino(p, valores, nhTreinado) {
+      var m = semTreinoComo(p, valores, nhTreinado);
+      return m ? m.nh : null;
     }
 
     function nhParaUso(uso, valores, nhTreinado) {
@@ -435,7 +440,8 @@
           aparar: aparar,
           bloqueio: bloqueio
         },
-        sem_treino: function (p) { return nhSemTreino(p, valores, nhTreinado); }
+        sem_treino: function (p) { return nhSemTreino(p, valores, nhTreinado); },
+        sem_treino_como: function (p) { return semTreinoComo(p, valores, nhTreinado); }
       };
     }
 

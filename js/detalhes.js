@@ -120,7 +120,8 @@
     if (l === 'pericias') {
       m.push(['Atributo e dificuldade', item.atributo + '/' + item.dificuldade]);
       m.push(['Grupo', GRUPOS[item.grupo]]);
-      if (item.predefinido) m.push(['Pré-definido', item.predefinido]);
+      if (item.predefinidos) m.push(['Sem treino', semTreinoTexto(item) || 'não dá para tentar']);
+      else if (item.predefinido) m.push(['Pré-definido', item.predefinido]);
       if (item.especializacao) m.push(['Especialização', 'obrigatória']);
     } else if (l === 'equipamento') {
       m.push(['Categoria', item.subcategoria || CATEGORIAS_EQUIP[item.categoria]]);
@@ -340,7 +341,29 @@
     fechar.focus();
   }
 
+  // caminhos sem treino em texto ("DX−4 ou Espadas Curtas−2"), sem as perícias que não existem em Adamar
+  function periciaPorId(id) { return (G.pericias || []).filter(function (x) { return x.id === id; })[0] || null; }
+  var SIGLAS = { st: 'ST', dx: 'DX', iq: 'IQ', ht: 'HT', per: 'Per', vontade: 'Vont' };
+  function caminhoTexto(c) {
+    var mod = c.mod ? (c.mod > 0 ? '+' : '−') + Math.abs(c.mod) : '';
+    if (c.tipo === 'atributo') return (SIGLAS[c.atributo] || c.atributo) + mod;
+    var o = periciaPorId(c.id);
+    return (o ? o.nome : c.id) + mod;
+  }
+  function caminhosDeAdamar(p) {
+    return ((p.predefinidos || {}).caminhos || []).filter(function (c) {
+      if (c.tipo !== 'pericia') return true;
+      var o = periciaPorId(c.id);
+      return o && o.adamar !== 'nao';
+    });
+  }
+  function semTreinoTexto(p) {
+    var cs = caminhosDeAdamar(p);
+    return cs.length ? cs.map(caminhoTexto).join(' ou ') : null;
+  }
+
   window.ItemUI = {
+    caminhoTexto: caminhoTexto, semTreinoTexto: semTreinoTexto, caminhosDeAdamar: caminhosDeAdamar,
     card: card, abrir: abrir, carregarTextos: carregarTextos, selo: selo, meta: meta, categoria: categoria, lista: lista, porId: porId,
     GRUPOS: GRUPOS, TIPOS_TRACO: TIPOS_TRACO, CATEGORIAS_EQUIP: CATEGORIAS_EQUIP, ADAMAR: ADAMAR
   };

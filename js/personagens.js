@@ -875,7 +875,7 @@
     return b;
   }
   // caixa de busca que filtra os itens [data-busca] de uma seção
-  function buscaNaSecao(sec, dica) {
+  function buscaNaSecao(sec, dica, aoBuscar) {
     var i = el('input', 'fx-busca');
     i.type = 'search';
     i.placeholder = dica;
@@ -885,6 +885,7 @@
       Array.prototype.forEach.call(sec.querySelectorAll('[data-busca]'), function (n) {
         n.hidden = !!q && n.getAttribute('data-busca').indexOf(q) === -1;
       });
+      if (aoBuscar) aoBuscar(q);
     });
     return i;
   }
@@ -1725,9 +1726,38 @@
       },
       pericias: function (s) {
         var per = bloco('Perícias', 'ficha-largo');
-        if (!comPericia.length) per.appendChild(el('p', 'pericia-vazio', 'Nenhuma.'));
+        // a busca também acha as perícias não compradas: número sem treino e por qual caminho
+        var achadas = el('div', 'fx-sem-treino-busca');
+        achadas.hidden = true;
+        function buscarSemTreino(q) {
+          var tabela = per.querySelector('table');
+          if (tabela) tabela.hidden = !!q && !tabela.querySelector('tbody tr:not([hidden])');
+          achadas.textContent = '';
+          var tem = {};
+          comPericia.forEach(function (x) { tem[x.pericia.id] = true; });
+          var lista = q.length < 2 ? [] : G.pericias.filter(function (p) {
+            return p.adamar !== 'nao' && !tem[p.id] && semAcento(p.nome).indexOf(q) !== -1;
+          }).slice(0, 8);
+          achadas.hidden = !lista.length;
+          if (!lista.length) return;
+          achadas.appendChild(el('p', 'combate-nota', 'Sem treino (não compradas):'));
+          var ul = el('ul', 'cofre-lista sem-treino');
+          lista.forEach(function (p) {
+            var li = el('li');
+            var st = r.combate.sem_treino_como(p);
+            var nome = nomeComIcone(p);
+            var via = el('span', 'fx-via', st ? 'pela ' + (window.ItemUI && window.ItemUI.caminhoTexto ? window.ItemUI.caminhoTexto(st.via) : '') : 'não dá para tentar sem treino');
+            nome.appendChild(via);
+            li.appendChild(nome);
+            if (st) li.appendChild(rolavel(el('span', 'cofre-item-valor', String(st.nh)), 'teste', p.nome + ' (sem treino)', st.nh, ['pericia:' + p.id]));
+            else li.appendChild(el('span', 'cofre-item-valor fx-nao-pode', '—'));
+            ul.appendChild(li);
+          });
+          achadas.appendChild(ul);
+        }
+        per.appendChild(buscaNaSecao(per, 'Buscar perícia…', buscarSemTreino));
+        if (!comPericia.length) per.appendChild(el('p', 'pericia-vazio', 'Nenhuma comprada.'));
         else {
-          per.appendChild(buscaNaSecao(per, 'Buscar perícia…'));
           var t = tabelaPericias(comPericia);
           Array.prototype.forEach.call(t.querySelectorAll('tbody tr'), function (tr, k) {
             var x = comPericia[k];
@@ -1735,6 +1765,7 @@
           });
           per.appendChild(t);
         }
+        per.appendChild(achadas);
         s.appendChild(per);
         // perícias sem treino: o que o personagem ainda consegue tentar (as melhores entre as de Adamar)
         var compradas = {};

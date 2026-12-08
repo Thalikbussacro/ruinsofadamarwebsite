@@ -1,7 +1,9 @@
 // js/criador.js — tela do criador de personagem (modo aplicativo): etapas, catálogos com filtros, validação e salvar.
 // A lógica de pontos, NH e validação fica em criador-ficha.js.
 (function () {
-  // o sistema de regras vem da ficha que vai abrir: ?editar=, ?sistema=, ou o rascunho guardado
+  // o sistema de regras vem da ficha que vai abrir: ?editar=, ?sistema=, ou o rascunho guardado.
+  // Personagem novo é sempre Adamar RPG; fichas e rascunhos feitos no GURPS continuam abrindo no GURPS.
+  var NOVO = 'adamar-rpg';
   function sistemaDaVez() {
     try {
       var ed = /[?&]editar=([^&]+)/.exec(location.search);
@@ -11,10 +13,10 @@
       }
       var pedido = /[?&]sistema=([a-z-]+)/.exec(location.search);
       if (pedido) return pedido[1];
-      if (/[?&]novo=1/.test(location.search)) return 'gurps';
+      if (/[?&]novo=1/.test(location.search)) return NOVO;
       var rasc = JSON.parse(window.localStorage.getItem('adamar-criador') || 'null');
-      return (rasc && rasc.sistema) || 'gurps';
-    } catch (e) { return 'gurps'; }
+      return rasc ? (rasc.sistema || 'gurps') : NOVO;
+    } catch (e) { return NOVO; }
   }
   var SISTEMA = sistemaDaVez();
   var G = window.Sistemas ? window.Sistemas.obter(SISTEMA) : window.GURPS;
@@ -608,8 +610,10 @@
   // sistema de regras: trocar recarrega o criador com o outro conjunto (a ficha e o que já foi escolhido vão junto)
   var seletorSistema = document.getElementById('c-sistema');
   if (seletorSistema && window.Sistemas) {
-    window.Sistemas.LISTA.forEach(function (x) { var o = el('option', null, x.nome); o.value = x.id; seletorSistema.appendChild(o); });
+    // na escolha só entra o Adamar RPG; uma ficha que já é de outro sistema mostra o dela, e pode passar para o Adamar RPG
+    window.Sistemas.LISTA.filter(function (x) { return x.id === NOVO || x.id === SISTEMA; }).forEach(function (x) { var o = el('option', null, x.nome); o.value = x.id; seletorSistema.appendChild(o); });
     seletorSistema.value = SISTEMA;
+    seletorSistema.disabled = seletorSistema.options.length < 2;
     seletorSistema.addEventListener('change', function () {
       ficha.sistema = seletorSistema.value;
       guardarRascunho();
@@ -728,11 +732,11 @@
     itens.forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; sel.appendChild(op); });
   }
   preencher(socAparencia, R.aparencia.niveis.filter(function (n) { return n.adamar !== 'nao'; }).map(function (n) {
-    return [n.id, n.nome + ' (' + sinal(n.custo) + ')' + (n.adamar === 'narrador' ? ' — com o narrador' : '')];
+    return [n.id, n.nome + ' (' + sinal(n.custo) + ')' + (n.adamar === 'narrador' ? ', com o narrador' : '')];
   }));
   var niveisStatus = [];
   for (var st = R.status.minimo; st <= R.status.maximo; st++) {
-    niveisStatus.push([String(st), sinal(st) + (R.status.exemplos[String(st)] ? ' — ' + R.status.exemplos[String(st)] : '') + ' (' + sinal(calc.custoStatus(st)) + ')']);
+    niveisStatus.push([String(st), sinal(st) + (R.status.exemplos[String(st)] ? ': ' + R.status.exemplos[String(st)] : '') + ' (' + sinal(calc.custoStatus(st)) + ')']);
   }
   preencher(socStatus, niveisStatus);
   preencher(socRiqueza, R.riqueza.niveis.map(function (n) { return [n.id, n.nome + ' (' + sinal(n.custo) + ')']; })
@@ -741,6 +745,12 @@
   function mostrarSocial() {
     var so = ficha.social;
     socAparencia.value = so.aparencia;
+    // ficha antiga com status fora da faixa de criação: mostra o valor dela em vez de deixar o campo vazio
+    if (!socStatus.querySelector('option[value="' + so.status + '"]')) {
+      var fora = el('option', null, sinal(so.status) + ' (fora da faixa de criação)');
+      fora.value = String(so.status);
+      socStatus.appendChild(fora);
+    }
     socStatus.value = String(so.status);
     socRiqueza.value = so.multimilionario ? 'multi-' + so.multimilionario : so.riqueza;
     socAlf.value = so.alfabetizacao;

@@ -44,7 +44,7 @@
    ]
   },
   "manha": {
-   "descricao": "Manha (Streetwise, no original) é a perícia de circular pelo submundo de um lugar: saber quem manda em que rua, quem compra e vende o que é proibido, que gíria e que sinais usar para não parecer um forasteiro perdido, e onde encontrar alguém disposto a negociar informação ou mercadoria ilícita. Um teste bem-sucedido diz que aquilo que você procura existe por perto e como chegar até ele — não garante que a pessoa do outro lado vá cooperar de graça ou sem desconfiança.\n\nFalhar pode ser inofensivo (ninguém sabe de nada) ou pior: chamar a atenção de quem não devia notar você. Não confunda com Política, que é o jogo de poder entre os de cima, nem com Ocultismo, que é sobre boatos de magia e coisas estranhas — Manha é sobre gente e crime comum.",
+   "descricao": "Manha (Streetwise, no original) é a perícia de circular pelo submundo de um lugar: saber quem manda em que rua, quem compra e vende o que é proibido, que gíria e que sinais usar para não parecer um forasteiro perdido, e onde encontrar alguém disposto a negociar informação ou mercadoria ilícita. Um teste bem-sucedido diz que aquilo que se procura existe por perto e como chegar até ele — não garante que a pessoa do outro lado vá cooperar de graça ou sem desconfiança.\n\nFalhar pode ser inofensivo (ninguém sabe de nada) ou pior: chamar a atenção de quem não devia notar o personagem. Não confunda com Política, que é o jogo de poder entre os de cima, nem com Ocultismo, que é sobre boatos de magia e coisas estranhas — Manha é sobre gente e crime comum.",
    "exemplos": [
     "Na cidade portuária, o grupo usa Manha para achar um receptador que compre a prataria roubada sem perguntas.",
     "Um teste de Manha revela quem é o \"olho\" da guilda de ladrões local antes que o grupo pise em falso.",
@@ -218,7 +218,7 @@
    ]
   },
   "navegacao": {
-   "descricao": "Navegação é a perícia de achar e manter o caminho certo, em terra ou no mar, usando astros, marcos conhecidos, mapas e instrumentos simples de orientação. Ela diz onde você está e para onde precisa ir; não é sobre comandar a embarcação (Manejo de Barcos) nem sobre o trabalho de bordo (Marinhagem), embora as três costumem andar juntas em qualquer travessia séria.\n\nAs especializações Terra e Mar se pré-definem entre si com penalidade moderada — os princípios são parecidos —, mas errar a Navegação marítima longe da costa pode significar ficar perdido por dias, sem terra à vista para corrigir o rumo.",
+   "descricao": "Navegação é a perícia de achar e manter o caminho certo, em terra ou no mar, usando astros, marcos conhecidos, mapas e instrumentos simples de orientação. Ela diz onde a embarcação está e para onde precisa ir; não é sobre comandar a embarcação (Manejo de Barcos) nem sobre o trabalho de bordo (Marinhagem), embora as três costumem andar juntas em qualquer travessia séria.\n\nAs especializações Terra e Mar se pré-definem entre si com penalidade moderada — os princípios são parecidos —, mas errar a Navegação marítima longe da costa pode significar ficar perdido por dias, sem terra à vista para corrigir o rumo.",
    "exemplos": [
     "Sem estradas claras na floresta, o batedor usa Navegação (Terra) para não perder o rumo do acampamento.",
     "No meio do oceano sem terra à vista, o navegador lê as estrelas para confirmar que o navio ainda segue o rumo certo.",
@@ -312,7 +312,7 @@
    "relacionados": []
   },
   "perseguicao": {
-   "descricao": "Perseguição é a perícia de seguir alguém pelas ruas de uma cidade sem ser notado: manter distância certa, usar esquinas e movimento da multidão como cobertura, e não perder o alvo de vista mesmo quando ele muda de rota de propósito. É a versão urbana e social de Rastreamento — em vez de pegadas na terra, você lê o comportamento de uma pessoa viva que talvez esteja tentando despistar.\n\nUm alvo desconfiado pode testar Observação ou similar para perceber que está sendo seguido, transformando a perseguição num jogo de gato e rato silencioso pelas ruas.",
+   "descricao": "Perseguição é a perícia de seguir alguém pelas ruas de uma cidade sem ser notado: manter distância certa, usar esquinas e movimento da multidão como cobertura, e não perder o alvo de vista mesmo quando ele muda de rota de propósito. É a versão urbana e social de Rastreamento — em vez de pegadas na terra, lê-se o comportamento de uma pessoa viva que talvez esteja tentando despistar.\n\nUm alvo desconfiado pode testar Observação ou similar para perceber que está sendo seguido, transformando a perseguição num jogo de gato e rato silencioso pelas ruas.",
    "exemplos": [
     "Suspeitando do mercador estranho, o grupo o segue pelo mercado tentando não se misturar demais nem ficar longe demais.",
     "O alvo entra numa taverna cheia de propósito, e só um bom teste de Perseguição mantém o rastro dele lá dentro.",

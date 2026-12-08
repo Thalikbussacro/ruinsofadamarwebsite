@@ -93,7 +93,9 @@
     quadro = el('aside', 'rolagens' + (window.matchMedia('(max-width: 699px)').matches ? ' fechado' : ''));
     quadro.setAttribute('aria-label', 'Rolagens');
     var cab = el('div', 'rolagens-cab');
-    var titulo = el('button', 'rolagens-titulo', 'Rolagens');
+    var titulo = el('button', 'rolagens-titulo');
+    titulo.appendChild(el('span', 'rolagens-nome', 'Rolagens'));
+    titulo.appendChild(el('span', 'rolagens-ultima'));
     titulo.type = 'button';
     titulo.setAttribute('aria-expanded', String(!quadro.classList.contains('fechado')));
     titulo.addEventListener('click', function () {
@@ -144,6 +146,13 @@
     quadro.appendChild(el('ol', 'rolagens-lista'));
     quadro.setAttribute('aria-live', 'polite');
     document.body.appendChild(quadro);
+    // o fim da ficha reserva a altura do quadro flutuante, para ele não tapar a última linha
+    function reservar() {
+      var flutua = !quadro.hidden && !quadro.classList.contains('embutido');
+      document.documentElement.style.setProperty('--alt-rolagens', flutua ? Math.ceil(quadro.getBoundingClientRect().height) + 'px' : '0px');
+    }
+    if (window.ResizeObserver) new ResizeObserver(reservar).observe(quadro);
+    if (window.MutationObserver) new MutationObserver(reservar).observe(quadro, { attributes: true, attributeFilter: ['hidden', 'class'] });
     return quadro;
   }
   function guardarRolagens() {
@@ -152,6 +161,11 @@
   function desenharRolagens() {
     var q = quadroRolagens();
     q.hidden = !document.querySelector('[data-rolar]') && !rolagens.length;
+    // fechado (celular): o botão mostra o último resultado, para não precisar abrir a cada rolagem
+    var ultima = q.querySelector('.rolagens-ultima');
+    var u = rolagens[0];
+    ultima.textContent = u ? u.rotulo + ': ' + (u.classe === 'dano' ? u.conta.split(' ')[0] : u.resultado) : '';
+    ultima.className = 'rolagens-ultima' + (u ? ' ' + (u.classe || '') : '');
     var ul = q.querySelector('.rolagens-lista');
     ul.textContent = '';
     if (!rolagens.length) ul.appendChild(el('li', 'rolagem rolagem-dica', 'Clique num número da ficha (atributo, perícia, arma, defesa ou dano) para rolar.'));
@@ -998,6 +1012,7 @@
     function desenharPontos() {
       var fx = criador.carregar(arquivo.obter(idFicha) || salvo), rx = criador.resumir(fx);
       topoPontos.textContent = '';
+      topoPontos.classList.toggle('em-dia', rx.restante === 0 && rx.valida);
       topoPontos.appendChild(el('strong', null, String(fx.orcamento + (rx.pontos_ganhos || 0)) + ' pts'));
       topoPontos.appendChild(el('span', rx.restante < 0 ? 'calc-estourou' : null, rx.restante >= 0 ? (rx.restante ? rx.restante + ' guardados' : 'todos usados') : 'saldo ' + rx.restante));
       topoPontos.appendChild(el('span', 'personagem-selo ' + (rx.valida ? 'pronta' : 'rascunho'), rx.valida ? 'Pronta' : 'Rascunho'));
@@ -1134,7 +1149,10 @@
     }
     function blocoPontos() {
       var c = r.custos;
-      var b = bloco('Pontos por parte', 'fx-pontos-partes');
+      var b = el('details', 'ficha-bloco ficha-largo fx-pontos-partes fx-recolhe');
+      var sum = el('summary', 'ficha-titulo', 'Pontos por parte');
+      sum.appendChild(el('span', 'fx-recolhe-resumo', 'gasto ' + r.total + ' · saldo ' + r.restante));
+      b.appendChild(sum);
       b.appendChild(linhas([
         ['Atributos', sinal(c.atributos)], ['Secundárias', sinal(c.secundarias)], ['Social e idiomas', sinal(c.social)],
         ['Vantagens e talentos', sinal(c.vantagens)], ['Qualidades', sinal(c.qualidades)],
@@ -1612,7 +1630,7 @@
       var e = estadoSim();
       var disp = tem();
       var bioma = SIM.BIOMAS.filter(function (bi) { return bi.id === e.bioma; })[0];
-      d.appendChild(el('p', 'combate-nota', 'Onde você está: ' + (bioma ? bioma.nome.toLowerCase() : '—') + '. O que tem por perto: ' + (bioma ? bioma.recursos.map(nomeItem).join(', ').toLowerCase() : '—') + '.'));
+      d.appendChild(el('p', 'combate-nota', 'Onde o personagem está: ' + (bioma ? bioma.nome.toLowerCase() : '—') + '. O que tem por perto: ' + (bioma ? bioma.recursos.map(nomeItem).join(', ').toLowerCase() : '—') + '.'));
       SIM.RECEITAS.forEach(function (rec) {
         var av = SIM.avaliarReceita(rec, disp, e.bioma);
         var c = el('div', 'jg-receita' + (av.pode ? '' : ' falta'));
@@ -1702,7 +1720,6 @@
         var sits = blocoSituacoes();
         if (sits) s.appendChild(sits);
         s.appendChild(blocoAtributos());
-        s.lastChild.appendChild(blocoPontos());
         var comb = bloco('Combate', 'ficha-largo ficha-combate fx-so-tela');
         comb.appendChild(blocoCombate(r, true));
         s.appendChild(comb);
@@ -1713,6 +1730,7 @@
           bp.appendChild(tabelaPericias(melhores));
           s.appendChild(bp);
         }
+        s.appendChild(blocoPontos());
       },
       combate: function (s) {
         var comb = bloco('Combate', 'ficha-largo ficha-combate');
@@ -1837,12 +1855,12 @@
           if (locais.length) bp.appendChild(el('p', 'combate-nota', 'Somando tudo: ' + locais.map(function (l) { return l + ' ' + termo('RD') + ' ' + cb.protecao[l].rd; }).join(' · ')));
           s.appendChild(bp);
         }
-        // com você: o resto do que está equipado, o que vai levado e o que está dentro de cada coisa
+        // com o personagem: o resto do que está equipado, o que vai levado e o que está dentro de cada coisa
         var comVoce = itens.filter(function (x) { return x.local !== 'guardado' && !(x.local === 'equipado' && tipoDeItem(x.item) !== 'mochila'); });
-        var bm = bloco('Com você', 'ficha-largo');
+        var bm = bloco('Com o personagem', 'ficha-largo');
         if (!comVoce.length) bm.appendChild(el('p', 'pericia-vazio', 'Nada além do que está equipado.'));
         else {
-          if (comVoce.length > 8) bm.appendChild(buscaNaSecao(bm, 'Buscar no que você leva…'));
+          if (comVoce.length > 8) bm.appendChild(buscaNaSecao(bm, 'Buscar no que leva…'));
           var arvComVoce = arvore(comVoce);
           var tm = tabela(['Item', 'Qtd.', 'Peso', 'Onde'], arvComVoce.map(function (par) {
             return [nomeDoItem(par[0], par[1]), contadorUsos(par[0]), pesoDe(par[0]), seletorLocal(par[0])];
@@ -2138,7 +2156,7 @@
       montar(id);
       document.body.classList.toggle('modo-jogando', id === 'jogando');
       botaoJogar.setAttribute('aria-pressed', String(id === 'jogando'));
-      botaoJogar.textContent = id === 'jogando' ? '‹ Ficha' : '▶ Jogando';
+      botaoJogar.textContent = id === 'jogando' ? '‹ Ficha' : '▶ Jogar';
       secoes[id].hidden = false;
       conceito.hidden = id !== 'geral';
       Object.keys(botoes).forEach(function (k) {
@@ -2152,6 +2170,7 @@
     // o diário recebe rolagens de qualquer seção: a seção "Em jogo" fica montada por baixo
     montar('jogo');
     // para imprimir, todas as seções aparecem
+    window.addEventListener('beforeprint', function () { Array.prototype.forEach.call(document.querySelectorAll('details.fx-recolhe'), function (d) { d.open = true; }); });
     window.addEventListener('beforeprint', function () { SECOES.forEach(function (x) { if (x[0] !== atual && x[0] !== 'geral') montar(x[0]); }); });
     abrirSecao(decodeURIComponent(location.hash.slice(1)) || 'geral');
   }

@@ -60,5 +60,17 @@
     ],
     "acrescimo_por_nivel": 2,
     "ref": null
+  },
+  "status": {
+    "resumo": "Posição social formal, de escravo ou indigente (-2) a cavaleiro ou pequeno senhor de terras (2). Homem livre comum é 0. Nobreza alta, realeza e cargos do tipo não são de partida: chegam pela história.",
+    "minimo": -2,
+    "maximo": 2,
+    "exemplos": {
+      "-2": "escravo ou indigente",
+      "-1": "servo da gleba, pária",
+      "0": "homem livre: camponês, artesão, soldado",
+      "1": "mercador próspero, mestre de ofício, sargento, sacerdote de aldeia",
+      "2": "cavaleiro, pequeno senhor de terras, magistrado"
+    }
   }
 }

@@ -103,7 +103,7 @@ Onde: `data/adamar-rpg/pericias.json` → `itens`.
 
 As receitas do jogo usavam isqueiro, cantil e cinturão de ferramentas, que o próprio site marca como "não existe em Adamar". Trocados por **pederneira e isca** (item novo) e **odre**.
 
-## 8. Status social moderado
+## 8. Status e riqueza moderados
 
 Na criação, o Status vai de **-2 a +2** (no GURPS vai até +8, "imperador ou rei-deus").
 
@@ -117,6 +117,8 @@ Na criação, o Status vai de **-2 a +2** (no GURPS vai até +8, "imperador ou r
 
 Por quê: personagem de partida é gente comum ou da pequena nobreza; barões, condes e reis entram pela história, não pela ficha. O custo continua 5 pontos por nível.
 Onde: `data/adamar-rpg/regras.json` → `status`. Ficha antiga com status maior continua valendo e aparece no criador como "fora da faixa de criação".
+
+A **Riqueza** segue a mesma ideia: na criação vai de Falido a **Muito Rico**; Podre de Rico e Multimilionário ficam fora (no GURPS continuam). Onde: `regras.json` → `riqueza.criacao_ate` e `riqueza.multimilionario_na_criacao`.
 
 - [ ] Aprovo
 

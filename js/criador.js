@@ -1561,21 +1561,30 @@
       if (!box.children.length) box.appendChild(el('p', 'pericia-vazio', 'Nada ainda. O que vier do catálogo aparece aqui.'));
     }
     var catalogo = criarCatalogo(document.getElementById('c-' + prefixo + '-catalogo'), {
-      itens: function () { return (negativo ? G.desvantagens : G.vantagens).filter(tracoEscolhivel); },
+      itens: function () { return (negativo ? G.desvantagens : G.vantagens).filter(tracoEscolhivel).concat(negativo ? [] : itensDeTalento()); },
       texto: function (t) { return t.nome + ' ' + t.resumo; },
       selo: function (t) { return t.custo; },
       filtros: [
         {
           rotulo: 'Tipo',
           opcoes: Object.keys(TIPOS).map(function (k) { return [k, TIPOS[k]]; })
-            .concat([[negativo ? 'peculiaridade' : 'qualidade', negativo ? 'Peculiaridade (-1)' : 'Qualidade (+1)']]),
+            .concat([[negativo ? 'peculiaridade' : 'qualidade', negativo ? 'Peculiaridade (-1)' : 'Qualidade (+1)']])
+            .concat(negativo ? [] : [['talento', 'Talento']]),
           testa: function (t, v) { return t.categoria === v || (t.tipo || []).indexOf(v) !== -1; }
         },
         FILTRO_CUSTO
       ],
       ordens: ORDENS_TRACO,
-      jaTem: function (t) { return ficha.tracos.some(function (s) { return s.id === t.id; }); },
+      jaTem: function (t) {
+        if (t.talento) return ficha.talentos.some(function (s) { return s.id === t.talento.id; });
+        return ficha.tracos.some(function (s) { return s.id === t.id; });
+      },
       adicionar: function (t, depois) {
+        if (t.talento) {
+          ficha.talentos.push({ id: t.talento.id, nivel: 1 });
+          desenharTalentos();
+          return true;
+        }
         if (!precisaEscolha(t) || typeof HTMLDialogElement === 'undefined') {
           ficha.tracos.push({ id: t.id, escolha: {} });
           desenhar();
@@ -1597,6 +1606,24 @@
     });
     return { desenhar: function () { desenhar(); catalogo.desenhar(); } };
   }
+  // Talentos (regras.talentos) entram no catálogo de vantagens como itens comuns; na ficha continuam em ficha.talentos
+  var cacheTalentos = null;
+  function itensDeTalento() {
+    if (cacheTalentos) return cacheTalentos;
+    cacheTalentos = (R.talentos || []).map(function (t) {
+      var nomes = t.pericias.map(function (id) { var p = porId(G.pericias, id); return p ? p.nome : null; }).filter(Boolean);
+      var max = t.nivel_max || 4;
+      return {
+        id: 'talento:' + t.id, talento: t, nome: t.nome, categoria: 'talento', tipo: ['mental'], adamar: 'livre', icone: 'star',
+        custo: t.custo_por_nivel + '/nível', custo_estruturado: { tipo: 'niveis', por_nivel: t.custo_por_nivel },
+        resumo: 'Talento: +1 por nível em ' + nomes.length + ' perícias (' + nomes.slice(0, 3).join(', ') + (nomes.length > 3 ? '…' : '') + ').',
+        descricao: 'Um talento é uma aptidão natural para um grupo de perícias. Cada nível soma +1 em todas elas: ' + nomes.join(', ') + '. Sai mais barato que subir cada perícia separada quando o personagem usa várias do grupo.\n\n' +
+          (t.reacao ? 'Cada nível também dá +1 de reação com ' + t.reacao + '. A reação aparece nas Situações da ficha: marcar quando o narrador pedir; soma nas perícias de influência e desliga depois da rolagem.\n\n' : '') +
+          'Custa ' + t.custo_por_nivel + ' pontos por nível, do 1 ao ' + max + '.'
+      };
+    });
+    return cacheTalentos;
+  }
   var listaVantagens = listaDeTracos('vantagens', false);
   var listaDesvantagens = listaDeTracos('desvantagens', true);
   atualizadores.push(function (r) {
@@ -1606,12 +1633,6 @@
   });
 
   // talentos
-  var selTalento = document.getElementById('c-talento-novo');
-  (R.talentos || []).forEach(function (t) {
-    var o = el('option', null, t.nome + ' (' + t.custo_por_nivel + '/nível)');
-    o.value = t.id;
-    selTalento.appendChild(o);
-  });
   var infosTalento = [];
   function desenharTalentos() {
     var box = document.getElementById('c-talentos');
@@ -1625,7 +1646,7 @@
       topo.appendChild(el('strong', 'app-item-nome', 'Talento: ' + t.nome));
       var custo = el('span', 'criador-custo');
       topo.appendChild(custo);
-      topo.appendChild(botaoRemover(t.nome, function () { ficha.talentos.splice(i, 1); desenharTalentos(); mudou(); }));
+      topo.appendChild(botaoRemover(t.nome, function () { ficha.talentos.splice(i, 1); desenharTalentos(); listaVantagens.desenhar(); mudou(); }));
       row.appendChild(topo);
       var nomes = t.pericias.map(function (id) { var p = porId(G.pericias, id); return p ? p.nome : id; });
       row.appendChild(el('p', 'app-item-meta', 'Soma em: ' + nomes.join(', ') + '.'));
@@ -1635,20 +1656,8 @@
       infosTalento.push(function () { custo.textContent = custoTexto(t.custo_por_nivel * (sel.nivel || 0)); });
       box.appendChild(row);
     });
-    Array.prototype.forEach.call(selTalento.options, function (o) {
-      o.disabled = ficha.talentos.some(function (s) { return s.id === o.value; });
-    });
   }
   atualizadores.push(function () { infosTalento.forEach(function (f) { f(); }); });
-  document.getElementById('c-add-talento').addEventListener('click', function () {
-    if (ficha.talentos.some(function (s) { return s.id === selTalento.value; })) return;
-    var antes = fotoSaldo();
-    ficha.talentos.push({ id: selTalento.value, nivel: 1 });
-    desenharTalentos();
-    mudou();
-    anunciar('Talento ' + porId(R.talentos, selTalento.value).nome, antes);
-    avisarFicha();
-  });
 
   // qualidades e peculiaridades escritas pelo jogador
   function listaDeTextos(chave, boxId, botaoId, placeholder, limite) {

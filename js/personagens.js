@@ -63,10 +63,17 @@
   var modificador = { valor: 0, motivo: '' };
   try { modificador = JSON.parse(sessionStorage.getItem(ARMAZENAMENTO_MOD) || 'null') || modificador; } catch (e) { /* sem armazenamento */ }
   var situacoesLigadas = []; // [{ origem, condicao, valor, alvos, por_dado }] da ficha aberta
+  var desligarReacoes = null; // a ficha aberta desliga as reações depois da rolagem em que entraram
+  // reação marcada soma só nas perícias de influência (Diplomacia, Lábia…)
+  var INFLUENCIA_PADRAO = ['diplomacia', 'intimidacao', 'lideranca', 'labia', 'manha', 'mendicancia', 'oratoria', 'trato-social', 'sex-appeal'];
+  function ehInfluencia(alvos) {
+    var ids = (R.pericias_influencia && R.pericias_influencia.ids) || INFLUENCIA_PADRAO;
+    return alvos.some(function (a) { return a.indexOf('pericia:') === 0 && ids.indexOf(a.slice(8)) !== -1; });
+  }
   function situacoesPara(alvos) {
     if (!alvos || !alvos.length) return [];
     return situacoesLigadas.filter(function (x) {
-      if (x.alvos.indexOf('reacao') !== -1) return false; // reação quem rola é o narrador
+      if (x.alvos.indexOf('reacao') !== -1) return ehInfluencia(alvos);
       if (x.alvos.indexOf('qualquer') !== -1) return alvos.indexOf('dano') === -1;
       return x.alvos.some(function (a) { return alvos.indexOf(a) !== -1; });
     });
@@ -212,6 +219,9 @@
       resultado: resultado,
       classe: a.critico ? 'critico' : a.falha_critica ? 'falha-critica' : a.sucesso ? 'sucesso' : 'falha'
     });
+    // a reação vale para uma cena ou uma pessoa: entrou na rolagem, desliga
+    var reacoes = sits.filter(function (x) { return x.alvos.indexOf('reacao') !== -1; }).map(function (x) { return x.chave; });
+    if (reacoes.length && desligarReacoes) desligarReacoes(reacoes);
     return a;
   }
   function rolarDano(rotulo, expr, alvos) {
@@ -1129,6 +1139,12 @@
         faixa.appendChild(c);
       });
     }
+    desligarReacoes = function (chaves) {
+      mudarFicha(function (sv) {
+        sv.em_jogo = sv.em_jogo || {};
+        sv.em_jogo.situacoes = (sv.em_jogo.situacoes || []).filter(function (k) { return chaves.indexOf(k) === -1; });
+      });
+    };
     function ligarSituacao(chave, ligada) {
       mudarFicha(function (sv) {
         sv.em_jogo = sv.em_jogo || {};
@@ -1202,7 +1218,7 @@
       var lista = r.situacoes.filter(filtro || function () { return true; });
       if (!lista.length) return null;
       var b = bloco('Situações', 'ficha-largo fx-situacoes fx-so-tela');
-      b.appendChild(el('p', 'combate-nota', 'Bônus e penalidades que só valem em certos momentos. Ligue quando a situação acontecer: as rolagens passam a somar, e o quadro de rolagens mostra de onde veio. Desligue depois.'));
+      b.appendChild(el('p', 'combate-nota', 'Bônus e penalidades que só valem em certos momentos. Ligar quando a situação acontecer: as rolagens passam a somar, e o quadro de rolagens mostra de onde veio. Desligar depois. Reações (aparência, reputação, talentos…) somam só nas perícias de influência, como Diplomacia e Lábia, e se desligam sozinhas depois da rolagem.'));
       var ligadas = (f.em_jogo && f.em_jogo.situacoes) || [];
       var ul = el('ul', 'fx-sit-lista');
       lista.forEach(function (x) {
@@ -1215,7 +1231,7 @@
         lab.appendChild(cx);
         var txt = el('span');
         txt.appendChild(el('strong', null, (x.valor > 0 ? '+' : '−') + Math.abs(x.valor) + (x.por_dado ? ' por dado' : '') + ' · ' + x.origem));
-        txt.appendChild(el('span', 'fx-sit-cond', x.condicao + (x.alvos.indexOf('reacao') !== -1 ? ' (é reação: quem aplica é o narrador)' : '')));
+        txt.appendChild(el('span', 'fx-sit-cond', x.condicao + (x.alvos.indexOf('reacao') !== -1 ? ' (reação: marcar quando o narrador pedir; soma nas perícias de influência e desliga depois da rolagem)' : '')));
         lab.appendChild(txt);
         li.appendChild(lab);
         ul.appendChild(li);
@@ -2316,7 +2332,8 @@
             var b = el('button', 'jg-sit' + (ligadas.indexOf(x.chave) !== -1 ? ' ligada' : ''));
             b.type = 'button';
             b.setAttribute('aria-pressed', String(ligadas.indexOf(x.chave) !== -1));
-            b.title = x.condicao;
+            b.title = x.condicao + (x.alvos.indexOf('reacao') !== -1 ? ' · reação: soma nas perícias de influência e desliga depois da rolagem' : '');
+            if (x.alvos.indexOf('reacao') !== -1) b.classList.add('jg-sit-reacao');
             b.appendChild(el('strong', null, (x.valor > 0 ? '+' : '−') + Math.abs(x.valor)));
             b.appendChild(el('span', null, x.origem));
             b.addEventListener('click', function () { ligarSituacao(x.chave, ligadas.indexOf(x.chave) === -1); });

@@ -60,7 +60,12 @@
     // Nível do traço para efeitos "por nível" (1 quando o traço não tem níveis).
     function nivelDoTraco(sel) {
       var t = TRACO[sel.id];
-      return t && t.custo_estruturado && t.custo_estruturado.tipo === 'niveis' ? ((sel.escolha || {}).nivel || 0) : 1;
+      if (t && t.custo_estruturado && t.custo_estruturado.tipo === 'niveis') return (sel.escolha || {}).nivel || 0;
+      // traço por fórmula com uma entrada "nivel" (ex.: Reputação +1/+2): a opção escolhida é o nível
+      var fo = (R.formulas || {})[sel.id];
+      var esc = (sel.escolha || {}).formula;
+      if (fo && fo.entradas && esc && typeof esc.nivel === 'number' && fo.entradas.some(function (e) { return e.id === 'nivel'; })) return esc.nivel + 1;
+      return 1;
     }
 
     // Efeito vale para a variante escolhida? (efeitos sem "variante" valem para todas)
@@ -333,6 +338,15 @@
           lista.push({ chave: sel.id + '#' + k, origem: origem, condicao: e.condicao, valor: valor, alvos: alvos, por_dado: /por dado/.test(e.condicao) });
         });
       });
+      // reações que não vêm de traço: talentos (+1 por nível com um tipo de gente) e aparência
+      (ficha.talentos || []).forEach(function (sel) {
+        var tl = (R.talentos || []).filter(function (x) { return x.id === sel.id; })[0];
+        if (!tl || !tl.reacao || !sel.nivel) return;
+        lista.push({ chave: 'talento:' + tl.id, origem: 'Talento ' + tl.nome, condicao: tl.reacao, valor: sel.nivel, alvos: ['reacao'] });
+      });
+      var ap = ((R.aparencia || {}).niveis || []).filter(function (n) { return n.id === (ficha.social || {}).aparencia; })[0];
+      var reacaoAp = ap ? parseInt(String(ap.reacao).replace('−', '-'), 10) : 0;
+      if (reacaoAp) lista.push({ chave: 'social:aparencia', origem: 'Aparência (' + ap.nome.toLowerCase() + ')', condicao: 'quem vê o personagem', valor: reacaoAp, alvos: ['reacao'] });
       // equipamento bom ou improvisado: soma na perícia do item quando ele é usado
       ficha.equipamento.forEach(function (sel) {
         var it = ITEM[sel.id];

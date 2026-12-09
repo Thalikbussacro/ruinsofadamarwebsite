@@ -110,7 +110,7 @@
           '<ul class="guia-lista"><li>O custo está à direita de cada item. Tocar no nome mostra a explicação completa.</li>' +
           '<li>Algumas abrem uma janela para escolher a versão ou o nível.</li>' +
           '<li>Itens com ◆ são raros: só com o narrador. Itens com cadeado só se ganham em jogo.</li>' +
-          '<li><strong>Talento</strong> dá +1 num grupo de perícias por nível. <strong>Qualidade própria</strong> é uma pequena vantagem de 1 ponto, escrita à mão.</li></ul>' +
+          '<li><strong>Talento</strong> dá +1 num grupo de perícias por nível; fica no catálogo, com o filtro Tipo: Talento. <strong>Qualidade própria</strong> é uma pequena vantagem de 1 ponto, escrita à mão.</li></ul>' +
           dica('<p>De 1 a 3 vantagens que combinem com o conceito, entre ' + c.faixaVantagens + ' pontos. O Caçador, por exemplo, tem Sentidos Aguçados e Boa Forma: enxerga longe e aguenta a caminhada.</p>')
       },
       desvantagens: {

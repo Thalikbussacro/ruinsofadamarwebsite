@@ -108,7 +108,11 @@ No modo Jogar e na seção Perícias da ficha, "Rolar perícia" abre uma busca: 
 
 ### Talentos
 
-Ficam como no GURPS.
+Os 10 talentos ficam como no GURPS (custo por nível, grupo de perícias, nível até 4). No criador entram no catálogo de Vantagens como itens comuns, com janela de detalhes e o filtro Tipo: Talento; na ficha continuam guardados em `talentos`. Perícias que não existem em Adamar já saem do grupo de cada talento; nenhum ficou vazio.
+
+### Reações situacionais
+
+Toda reação (aparência, reputação, talentos, vantagens e desvantagens com efeito de reação) aparece nas Situações da ficha. O narrador diz quando vale; o jogador marca, e ela soma só nas **perícias de influência**: Diplomacia, Intimidação, Liderança, Lábia, Manha, Mendicância, Oratória, Trato Social e Sex Appeal. Depois da rolagem em que entrou, a reação se desliga sozinha. Reação negativa funciona igual. As outras situações continuam ligadas até o jogador desligar. Onde: `regras.json` → `pericias_influencia`; `situacoes()` em `js/criador-ficha.js`; `situacoesPara()` em `js/personagens.js`.
 
 ## Versão 0.1 (o que continua valendo)
 

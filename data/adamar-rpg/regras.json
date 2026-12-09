@@ -757,5 +757,19 @@
   "nivel_tecnologico": {
     "resumo": "Adamar é NT3 para todos; não muda na criação.",
     "fixo": true
+  },
+  "pericias_influencia": {
+    "resumo": "Perícias usadas para mudar o que uma pessoa pensa ou faz. Uma reação marcada na ficha (aparência, reputação, talento...) soma só nelas, e se desliga depois da rolagem.",
+    "ids": [
+      "diplomacia",
+      "intimidacao",
+      "lideranca",
+      "labia",
+      "manha",
+      "mendicancia",
+      "oratoria",
+      "trato-social",
+      "sex-appeal"
+    ]
   }
 }

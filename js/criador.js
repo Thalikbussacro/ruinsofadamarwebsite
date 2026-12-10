@@ -232,10 +232,15 @@
       else { b.marca.textContent = ''; b.marca.className = 'app-etapa-marca'; b.marca.title = ''; }
     });
     var id = botoesEtapa[atual].id;
-    var n = daEtapa(r.problemas, id).length;
-    var inc = mostrarIncompletos ? daEtapa(r.incompletos, id).length : 0;
+    var probs = daEtapa(r.problemas, id);
+    var incs = mostrarIncompletos ? daEtapa(r.incompletos, id) : [];
+    var n = probs.length, inc = incs.length;
     var rod = document.getElementById('c-rodape-status');
-    rod.textContent = id === 'revisao' ? '' : [n ? n + (n === 1 ? ' problema' : ' problemas') : '', inc ? inc + ' a preencher' : ''].filter(Boolean).join(' · ') + (n || inc ? ' nesta etapa' : '');
+    // diz qual é o problema, não só quantos: o primeiro por extenso e a contagem do resto
+    var primeiro = (probs[0] || incs[0] || {}).texto || '';
+    var resto = n + inc - 1;
+    rod.textContent = id === 'revisao' || !primeiro ? '' :
+      (n ? 'Problema: ' : 'Falta: ') + primeiro + (resto > 0 ? ' (e mais ' + resto + ' nesta etapa)' : '');
     rod.className = 'app-rodape-status' + (n ? ' tem-erro' : inc ? ' tem-aviso' : '');
     raiz.classList.toggle('mostrar-incompletos', mostrarIncompletos);
   });

@@ -252,9 +252,12 @@
   }
 
   // ---------- criaturas ----------
-  var PRONTAS = (((G.adamar || {}).criaturas || {}).itens || []).map(function (c) { return Object.assign({ pronta: true }, c); });
+  // prontas: os NPCs de data/adamar/npcs.json calculados pelo motor da ficha (js/npcs-dados.js)
+  var NPCS = window.NpcsAdamar ? window.NpcsAdamar.calcular(motor('adamar-rpg').G, motor('adamar-rpg').criador) : [];
+  var PRONTAS = NPCS.map(function (n) { return Object.assign({ pronta: true, grupo_nome: n.nome_grupo }, n.criatura); });
+  var ANTIGOS = (window.NpcsAdamar || {}).ANTIGOS || {};
   function todasCriaturas() { return PRONTAS.concat(estado.criaturas); }
-  function criatura(id) { return porId(todasCriaturas(), id); }
+  function criatura(id) { return porId(todasCriaturas(), id) || (ANTIGOS[id] ? porId(PRONTAS, ANTIGOS[id]) : null); }
   var abertasC = {};
   var buscaC = document.getElementById('m-busca-criatura');
   buscaC.addEventListener('input', function () { desenharCriaturas(); });
@@ -337,7 +340,10 @@
     var q = semAcento(buscaC.value.trim());
     var lista = todasCriaturas().filter(function (c) { return !q || semAcento(c.nome + ' ' + (c.resumo || '')).indexOf(q) !== -1; });
     if (!lista.length) { box.appendChild(el('p', 'mestre-vazio', 'Nenhuma criatura com esse nome.')); return; }
+    var grupoAtual = null;
     lista.forEach(function (c) {
+      var grupo = c.pronta ? (c.grupo_nome || '') : 'Minhas criaturas';
+      if (grupo !== grupoAtual) { grupoAtual = grupo; if (grupo) box.appendChild(el('h3', 'mestre-sub mestre-sub-grupo', grupo)); }
       var card = el('div', 'mestre-card mestre-criatura' + (abertasC[c.id] ? ' aberta' : ''));
       var topo = el('div', 'mestre-criatura-topo');
       var abrir = el('button', 'mestre-criatura-abrir');
@@ -346,7 +352,7 @@
       var nomes = el('span', 'mestre-pericia-nomes');
       var titulo = el('strong', null, c.nome);
       nomes.appendChild(titulo);
-      nomes.appendChild(el('span', 'mestre-pericia-meta', (TIPO_CRIATURA[c.tipo] || '') + (c.pronta ? '' : ' · minha') + ' · PV ' + num(c.pv) + ' · ' + textoDefesas(c)));
+      nomes.appendChild(el('span', 'mestre-pericia-meta', (c.grupo_nome || TIPO_CRIATURA[c.tipo] || '') + (c.pronta ? '' : ' · minha') + ' · PV ' + num(c.pv) + ' · ' + textoDefesas(c)));
       if (c.resumo) nomes.appendChild(el('span', 'mestre-criatura-resumo', c.resumo));
       abrir.appendChild(nomes);
       abrir.addEventListener('click', function () { abertasC[c.id] = !abertasC[c.id]; desenharCriaturas(); });
@@ -358,9 +364,15 @@
       if (abertasC[c.id]) {
         card.appendChild(detalhesCriatura(c));
         var acoes = el('div', 'mestre-acoes');
+        if (c.pronta) {
+          var ficha = el('a', 'btn-link', 'Ficha completa');
+          ficha.href = 'npcs.html#npc-' + c.id;
+          acoes.appendChild(ficha);
+        }
         acoes.appendChild(botao('btn-link', 'Copiar e editar', null, function () {
           var copia = JSON.parse(JSON.stringify(c));
           delete copia.pronta;
+          delete copia.grupo_nome;
           copia.id = novoUid();
           copia.nome = c.nome + ' (cópia)';
           abrirEditor(copia, true);

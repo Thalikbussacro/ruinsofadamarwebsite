@@ -1992,6 +1992,83 @@
   }
   atualizadores.push(function (r) { desenharCombate(document.getElementById('c-combate'), r); });
 
+  // o que foi escolhido (revisão): tudo num lugar só, com custo, × para tirar e atalho para a etapa
+  function achar(lista, sel, i) {
+    for (var k = 0; k < lista.length; k++) if (lista[k].sel === sel) return lista[k];
+    return lista[i] || {};
+  }
+  function desenharEscolhas(box, r) {
+    box.textContent = '';
+    box.appendChild(el('h3', 'revisao-titulo', 'O que foi escolhido'));
+    var algum = false;
+    function grupo(titulo, etapa, linhas) {
+      if (!linhas.length) return;
+      algum = true;
+      var s = el('section', 'revisao-grupo');
+      var cab = el('div', 'revisao-grupo-cab');
+      cab.appendChild(el('h4', null, titulo + ' (' + linhas.length + ')'));
+      var ir = el('button', 'app-ir', 'Editar');
+      ir.type = 'button';
+      ir.setAttribute('aria-label', 'Editar ' + titulo.toLowerCase());
+      ir.addEventListener('click', function () { irParaEtapa(etapa); });
+      cab.appendChild(ir);
+      s.appendChild(cab);
+      var ul = el('ul', 'revisao-lista');
+      linhas.forEach(function (l) {
+        var li = el('li');
+        var nome = el('span', 'revisao-nome');
+        nome.appendChild(l.item ? nomeComDetalhes(l.item) : el('span', null, l.nome));
+        if (l.detalhe) nome.appendChild(el('span', 'app-item-escolha', l.detalhe));
+        li.appendChild(nome);
+        li.appendChild(el('span', 'criador-custo', l.valor || ''));
+        li.appendChild(botaoRemover(l.nome, function () { l.remover(); desenharTudo(); mudou(); }));
+        ul.appendChild(li);
+      });
+      s.appendChild(ul);
+      box.appendChild(s);
+    }
+    var vant = [], desv = [];
+    ficha.tracos.forEach(function (sel, i) {
+      var x = achar(r.tracos, sel, i);
+      var t = x.traco;
+      var linha = { nome: t ? t.nome : sel.id, item: t, detalhe: t ? resumoDaEscolha(sel, t) : '', valor: x.custo == null ? '' : sinal(x.custo),
+        remover: function () { var k = ficha.tracos.indexOf(sel); if (k !== -1) ficha.tracos.splice(k, 1); } };
+      ((x.custo || 0) < 0 ? desv : vant).push(linha);
+    });
+    ficha.talentos.forEach(function (sel, i) {
+      var x = achar(r.talentos || [], sel, i);
+      var t = x.talento;
+      vant.push({ nome: t ? t.nome : sel.id, item: t, detalhe: 'talento, nível ' + (sel.nivel || 1), valor: t ? sinal((t.custo_por_nivel || 0) * (sel.nivel || 1)) : '',
+        remover: function () { var k = ficha.talentos.indexOf(sel); if (k !== -1) ficha.talentos.splice(k, 1); } });
+    });
+    function textos(chave, valor) {
+      return (ficha[chave] || []).map(function (txt, i) {
+        return { nome: txt || '(sem texto)', valor: valor, remover: function () { ficha[chave].splice(i, 1); } };
+      });
+    }
+    grupo('Vantagens', 'vantagens', vant.concat(textos('qualidades', '+1')));
+    grupo('Desvantagens', 'desvantagens', desv.concat(textos('peculiaridades', '−1')));
+    grupo('Perícias', 'pericias', ficha.pericias.map(function (sel, i) {
+      var x = achar(r.pericias, sel, i);
+      var p = x.pericia;
+      return { nome: p ? p.nome : sel.id, item: p, detalhe: sel.especializacao && (!p || sel.especializacao !== p.nome) ? sel.especializacao : '', valor: (x.nh != null ? termo('NH') + ' ' + x.nh + ' · ' : '') + (sel.pontos || 0) + ((sel.pontos || 0) === 1 ? ' pt' : ' pts'),
+        remover: function () { var k = ficha.pericias.indexOf(sel); if (k !== -1) ficha.pericias.splice(k, 1); } };
+    }));
+    grupo('Equipamento', 'equipamento', ficha.equipamento.map(function (sel, i) {
+      var x = achar(r.equipamento, sel, i);
+      var it = x.item;
+      return { nome: it ? it.nome : sel.id, item: it, detalhe: (sel.quantidade > 1 ? '×' + sel.quantidade : ''), valor: x.preco != null ? num(x.preco) + ' coroas' : '',
+        remover: function () {
+          var k = ficha.equipamento.indexOf(sel);
+          if (k === -1) return;
+          ficha.equipamento.splice(k, 1);
+          ficha.equipamento.forEach(function (y) { if (y.dentro === sel.uid) delete y.dentro; });
+        } };
+    }));
+    if (!algum) box.appendChild(el('p', 'revisao-vazio', 'Nada escolhido ainda: vantagens, desvantagens, perícias e equipamento aparecem aqui.'));
+  }
+  atualizadores.push(function (r) { desenharEscolhas(document.getElementById('c-escolhas'), r); });
+
   var texto = document.getElementById('c-texto');
   var whats = document.getElementById('c-whats');
   var copiado = document.getElementById('c-copiado');

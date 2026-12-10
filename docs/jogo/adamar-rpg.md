@@ -23,9 +23,9 @@ Decisões tiradas da revisão das 59 regras (JSON da página de revisão).
 | GdP | **GdE** | golpe de estocada |
 | GeB | GeB | golpe em balanço |
 | PV | PV | Pontos de Vida |
-| PF | PF | Pontos de Fadiga (Fôlego) |
+| PF | PF | Pontos de Fadiga |
 
-Os termos da 0.1 (Nível, Proteção, Estocada, Golpe, Vida, Fôlego) saíram. HT virou VIT para não brigar com PF.
+Os termos da 0.1 (Nível, Proteção, Estocada, Golpe, Vida, Fôlego) saíram. HT virou VIT para não brigar com PF. Regra dos nomes: "Pontos de" é sempre uma reserva que diminui (PV, PF); atributos e Percepção são números que se rolam contra.
 
 Como funciona: os dados guardam as siglas do GURPS nos campos que a conta usa (`atributo: "DX"`, `base: "gdp"`, ids). Na geração (`tools/gerar-dados.mjs`, `TERMOS_TELA` e `LIMPEZA`) os textos que aparecem na tela (nome, resumo, descrição, exemplos, sigla...) trocam as siglas e perdem as referências ao livro ("ver pág. 283", "do GURPS"). No código, `termo('ST')` devolve a sigla da tela. Onde: `data/adamar-rpg/meta.json` → `termos`.
 

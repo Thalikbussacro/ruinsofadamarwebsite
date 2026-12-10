@@ -2982,7 +2982,7 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 .app-como[open] > summary h2 { margin-bottom: 0.5rem; }
 /* saldo no botão Ficha */
 .app-alterna button small { display: block; font-family: var(--f-corpo); font-size: 0.82rem; letter-spacing: 0; text-transform: none; color: var(--osso-claro); }
-.app-alterna button small.tem-erro { color: #e08a5e; font-weight: 700; }
+.app-alterna button small.tem-erro, .app-alterna button small .tem-erro { color: #e08a5e; font-weight: 700; }
 /* aviso curto ao pôr algo na ficha */
 .app-aviso { position: fixed; left: 50%; bottom: 4.6rem; z-index: 60; max-width: min(92vw, 26rem); padding: 0.5rem 0.9rem; font-size: 0.98rem; color: var(--osso-claro); text-align: center; background: #2a2017; border: 1px solid var(--ouro); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transform: translate(-50%, 0.6rem); transition: opacity 0.2s, transform 0.2s; }
 .app-aviso.visivel { opacity: 1; transform: translate(-50%, 0); }

@@ -359,8 +359,11 @@
     if (!box) return;
     box.textContent = '';
     var alt = document.getElementById('c-alterna-pontos');
-    alt.textContent = r.restante < 0 ? (-r.restante) + ' pontos a mais' : r.restante + (r.restante === 1 ? ' ponto livre' : ' pontos livres');
-    alt.className = r.restante < 0 ? 'tem-erro' : '';
+    // pontos e coroas na bolsa, cada um em vermelho quando passa do que tem
+    alt.textContent = '';
+    alt.appendChild(el('span', r.restante < 0 ? 'tem-erro' : null, r.restante < 0 ? (-r.restante) + ' pontos a mais' : r.restante + (r.restante === 1 ? ' ponto livre' : ' pontos livres')));
+    alt.appendChild(document.createTextNode(' · '));
+    alt.appendChild(el('span', r.dinheiro_restante < 0 ? 'tem-erro' : null, r.dinheiro_restante < 0 ? '−' + moeda(-r.dinheiro_restante) : moeda(r.dinheiro_restante)));
     var v = r.valores;
     var atr = el('button', 'fv-atributos');
     atr.type = 'button';
@@ -2017,9 +2020,9 @@
     infosEquip.forEach(function (f) { f(r); });
     var d = document.getElementById('c-dinheiro');
     var cb = r.combate;
-    d.textContent = 'Dinheiro inicial ' + moeda(r.recursos) + ' · gasto ' + moeda(r.gasto_equipamento) + ' · ' +
-      (r.dinheiro_restante >= 0 ? 'sobram ' + moeda(r.dinheiro_restante) : 'faltam ' + moeda(-r.dinheiro_restante)) +
-      ' · peso ' + num(cb.peso_total) + ' kg, carga ' + cb.carga.nome + ' (Base de Carga ' + num(r.base_carga) + ' kg)';
+    // o que importa é o que sobra na bolsa; o inicial e o gasto vêm entre parênteses
+    d.textContent = (r.dinheiro_restante >= 0 ? 'Na bolsa: ' + moeda(r.dinheiro_restante) : 'Faltam ' + moeda(-r.dinheiro_restante)) +
+      ' (gasto ' + num(r.gasto_equipamento) + ' de ' + num(r.recursos) + ' iniciais) · peso ' + num(cb.peso_total) + ' kg, carga ' + cb.carga.nome + ' (Base de Carga ' + num(r.base_carga) + ' kg)';
     d.className = r.dinheiro_restante < 0 ? 'tem-erro' : '';
     document.getElementById('c-equipamento-conta').textContent = ficha.equipamento.length + (ficha.equipamento.length === 1 ? ' item · ' : ' itens · ') + moeda(r.gasto_equipamento);
   });

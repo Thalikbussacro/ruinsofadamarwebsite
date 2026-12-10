@@ -79,6 +79,8 @@ Ninguém começa como rei ou barão. Onde: `regras.json` → `status.niveis`, li
 
 NT3 fixo. A desvantagem NT baixo saiu; o criador não deixa mudar o NT.
 
+Itens de NT4 sem pólvora que combinam com o fim da era medieval ficam liberados: Rapieira, Sabre, Cutelo, Terçado, Casaco de Couro de Búfalo e Telescópio. A Shuriken também (NT2, antes com o narrador). Algemas viraram Grilhões (NT3, 50 coroas, 1 kg) e o Kit de Disfarces voltou como NT3 (200 coroas, 4,5 kg). Tudo de pólvora continua fora, como diz o cânone (materialidade). Onde: `data/adamar-rpg/equipamento.json`.
+
 ### Qualidade dos itens
 
 Cinco níveis: Péssima, Baixa, Normal, Ótima, Excelente. Cada tipo de item tem o seu efeito e multiplicador de preço (`regras.json` → `qualidade_itens`):

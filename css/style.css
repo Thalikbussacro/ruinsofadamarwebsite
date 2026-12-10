@@ -3380,3 +3380,8 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 .carta-gerando { margin: 0; color: #a39780; font-style: italic; }
 .carta-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.9rem; }
 .carta-pe .btn { flex: 1 1 10rem; }
+
+/* problemas da etapa, no topo de cada etapa do criador */
+.etapa-problemas { margin: 0.5rem 0 0.4rem; padding: 0.5rem 0.75rem; background: rgba(134, 39, 31, 0.16); border-left: 3px solid #e08a5e; }
+.etapa-problemas li { font-size: 0.95rem; line-height: 1.4; }
+.etapa-problemas .tem-erro { color: #f0a37e; }

@@ -176,7 +176,17 @@
     b.appendChild(marca);
     b.addEventListener('click', function () { irPara(i); });
     navEtapas.appendChild(b);
-    botoesEtapa.push({ botao: b, marca: marca, id: s.getAttribute('data-id') });
+    // problemas da etapa no topo, logo abaixo do título e da linha de resumo (no celular o rodapé fica longe)
+    var problemasTopo = null;
+    var cab = s.querySelector('.app-cab');
+    if (cab && s.getAttribute('data-id') !== 'revisao') {
+      problemasTopo = el('ul', 'app-pendencias etapa-problemas');
+      problemasTopo.setAttribute('aria-live', 'polite');
+      var h1 = cab.querySelector('h1');
+      var depois = h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === 'P' ? h1.nextElementSibling : h1;
+      cab.insertBefore(problemasTopo, depois ? depois.nextSibling : cab.firstChild);
+    }
+    botoesEtapa.push({ botao: b, marca: marca, id: s.getAttribute('data-id'), problemas: problemasTopo });
   });
   var voltar = document.querySelector('[data-voltar]');
   var seguir = document.querySelector('[data-seguir]');
@@ -235,12 +245,18 @@
     var probs = daEtapa(r.problemas, id);
     var incs = mostrarIncompletos ? daEtapa(r.incompletos, id) : [];
     var n = probs.length, inc = incs.length;
+    botoesEtapa.forEach(function (be) {
+      if (!be.problemas) return;
+      var lista = daEtapa(r.problemas, be.id).concat(mostrarIncompletos ? daEtapa(r.incompletos, be.id) : []);
+      be.problemas.textContent = '';
+      lista.forEach(function (e) {
+        be.problemas.appendChild(el('li', e.tipo === 'erro' ? 'tem-erro' : 'tem-pendente', (e.tipo === 'erro' ? 'Problema: ' : 'Falta: ') + e.texto));
+      });
+    });
     var rod = document.getElementById('c-rodape-status');
-    // diz qual é o problema, não só quantos: o primeiro por extenso e a contagem do resto
-    var primeiro = (probs[0] || incs[0] || {}).texto || '';
-    var resto = n + inc - 1;
-    rod.textContent = id === 'revisao' || !primeiro ? '' :
-      (n ? 'Problema: ' : 'Falta: ') + primeiro + (resto > 0 ? ' (e mais ' + resto + ' nesta etapa)' : '');
+    // o texto de cada problema está no topo da etapa; o rodapé só conta e aponta para lá
+    rod.textContent = id === 'revisao' || !(n || inc) ? '' :
+      [n ? n + (n === 1 ? ' problema' : ' problemas') : '', inc ? inc + ' a preencher' : ''].filter(Boolean).join(' · ') + ' nesta etapa, descrito no topo';
     rod.className = 'app-rodape-status' + (n ? ' tem-erro' : inc ? ' tem-aviso' : '');
     raiz.classList.toggle('mostrar-incompletos', mostrarIncompletos);
   });

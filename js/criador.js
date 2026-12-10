@@ -176,7 +176,17 @@
     b.appendChild(marca);
     b.addEventListener('click', function () { irPara(i); });
     navEtapas.appendChild(b);
-    botoesEtapa.push({ botao: b, marca: marca, id: s.getAttribute('data-id') });
+    // problemas da etapa no topo, logo abaixo do título e da linha de resumo (no celular o rodapé fica longe)
+    var problemasTopo = null;
+    var cab = s.querySelector('.app-cab');
+    if (cab && s.getAttribute('data-id') !== 'revisao') {
+      problemasTopo = el('ul', 'app-pendencias etapa-problemas');
+      problemasTopo.setAttribute('aria-live', 'polite');
+      var h1 = cab.querySelector('h1');
+      var depois = h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === 'P' ? h1.nextElementSibling : h1;
+      cab.insertBefore(problemasTopo, depois ? depois.nextSibling : cab.firstChild);
+    }
+    botoesEtapa.push({ botao: b, marca: marca, id: s.getAttribute('data-id'), problemas: problemasTopo });
   });
   var voltar = document.querySelector('[data-voltar]');
   var seguir = document.querySelector('[data-seguir]');
@@ -232,10 +242,21 @@
       else { b.marca.textContent = ''; b.marca.className = 'app-etapa-marca'; b.marca.title = ''; }
     });
     var id = botoesEtapa[atual].id;
-    var n = daEtapa(r.problemas, id).length;
-    var inc = mostrarIncompletos ? daEtapa(r.incompletos, id).length : 0;
+    var probs = daEtapa(r.problemas, id);
+    var incs = mostrarIncompletos ? daEtapa(r.incompletos, id) : [];
+    var n = probs.length, inc = incs.length;
+    botoesEtapa.forEach(function (be) {
+      if (!be.problemas) return;
+      var lista = daEtapa(r.problemas, be.id).concat(mostrarIncompletos ? daEtapa(r.incompletos, be.id) : []);
+      be.problemas.textContent = '';
+      lista.forEach(function (e) {
+        be.problemas.appendChild(el('li', e.tipo === 'erro' ? 'tem-erro' : 'tem-pendente', (e.tipo === 'erro' ? 'Problema: ' : 'Falta: ') + e.texto));
+      });
+    });
     var rod = document.getElementById('c-rodape-status');
-    rod.textContent = id === 'revisao' ? '' : [n ? n + (n === 1 ? ' problema' : ' problemas') : '', inc ? inc + ' a preencher' : ''].filter(Boolean).join(' · ') + (n || inc ? ' nesta etapa' : '');
+    // o texto de cada problema está no topo da etapa; o rodapé só conta e aponta para lá
+    rod.textContent = id === 'revisao' || !(n || inc) ? '' :
+      [n ? n + (n === 1 ? ' problema' : ' problemas') : '', inc ? inc + ' a preencher' : ''].filter(Boolean).join(' · ') + ' nesta etapa, descrito no topo';
     rod.className = 'app-rodape-status' + (n ? ' tem-erro' : inc ? ' tem-aviso' : '');
     raiz.classList.toggle('mostrar-incompletos', mostrarIncompletos);
   });
@@ -338,8 +359,11 @@
     if (!box) return;
     box.textContent = '';
     var alt = document.getElementById('c-alterna-pontos');
-    alt.textContent = r.restante < 0 ? (-r.restante) + ' pontos a mais' : r.restante + (r.restante === 1 ? ' ponto livre' : ' pontos livres');
-    alt.className = r.restante < 0 ? 'tem-erro' : '';
+    // pontos e coroas na bolsa, cada um em vermelho quando passa do que tem
+    alt.textContent = '';
+    alt.appendChild(el('span', r.restante < 0 ? 'tem-erro' : null, r.restante < 0 ? (-r.restante) + ' pontos a mais' : r.restante + (r.restante === 1 ? ' ponto livre' : ' pontos livres')));
+    alt.appendChild(document.createTextNode(' · '));
+    alt.appendChild(el('span', r.dinheiro_restante < 0 ? 'tem-erro' : null, r.dinheiro_restante < 0 ? '−' + moeda(-r.dinheiro_restante) : moeda(r.dinheiro_restante)));
     var v = r.valores;
     var atr = el('button', 'fv-atributos');
     atr.type = 'button';
@@ -1996,9 +2020,9 @@
     infosEquip.forEach(function (f) { f(r); });
     var d = document.getElementById('c-dinheiro');
     var cb = r.combate;
-    d.textContent = 'Dinheiro inicial ' + moeda(r.recursos) + ' · gasto ' + moeda(r.gasto_equipamento) + ' · ' +
-      (r.dinheiro_restante >= 0 ? 'sobram ' + moeda(r.dinheiro_restante) : 'faltam ' + moeda(-r.dinheiro_restante)) +
-      ' · peso ' + num(cb.peso_total) + ' kg, carga ' + cb.carga.nome + ' (Base de Carga ' + num(r.base_carga) + ' kg)';
+    // o que importa é o que sobra na bolsa; o inicial e o gasto vêm entre parênteses
+    d.textContent = (r.dinheiro_restante >= 0 ? 'Na bolsa: ' + moeda(r.dinheiro_restante) : 'Faltam ' + moeda(-r.dinheiro_restante)) +
+      ' (gasto ' + num(r.gasto_equipamento) + ' de ' + num(r.recursos) + ' iniciais) · peso ' + num(cb.peso_total) + ' kg, carga ' + cb.carga.nome + ' (Base de Carga ' + num(r.base_carga) + ' kg)';
     d.className = r.dinheiro_restante < 0 ? 'tem-erro' : '';
     document.getElementById('c-equipamento-conta').textContent = ficha.equipamento.length + (ficha.equipamento.length === 1 ? ' item · ' : ' itens · ') + moeda(r.gasto_equipamento);
   });

@@ -150,6 +150,7 @@
         var info = el('div', 'npc-ataque-info');
         info.appendChild(el('strong', null, a.nome));
         var extra = [];
+        if (a.pericia) extra.push(a.pericia);
         if (a.distancia) extra.push('à distância');
         else if (a.alcance && a.alcance !== '1') extra.push('alcance ' + a.alcance);
         if (a.aparar && a.aparar !== 'Não' && !a.distancia) extra.push('Aparar ' + a.aparar);

@@ -172,9 +172,11 @@
       if (uso.tipo !== 'pericia') return null;
       var p = PERICIA[uso.id];
       if (!p) return null;
-      if (nhTreinado[uso.id] != null) return { nh: nhTreinado[uso.id] + (uso.mod || 0), como: p.nome, treinada: true };
+      // o rótulo leva o modificador do uso: o chute é "Briga −2"
+      var mod = uso.mod ? ' ' + (uso.mod > 0 ? '+' + uso.mod : '−' + (-uso.mod)) : '';
+      if (nhTreinado[uso.id] != null) return { nh: nhTreinado[uso.id] + (uso.mod || 0), como: p.nome + mod, treinada: true };
       var st = nhSemTreino(p, valores, nhTreinado);
-      return st == null ? null : { nh: st + (uso.mod || 0), como: p.nome + ' sem treino' };
+      return st == null ? null : { nh: st + (uso.mod || 0), como: p.nome + mod + ' sem treino' };
     }
 
     // ---------- equipamento: onde está (equipado, levado, guardado ou dentro de outro), quanto sobrou e qualidade ----------
@@ -794,7 +796,7 @@
         L.push('*Combate:* dano básico ' + ((G.termos || {}).GdP || 'GdP') + ' ' + (cb.dano_basico ? cb.dano_basico.gdp : '—') + ', GeB ' + (cb.dano_basico ? cb.dano_basico.geb : '—') +
           ' · Esquiva ' + cb.defesas.esquiva + (cb.defesas.aparar != null ? ' · Aparar ' + cb.defesas.aparar : '') +
           (cb.defesas.bloqueio != null ? ' · Bloqueio ' + cb.defesas.bloqueio : '') + ' · carga ' + cb.carga.nome + ' (' + num(cb.peso_total) + ' kg, deslocamento ' + cb.carga.deslocamento + ')');
-        cb.armas.forEach(function (a) { L.push('- ' + a.nome + ': ' + a.dano + ', NH ' + (a.nh == null ? '—' : a.nh) + (a.aparar != null ? ', aparar ' + a.aparar : '') + ', alcance ' + a.alcance); });
+        cb.armas.forEach(function (a) { L.push('- ' + a.nome + ': ' + a.dano + ', NH ' + (a.nh == null ? '—' : a.nh) + (a.pericia ? ' (' + a.pericia + ')' : '') + (a.aparar != null ? ', aparar ' + a.aparar : '') + ', alcance ' + a.alcance); });
         var locais = Object.keys(cb.protecao);
         if (locais.length) L.push(((G.termos || {}).RD || 'RD') + ': ' + locais.map(function (l) { return l + ' ' + cb.protecao[l].rd + (cb.protecao[l].so_frente ? ' (só frente)' : ''); }).join(', '));
       }

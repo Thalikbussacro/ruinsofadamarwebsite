@@ -13,7 +13,7 @@
     var porNome = {}, ordem = [];
     armas.forEach(function (a) {
       var chave = a.nome + '|' + a.nh;
-      if (!porNome[chave]) { porNome[chave] = { nome: a.nome, nh: a.nh, danos: [], aparar: a.aparar, alcance: a.alcance, distancia: a.distancia, natural: a.natural }; ordem.push(chave); }
+      if (!porNome[chave]) { porNome[chave] = { nome: a.nome, nh: a.nh, pericia: a.pericia, danos: [], aparar: a.aparar, alcance: a.alcance, distancia: a.distancia, natural: a.natural }; ordem.push(chave); }
       if (porNome[chave].danos.indexOf(a.dano) === -1) porNome[chave].danos.push(a.dano);
     });
     return ordem.map(function (k) { var a = porNome[k]; a.dano = a.danos.join(' ou '); return a; });
@@ -101,7 +101,8 @@
         esquiva: cb.defesas.esquiva, aparar: cb.defesas.aparar, bloqueio: cb.defesas.bloqueio,
         rd: np,
         ataques: semDesarmado(armas).map(function (a) {
-          return { nome: a.nome, nh: a.nh, dano: a.dano, nota: a.distancia ? 'à distância' : (a.alcance && a.alcance !== '1' && a.alcance !== 'C' ? 'alcance ' + a.alcance : '') };
+          var onde = a.distancia ? 'à distância' : (a.alcance && a.alcance !== '1' && a.alcance !== 'C' ? 'alcance ' + a.alcance : '');
+          return { nome: a.nome, nh: a.nh, dano: a.dano, nota: [a.pericia, onde].filter(Boolean).join(' · ') };
         }),
         pericias: pericias.map(function (p) { return p.nome + ' ' + p.nh; }).join(', '),
         tracos: vantagens.concat(desvantagens).map(function (t) { return t.nome; }).join(', '),

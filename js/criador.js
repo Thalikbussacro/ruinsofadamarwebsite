@@ -2089,7 +2089,7 @@
         var ic = window.iconeSvg && window.iconeSvg(a.item.icone, 'icone-item');
         if (ic) n.appendChild(ic);
         n.appendChild(document.createTextNode(a.nome));
-        n.title = a.pericia;
+        if (a.pericia) n.appendChild(el('span', 'arma-pericia', a.pericia));
         tr.appendChild(n);
         [a.dano, a.nh == null ? '—' : a.nh, a.aparar == null ? '—' : a.aparar, a.alcance].forEach(function (x) { tr.appendChild(el('td', null, String(x))); });
         t.appendChild(tr);

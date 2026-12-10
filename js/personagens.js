@@ -323,6 +323,7 @@
         var ic = window.iconeSvg && window.iconeSvg(a.item.icone, 'icone-item');
         if (ic) n.appendChild(ic);
         n.appendChild(document.createTextNode(a.nome));
+        if (compacto && a.pericia) n.appendChild(el('span', 'arma-pericia', a.pericia));
         tr.appendChild(n);
         var vals = [a.dano, a.nh == null ? '—' : a.nh, a.aparar == null ? '—' : a.aparar];
         if (!compacto) vals.push(a.alcance, a.st || '—', a.pericia);
@@ -2259,6 +2260,7 @@
             var dano = el('span', null, a.dano);
             rolavel(dano, 'dano', a.nome, a.dano, ['dano']);
             var nomeArma = nomeComIcone(x.item, a.nome);
+            if (a.pericia) nomeArma.appendChild(el('span', 'arma-pericia', a.pericia));
             if (a.sacar) nomeArma.appendChild(el('span', 'fx-sacar', ({ Cinto: 'no cinto', Costas: 'nas costas' }[a.sacar] || a.sacar) + ': saque antes (Preparar)'));
             linhasArma.push([nomeArma, nh, dano, a.alcance || '—', k === 0 ? seletorLocal(x) : '']);
           });
@@ -2390,6 +2392,7 @@
           if (ic) cab.appendChild(ic);
           cab.appendChild(el('span', null, a.nome.split(' — ')[0]));
           c0.appendChild(cab);
+          if (a.pericia) c0.appendChild(el('span', 'arma-pericia jg-arma-pericia', a.pericia));
           if (a.sacar) c0.appendChild(el('span', 'fx-sacar', ({ Cinto: 'no cinto', Costas: 'nas costas' }[a.sacar] || a.sacar) + ': saque antes'));
           var acoes = el('div', 'jg-arma-acoes');
           var melhorNh = grupo.modos.reduce(function (m, x) { return x.nh != null && (m == null || x.nh > m.nh) ? x : m; }, null);

@@ -3393,3 +3393,7 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 .etapa-problemas.so-avisos { background: rgba(168, 136, 74, 0.12); border-left-color: var(--ouro); }
 /* número de pendências na aba só aparece depois de tentar salvar ou abrir a revisão: aí já impede salvar */
 .app-etapa-marca.tem-pendente { color: #1b0d0a; background: #e08a5e; font-weight: 700; border: 0; }
+
+/* a perícia que cada ataque usa, embaixo do nome (cofre, Jogando, revisão do criador) */
+.arma-pericia { display: block; font-size: 0.82rem; font-weight: 400; color: var(--osso-fosco); }
+.jg-arma-pericia { margin: -0.1rem 0 0.25rem; }

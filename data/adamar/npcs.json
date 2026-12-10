@@ -1,0 +1,4143 @@
+{
+ "descricao": "NPCs genéricos do Adamar RPG em formato de ficha: atributos, perícias por pontos, traços e equipamento. As contas (NH, dano, NP, defesas) são feitas pelo motor da ficha. Gerado por tools/gerar-npcs.py.",
+ "grupos": {
+  "animais": "Animais",
+  "monstros": "Monstros",
+  "gente": "Gente comum",
+  "guardas": "Guardas e soldados",
+  "guerreiros": "Guerreiros",
+  "arqueiros": "Arqueiros",
+  "bandidos": "Bandidos"
+ },
+ "ameacas": {
+  "baixa": "Ameaça baixa",
+  "media": "Ameaça média",
+  "alta": "Ameaça alta",
+  "muito alta": "Ameaça muito alta"
+ },
+ "itens": [
+  {
+   "id": "cao-de-guarda",
+   "nome": "Cão de guarda",
+   "grupo": "animais",
+   "resumo": "Cão grande treinado para vigiar quintais, portões e rebanhos.",
+   "ameaca": "baixa",
+   "bolsa": 0,
+   "tatica": "Late antes de atacar. Morde a perna ou o braço armado e segura; obedece ao dono e larga ao comando.",
+   "notas": "Fareja quem se esconde (Rastreamento 15). Foge se o dono cair e ele estiver ferido.",
+   "ficha": {
+    "atributos": {
+     "st": 10,
+     "dx": 12,
+     "iq": 4,
+     "ht": 12
+    },
+    "ajustes": {
+     "per": 8,
+     "vontade": 6,
+     "velocidade": 0.25,
+     "deslocamento": 3
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "observacao",
+      "pontos": 8
+     },
+     {
+      "id": "rastreamento",
+      "pontos": 12
+     }
+    ],
+    "tracos": [
+     {
+      "id": "sentidos-agucados",
+      "escolha": {
+       "nivel": 1
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": 0,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "cao-de-caca",
+   "nome": "Cão de caça",
+   "grupo": "animais",
+   "resumo": "Cão magro e rápido, usado em matilhas para cercar caça grande.",
+   "ameaca": "baixa",
+   "bolsa": 0,
+   "tatica": "Corre em matilha de 3 a 6, cerca e morde por trás enquanto outro distrai.",
+   "notas": "Excelente para seguir pista: o caçador usa o NH do cão para achar rastro.",
+   "ficha": {
+    "atributos": {
+     "st": 8,
+     "dx": 12,
+     "iq": 4,
+     "ht": 12
+    },
+    "ajustes": {
+     "per": 8,
+     "vontade": 5,
+     "velocidade": 0.5,
+     "deslocamento": 4
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 1
+     },
+     {
+      "id": "rastreamento",
+      "pontos": 16
+     },
+     {
+      "id": "observacao",
+      "pontos": 4
+     }
+    ],
+    "tracos": [
+     {
+      "id": "sentidos-agucados",
+      "escolha": {
+       "nivel": 2
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": -1,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "lobo",
+   "nome": "Lobo",
+   "grupo": "animais",
+   "resumo": "Predador de matilha das florestas de Roestia; caça no inverno perto das vilas.",
+   "ameaca": "media",
+   "bolsa": 0,
+   "tatica": "Matilha de 4 a 8. Testam a presa, atacam os mais fracos e as pernas; quem cai é cercado.",
+   "notas": "A matilha recua quando o líder é ferido ou quando metade cai. Fogo assusta (teste de Vontade 10).",
+   "ficha": {
+    "atributos": {
+     "st": 10,
+     "dx": 12,
+     "iq": 4,
+     "ht": 12
+    },
+    "ajustes": {
+     "per": 8,
+     "vontade": 6,
+     "velocidade": 0.5,
+     "deslocamento": 3
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 4
+     },
+     {
+      "id": "rastreamento",
+      "pontos": 12
+     },
+     {
+      "id": "furtividade",
+      "pontos": 4
+     },
+     {
+      "id": "observacao",
+      "pontos": 8
+     }
+    ],
+    "tracos": [
+     {
+      "id": "sentidos-agucados",
+      "escolha": {
+       "nivel": 1
+      }
+     },
+     {
+      "id": "visao-noturna",
+      "escolha": {
+       "nivel": 1
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": 0,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "lobo-alfa",
+   "nome": "Lobo alfa",
+   "grupo": "animais",
+   "resumo": "O líder da matilha: maior, mais velho, cheio de cicatrizes.",
+   "ameaca": "alta",
+   "bolsa": 0,
+   "tatica": "Fica atrás no começo e entra quando alguém se separa do grupo. Morde o pescoço de quem está no chão.",
+   "notas": "Se ele cair ou fugir, o resto da matilha foge também.",
+   "ficha": {
+    "atributos": {
+     "st": 13,
+     "dx": 13,
+     "iq": 5,
+     "ht": 13
+    },
+    "ajustes": {
+     "per": 8,
+     "vontade": 7,
+     "velocidade": 0.5,
+     "deslocamento": 3,
+     "pv": 2
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 4
+     },
+     {
+      "id": "rastreamento",
+      "pontos": 12
+     },
+     {
+      "id": "furtividade",
+      "pontos": 4
+     },
+     {
+      "id": "observacao",
+      "pontos": 8
+     }
+    ],
+    "tracos": [
+     {
+      "id": "sentidos-agucados",
+      "escolha": {
+       "nivel": 1
+      }
+     },
+     {
+      "id": "visao-noturna",
+      "escolha": {
+       "nivel": 1
+      }
+     },
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 2
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": 1,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "javali",
+   "nome": "Javali",
+   "grupo": "animais",
+   "resumo": "Porco selvagem de presas afiadas; teimoso e muito perigoso quando ferido.",
+   "ameaca": "media",
+   "bolsa": 0,
+   "tatica": "Investe em linha reta e rasga a coxa. Ferido, não foge: luta até cair.",
+   "notas": "O couro grosso dá NP 1 em todo o corpo (já descontar no dano). Rende muita carne.",
+   "ficha": {
+    "atributos": {
+     "st": 14,
+     "dx": 10,
+     "iq": 4,
+     "ht": 13
+    },
+    "ajustes": {
+     "per": 8,
+     "vontade": 8,
+     "pv": 4,
+     "deslocamento": 2
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 4
+     },
+     {
+      "id": "observacao",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 2
+      }
+     },
+     {
+      "id": "hipoalgia-alto-limiar-de-dor",
+      "escolha": {}
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Presas",
+      "dano": {
+       "base": "gdp",
+       "mod": 1,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "urso",
+   "nome": "Urso pardo",
+   "grupo": "animais",
+   "resumo": "Urso grande das matas e montanhas; evita gente, mas defende filhotes e comida.",
+   "ameaca": "alta",
+   "bolsa": 0,
+   "tatica": "Fica de pé para assustar, depois avança com patadas. Agarra e morde quem está perto.",
+   "notas": "Couro e gordura dão NP 2 em todo o corpo. Foge se perder metade dos PV longe dos filhotes.",
+   "ficha": {
+    "atributos": {
+     "st": 20,
+     "dx": 11,
+     "iq": 5,
+     "ht": 13
+    },
+    "ajustes": {
+     "per": 7,
+     "vontade": 8,
+     "pv": 4,
+     "velocidade": -0.25,
+     "deslocamento": 1
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 4
+     },
+     {
+      "id": "observacao",
+      "pontos": 2
+     },
+     {
+      "id": "natacao",
+      "pontos": 1
+     }
+    ],
+    "tracos": [
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 3
+      }
+     },
+     {
+      "id": "hipoalgia-alto-limiar-de-dor",
+      "escolha": {}
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": 0,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     },
+     {
+      "nome": "Patada",
+      "dano": {
+       "base": "geb",
+       "mod": 0,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "auroque",
+   "nome": "Auroque",
+   "grupo": "animais",
+   "resumo": "Boi selvagem enorme, de chifres longos, que vive em manadas nas planícies.",
+   "ameaca": "alta",
+   "bolsa": 0,
+   "tatica": "Investe em quem se aproxima da manada. Derruba e pisoteia.",
+   "notas": "NP 1 de couro. Uma manada assustada em estouro é um perigo maior que um auroque só.",
+   "ficha": {
+    "atributos": {
+     "st": 24,
+     "dx": 9,
+     "iq": 4,
+     "ht": 13
+    },
+    "ajustes": {
+     "per": 8,
+     "vontade": 6,
+     "pv": 6,
+     "deslocamento": 2
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 4
+     }
+    ],
+    "tracos": [
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 2
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Chifrada",
+      "dano": {
+       "base": "gdp",
+       "mod": 2,
+       "tipo": "perfuracao"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     },
+     {
+      "nome": "Pisoteio",
+      "dano": {
+       "base": "gdp",
+       "mod": 0,
+       "tipo": "contusao"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "alce",
+   "nome": "Alce",
+   "grupo": "animais",
+   "resumo": "Cervo gigante dos pântanos e florestas frias; arredio, mas brutal no cio.",
+   "ameaca": "media",
+   "bolsa": 0,
+   "tatica": "Abaixa a galhada e investe; dá coices com as patas da frente em quem está caído.",
+   "notas": "Normalmente foge. Só luta encurralado ou na época do cio.",
+   "ficha": {
+    "atributos": {
+     "st": 18,
+     "dx": 10,
+     "iq": 4,
+     "ht": 12
+    },
+    "ajustes": {
+     "per": 8,
+     "vontade": 5,
+     "pv": 2,
+     "deslocamento": 3
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 2
+     }
+    ],
+    "tracos": [],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Galhada",
+      "dano": {
+       "base": "gdp",
+       "mod": 0,
+       "tipo": "contusao"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     },
+     {
+      "nome": "Coice",
+      "dano": {
+       "base": "gdp",
+       "mod": 1,
+       "tipo": "contusao"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "felino-montes",
+   "nome": "Felino montês",
+   "grupo": "animais",
+   "resumo": "Grande gato pardo das montanhas, que caça de emboscada.",
+   "ameaca": "media",
+   "bolsa": 0,
+   "tatica": "Salta de uma pedra ou galho sobre a presa (Surpresa) e morde a nuca. Se a primeira investida falha, recua.",
+   "notas": "Caça sozinho. Prefere ovelhas e cabras, mas ataca viajante isolado no inverno.",
+   "ficha": {
+    "atributos": {
+     "st": 12,
+     "dx": 14,
+     "iq": 4,
+     "ht": 12
+    },
+    "ajustes": {
+     "per": 8,
+     "vontade": 6,
+     "velocidade": 0.5,
+     "deslocamento": 2
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "furtividade",
+      "pontos": 8
+     },
+     {
+      "id": "salto",
+      "pontos": 2
+     },
+     {
+      "id": "escalada",
+      "pontos": 4
+     },
+     {
+      "id": "observacao",
+      "pontos": 8
+     }
+    ],
+    "tracos": [
+     {
+      "id": "sentidos-agucados",
+      "escolha": {
+       "nivel": 1
+      }
+     },
+     {
+      "id": "visao-noturna",
+      "escolha": {
+       "nivel": 3
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": 0,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     },
+     {
+      "nome": "Garras",
+      "dano": {
+       "base": "geb",
+       "mod": -1,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "vibora",
+   "nome": "Víbora",
+   "grupo": "animais",
+   "resumo": "Cobra venenosa das pedras quentes e do capim alto.",
+   "ameaca": "baixa",
+   "bolsa": 0,
+   "tatica": "Só pica quando pisada ou encurralada.",
+   "notas": "Veneno: se a picada furar a pele, teste de VIT; falha tira 1d PV e deixa o membro inchado por um dia. Rola o dano pelo veneno, não pela força.",
+   "ficha": {
+    "atributos": {
+     "st": 3,
+     "dx": 13,
+     "iq": 3,
+     "ht": 11
+    },
+    "ajustes": {
+     "per": 9,
+     "vontade": 7,
+     "pv": 0,
+     "velocidade": -1,
+     "deslocamento": -2
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "furtividade",
+      "pontos": 8
+     }
+    ],
+    "tracos": [],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Picada",
+      "dano": {
+       "base": "gdp",
+       "mod": -2,
+       "tipo": "perfuracao"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "falcao",
+   "nome": "Falcão",
+   "grupo": "animais",
+   "resumo": "Ave de rapina usada na caça pelos nobres; selvagem, defende o ninho.",
+   "ameaca": "baixa",
+   "bolsa": 0,
+   "tatica": "Mergulha no rosto e nos olhos e sobe de novo. Atacar ave em voo tem −4 por tamanho e velocidade.",
+   "notas": "Voando, o deslocamento é 3× o mostrado. Treinado (Falcoaria), traz caça pequena.",
+   "ficha": {
+    "atributos": {
+     "st": 4,
+     "dx": 14,
+     "iq": 4,
+     "ht": 11
+    },
+    "ajustes": {
+     "per": 10,
+     "vontade": 6,
+     "pv": 0,
+     "velocidade": 1,
+     "deslocamento": 6
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 1
+     },
+     {
+      "id": "observacao",
+      "pontos": 8
+     }
+    ],
+    "tracos": [
+     {
+      "id": "sentidos-agucados",
+      "escolha": {
+       "nivel": 3
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Garras",
+      "dano": {
+       "base": "geb",
+       "mod": -1,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "cavalo-de-guerra",
+   "nome": "Cavalo de guerra",
+   "grupo": "animais",
+   "resumo": "Cavalo pesado treinado para não fugir do combate.",
+   "ameaca": "media",
+   "bolsa": 0,
+   "tatica": "Escoiceia e morde ao comando do cavaleiro (Cavalgar). Sem cavaleiro, só se defende.",
+   "notas": "Leva um cavaleiro de armadura sem cair de carga. Vale de 1.500 a 3.000 coroas.",
+   "ficha": {
+    "atributos": {
+     "st": 24,
+     "dx": 9,
+     "iq": 4,
+     "ht": 12
+    },
+    "ajustes": {
+     "per": 6,
+     "vontade": 7,
+     "pv": 0,
+     "velocidade": 0.75,
+     "deslocamento": 3
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 4
+     }
+    ],
+    "tracos": [
+     {
+      "id": "destemor",
+      "escolha": {
+       "nivel": 2
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Coice",
+      "dano": {
+       "base": "gdp",
+       "mod": 1,
+       "tipo": "contusao"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     },
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": -1,
+       "tipo": "contusao"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "lobo-descomunal",
+   "nome": "Lobo descomunal",
+   "grupo": "monstros",
+   "resumo": "Lobo do tamanho de um pônei, filho de matilhas que vivem perto de masmorras.",
+   "ameaca": "alta",
+   "bolsa": 0,
+   "tatica": "Derruba com o peso (teste de FOR ou DES de quem é mordido para não cair) e morde quem está no chão.",
+   "notas": "Pelagem grossa: NP 1. Onde aparece um, a mana da região está alta.",
+   "ficha": {
+    "atributos": {
+     "st": 17,
+     "dx": 13,
+     "iq": 5,
+     "ht": 13
+    },
+    "ajustes": {
+     "per": 8,
+     "vontade": 7,
+     "pv": 3,
+     "velocidade": 0.5,
+     "deslocamento": 3
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 4
+     },
+     {
+      "id": "rastreamento",
+      "pontos": 12
+     },
+     {
+      "id": "furtividade",
+      "pontos": 4
+     },
+     {
+      "id": "observacao",
+      "pontos": 8
+     }
+    ],
+    "tracos": [
+     {
+      "id": "sentidos-agucados",
+      "escolha": {
+       "nivel": 1
+      }
+     },
+     {
+      "id": "visao-noturna",
+      "escolha": {
+       "nivel": 3
+      }
+     },
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 2
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": 1,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "aranha-gigante",
+   "nome": "Aranha gigante",
+   "grupo": "monstros",
+   "resumo": "Aranha do tamanho de um cão grande que tece teias entre árvores e em grutas.",
+   "ameaca": "media",
+   "bolsa": 0,
+   "tatica": "Espera na teia. Quem toca a teia fica preso (FOR 14 ou um turno cortando). Pica e recua para o alto.",
+   "notas": "Veneno: VIT−2; falha deixa paralisado por 1d minutos. Carapaça NP 2 no tronco.",
+   "ficha": {
+    "atributos": {
+     "st": 12,
+     "dx": 13,
+     "iq": 3,
+     "ht": 12
+    },
+    "ajustes": {
+     "per": 9,
+     "vontade": 8,
+     "pv": 0,
+     "deslocamento": 2
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "furtividade",
+      "pontos": 8
+     },
+     {
+      "id": "escalada",
+      "pontos": 16
+     }
+    ],
+    "tracos": [
+     {
+      "id": "visao-noturna",
+      "escolha": {
+       "nivel": 3
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Picada",
+      "dano": {
+       "base": "gdp",
+       "mod": -1,
+       "tipo": "perfuracao"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "rato-gigante",
+   "nome": "Rato gigante",
+   "grupo": "monstros",
+   "resumo": "Rato do tamanho de um gato, que vive em bandos nos esgotos e nos porões de masmorras.",
+   "ameaca": "baixa",
+   "bolsa": 0,
+   "tatica": "Bando de 6 a 12. Cercam e mordem as pernas; somem quando metade morre.",
+   "notas": "Mordida infecciona: quem perder 3 PV ou mais por mordidas faz VIT no dia seguinte; falha é febre por 1d dias (−2 em tudo).",
+   "ficha": {
+    "atributos": {
+     "st": 5,
+     "dx": 12,
+     "iq": 3,
+     "ht": 12
+    },
+    "ajustes": {
+     "per": 9,
+     "vontade": 6,
+     "pv": 1,
+     "deslocamento": 1
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "furtividade",
+      "pontos": 8
+     },
+     {
+      "id": "natacao",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "visao-noturna",
+      "escolha": {
+       "nivel": 2
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": 0,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "carnical",
+   "nome": "Carniçal",
+   "grupo": "monstros",
+   "resumo": "Gente que comeu carne de morto em lugar de mana alta e virou outra coisa: magra, cinzenta, faminta.",
+   "ameaca": "media",
+   "bolsa": 0,
+   "tatica": "Caça em bando de 2 a 5, de noite, em cemitérios e campos de batalha. Arrasta quem cai para longe.",
+   "notas": "Paralisia: quem for ferido pelas garras faz VIT; falha perde o próximo turno. Fogo causa ×1,5 de dano. Foge da luz forte.",
+   "ficha": {
+    "atributos": {
+     "st": 12,
+     "dx": 12,
+     "iq": 7,
+     "ht": 12
+    },
+    "ajustes": {
+     "per": 5,
+     "vontade": 3
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 4
+     },
+     {
+      "id": "furtividade",
+      "pontos": 8
+     },
+     {
+      "id": "escalada",
+      "pontos": 4
+     }
+    ],
+    "tracos": [
+     {
+      "id": "visao-noturna",
+      "escolha": {
+       "nivel": 3
+      }
+     },
+     {
+      "id": "hipoalgia-alto-limiar-de-dor",
+      "escolha": {}
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": 0,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     },
+     {
+      "nome": "Garras",
+      "dano": {
+       "base": "geb",
+       "mod": -1,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "morto-andante",
+   "nome": "Morto andante",
+   "grupo": "monstros",
+   "resumo": "Cadáver erguido pela mana de uma masmorra ou por um ritual. Lento, incansável.",
+   "ameaca": "media",
+   "bolsa": 0,
+   "tatica": "Avança em linha reta para o vivo mais próximo. Agarra e morde. Não defende (sem Esquiva útil: Esquiva−3).",
+   "notas": "Não sente choque nem dor. Só para com PV a −1×PV ou com a cabeça destruída. Contusão no crânio causa ×2.",
+   "ficha": {
+    "atributos": {
+     "st": 13,
+     "dx": 9,
+     "iq": 4,
+     "ht": 12
+    },
+    "ajustes": {
+     "per": 4,
+     "vontade": 8,
+     "pv": 4,
+     "velocidade": -0.5
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 4
+     }
+    ],
+    "tracos": [
+     {
+      "id": "hipoalgia-alto-limiar-de-dor",
+      "escolha": {}
+     },
+     {
+      "id": "destemor",
+      "escolha": {
+       "nivel": 5
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": 0,
+       "tipo": "contusao"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     },
+     {
+      "nome": "Agarrão",
+      "dano": {
+       "base": "geb",
+       "mod": -2,
+       "tipo": "contusao"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "hospedeiro-wendigo",
+   "nome": "Hospedeiro do Wendigo",
+   "grupo": "monstros",
+   "resumo": "Mortal que aceitou a força do Wendigo: feroz, forte, sempre com fome.",
+   "ameaca": "alta",
+   "bolsa": 8,
+   "tatica": "Ataca de surpresa em noite fria. Prefere morder e arrancar; carrega o corpo para comer depois.",
+   "notas": "Vem com 1d−2 cultistas comuns (use Bandido de estrada). Frio não o afeta. Quem for mordido e sobreviver ouve sussurros por uma semana (teste de Vontade por noite para dormir).",
+   "ficha": {
+    "atributos": {
+     "st": 15,
+     "dx": 12,
+     "iq": 9,
+     "ht": 13
+    },
+    "ajustes": {
+     "per": 3,
+     "vontade": 2,
+     "pv": 3
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 8
+     },
+     {
+      "id": "maca-machado",
+      "pontos": 8
+     },
+     {
+      "id": "rastreamento",
+      "pontos": 4
+     },
+     {
+      "id": "furtividade",
+      "pontos": 4
+     },
+     {
+      "id": "sobrevivencia",
+      "pontos": 8,
+      "especializacao": "Florestas"
+     }
+    ],
+    "tracos": [
+     {
+      "id": "visao-noturna",
+      "escolha": {
+       "nivel": 2
+      }
+     },
+     {
+      "id": "hipoalgia-alto-limiar-de-dor",
+      "escolha": {}
+     },
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 2
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "machado",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "tunica-de-pele",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": 0,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "cria-de-masmorra",
+   "nome": "Cria de masmorra",
+   "grupo": "monstros",
+   "resumo": "Coisa sem forma fixa que nasce da mana das masmorras: pele de pedra, muitos olhos, muitas bocas.",
+   "ameaca": "alta",
+   "bolsa": 0,
+   "tatica": "Fica no salão onde nasceu e ataca tudo o que entra. Não persegue para fora da masmorra.",
+   "notas": "Pele de pedra: NP 3 em todo o corpo. Ao morrer, deixa um cristal de mana (vale 100 a 300 coroas, ou serve de combustível para magia).",
+   "ficha": {
+    "atributos": {
+     "st": 16,
+     "dx": 11,
+     "iq": 4,
+     "ht": 14
+    },
+    "ajustes": {
+     "per": 8,
+     "vontade": 8,
+     "pv": 6,
+     "velocidade": -0.25
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 4
+     }
+    ],
+    "tracos": [
+     {
+      "id": "visao-noturna",
+      "escolha": {
+       "nivel": 5
+      }
+     },
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 3
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": 1,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     },
+     {
+      "nome": "Tentáculo",
+      "dano": {
+       "base": "geb",
+       "mod": 1,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "ogro",
+   "nome": "Ogro",
+   "grupo": "monstros",
+   "resumo": "Gigante de três metros, burro e guloso, que vive em grutas e cobra pedágio em pontes e passagens.",
+   "ameaca": "muito alta",
+   "bolsa": 60,
+   "tatica": "Balança o malho em quem está mais perto. Alcance 2 por causa do tamanho. Pode ser enganado (Lábia) com comida ou ouro.",
+   "notas": "Tamanho +1: quem o ataca ganha +1 para acertar. Couro grosso NP 1. Guarda o que tomou dos viajantes na gruta.",
+   "ficha": {
+    "atributos": {
+     "st": 22,
+     "dx": 10,
+     "iq": 7,
+     "ht": 14
+    },
+    "ajustes": {
+     "per": 2,
+     "vontade": 4,
+     "pv": 4,
+     "deslocamento": 2
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 8
+     },
+     {
+      "id": "maca-machado-de-duas-maos",
+      "pontos": 12
+     },
+     {
+      "id": "intimidacao",
+      "pontos": 8
+     }
+    ],
+    "tracos": [
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 3
+      }
+     },
+     {
+      "id": "hipoalgia-alto-limiar-de-dor",
+      "escolha": {}
+     },
+     {
+      "id": "ingenuo",
+      "escolha": {}
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "malho",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "tunica-de-pele",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "serpente-gigante",
+   "nome": "Serpente gigante",
+   "grupo": "monstros",
+   "resumo": "Cobra de oito metros dos pântanos quentes, que esmaga a presa.",
+   "ameaca": "alta",
+   "bolsa": 0,
+   "tatica": "Morde para agarrar; depois enrola e aperta (Constrição a cada turno, sem rolar para acertar enquanto segura).",
+   "notas": "Para escapar: disputa de FOR contra 20, ou Fuga. Escamas NP 2.",
+   "ficha": {
+    "atributos": {
+     "st": 20,
+     "dx": 12,
+     "iq": 3,
+     "ht": 13
+    },
+    "ajustes": {
+     "per": 9,
+     "vontade": 8,
+     "pv": 4
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 4
+     },
+     {
+      "id": "furtividade",
+      "pontos": 8
+     },
+     {
+      "id": "natacao",
+      "pontos": 4
+     }
+    ],
+    "tracos": [
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 2
+      }
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Mordida",
+      "dano": {
+       "base": "gdp",
+       "mod": 0,
+       "tipo": "perfuracao"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     },
+     {
+      "nome": "Constrição",
+      "dano": {
+       "base": "geb",
+       "mod": 0,
+       "tipo": "contusao"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 0
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "javali-corrompido",
+   "nome": "Javali corrompido",
+   "grupo": "monstros",
+   "resumo": "Javali deformado pela mana de uma masmorra: maior, com presas tortas e olhos vermelhos.",
+   "ameaca": "alta",
+   "bolsa": 0,
+   "tatica": "Investe sem medo, mesmo contra grupos armados. Nunca foge.",
+   "notas": "Couro NP 2. A carne é ruim: quem come faz VIT ou passa mal por um dia.",
+   "ficha": {
+    "atributos": {
+     "st": 18,
+     "dx": 11,
+     "iq": 4,
+     "ht": 14
+    },
+    "ajustes": {
+     "per": 8,
+     "vontade": 9,
+     "pv": 4,
+     "deslocamento": 2
+    },
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 4
+     }
+    ],
+    "tracos": [
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 3
+      }
+     },
+     {
+      "id": "hipoalgia-alto-limiar-de-dor",
+      "escolha": {}
+     }
+    ],
+    "equipamento": [],
+    "ataques_naturais": [
+     {
+      "nome": "Presas",
+      "dano": {
+       "base": "gdp",
+       "mod": 2,
+       "tipo": "corte"
+      },
+      "alcance": {
+       "min": 0,
+       "max": 1
+      }
+     }
+    ],
+    "sem_desarmado": true
+   }
+  },
+  {
+   "id": "campones",
+   "nome": "Camponês",
+   "grupo": "gente",
+   "resumo": "Gente da roça: planta, cuida dos bichos, conhece cada palmo da terra.",
+   "ameaca": "baixa",
+   "bolsa": 4,
+   "tatica": "Não luta. Foge, se esconde ou pede ajuda.",
+   "notas": "Sabe dos boatos da vila, das trilhas e de quem anda roubando galinha.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 10,
+     "iq": 10,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "cultivo",
+      "pontos": 8
+     },
+     {
+      "id": "adestramento-de-animais",
+      "pontos": 2
+     },
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "faca",
+      "pontos": 1
+     },
+     {
+      "id": "conhecimento-do-terreno",
+      "pontos": 4,
+      "especializacao": "Região de origem"
+     },
+     {
+      "id": "carroceiro",
+      "pontos": 2,
+      "especializacao": "Equinos"
+     }
+    ],
+    "tracos": [],
+    "equipamento": [
+     {
+      "id": "faca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "sapatos",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "tunica-armadura",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "racao-de-viagem",
+      "quantidade": 2,
+      "local": "levado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "miliciano",
+   "nome": "Miliciano da vila",
+   "grupo": "gente",
+   "resumo": "Camponês armado com o que tinha em casa para defender a vila.",
+   "ameaca": "baixa",
+   "bolsa": 5,
+   "tatica": "Luta em grupo e perto de casa, sempre atrás de alguém com mais coragem.",
+   "notas": "Foge ou se rende ao perder metade dos PV ou ao ver um companheiro cair.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 10,
+     "iq": 10,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "cultivo",
+      "pontos": 8
+     },
+     {
+      "id": "armas-de-haste",
+      "pontos": 2
+     },
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "lanca",
+      "pontos": 2
+     }
+    ],
+    "tracos": [],
+    "equipamento": [
+     {
+      "id": "lanca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "armadura-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "sapatos",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mercador",
+   "nome": "Mercador viajante",
+   "grupo": "gente",
+   "resumo": "Vende de vila em vila com uma carroça e um burro; sabe o preço de tudo.",
+   "ameaca": "baixa",
+   "bolsa": 120,
+   "tatica": "Paga para não lutar. Contrata guardas (use Guarda da cidade ou Mercenário).",
+   "notas": "Carrega mercadoria de 300 a 800 coroas. Compra o que o grupo achar por metade do preço.",
+   "ficha": {
+    "atributos": {
+     "st": 9,
+     "dx": 10,
+     "iq": 12,
+     "ht": 10
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "comercio",
+      "pontos": 8
+     },
+     {
+      "id": "labia",
+      "pontos": 4
+     },
+     {
+      "id": "carroceiro",
+      "pontos": 2,
+      "especializacao": "Equinos"
+     },
+     {
+      "id": "analise-de-mercado",
+      "pontos": 2
+     },
+     {
+      "id": "faca",
+      "pontos": 1
+     },
+     {
+      "id": "deteccao-de-mentiras",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "lingua-ferina",
+      "escolha": {}
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "adaga",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "sapatos",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "algibeira-bolsa-pequena",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "balanca-e-pesos",
+      "quantidade": 1,
+      "local": "levado"
+     },
+     {
+      "id": "mochila",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ],
+    "social": {
+     "riqueza": "rico"
+    }
+   }
+  },
+  {
+   "id": "taverneiro",
+   "nome": "Taverneiro",
+   "grupo": "gente",
+   "resumo": "Dono de taverna na estrada: serve, ouve e repara em quem chega.",
+   "ameaca": "baixa",
+   "bolsa": 40,
+   "tatica": "Bate com o porrete em bêbado brigão e chama a guarda.",
+   "notas": "Melhor fonte de boatos da região, por um preço ou uma bebida paga.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 10,
+     "iq": 11,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "culinaria",
+      "pontos": 8
+     },
+     {
+      "id": "comercio",
+      "pontos": 4
+     },
+     {
+      "id": "boemia",
+      "pontos": 8
+     },
+     {
+      "id": "briga",
+      "pontos": 4
+     },
+     {
+      "id": "espada-de-lamina-larga",
+      "pontos": 4
+     },
+     {
+      "id": "deteccao-de-mentiras",
+      "pontos": 4
+     },
+     {
+      "id": "manha",
+      "pontos": 2
+     }
+    ],
+    "tracos": [],
+    "equipamento": [
+     {
+      "id": "porrete",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "sapatos",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ferreiro",
+   "nome": "Ferreiro",
+   "grupo": "gente",
+   "resumo": "Ferreiro de vila: forte, de braços queimados, faz de ferradura a ponta de lança.",
+   "ameaca": "baixa",
+   "bolsa": 30,
+   "tatica": "Luta com o martelo para defender a oficina e a família.",
+   "notas": "Conserta armas e armaduras: 1/10 do preço por dia de trabalho.",
+   "ficha": {
+    "atributos": {
+     "st": 13,
+     "dx": 10,
+     "iq": 10,
+     "ht": 12
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "ferreiro",
+      "pontos": 12,
+      "especializacao": "Ferro"
+     },
+     {
+      "id": "armeiro",
+      "pontos": 4,
+      "especializacao": "Armas brancas"
+     },
+     {
+      "id": "maca-machado",
+      "pontos": 4
+     },
+     {
+      "id": "briga",
+      "pontos": 4
+     },
+     {
+      "id": "comercio",
+      "pontos": 2
+     }
+    ],
+    "tracos": [],
+    "equipamento": [
+     {
+      "id": "maca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "jaqueta-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "luvas-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cacador",
+   "nome": "Caçador",
+   "grupo": "gente",
+   "resumo": "Caçador das matas, que vive de carne, couro e de guiar quem paga.",
+   "ameaca": "media",
+   "bolsa": 10,
+   "tatica": "Atira de longe e some no mato. Não enfrenta grupo armado de frente.",
+   "notas": "Bom guia: conhece água, abrigo e onde as feras dormem.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 12,
+     "iq": 10,
+     "ht": 12
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "arco",
+      "pontos": 4
+     },
+     {
+      "id": "sobrevivencia",
+      "pontos": 12,
+      "especializacao": "Florestas"
+     },
+     {
+      "id": "rastreamento",
+      "pontos": 12
+     },
+     {
+      "id": "furtividade",
+      "pontos": 2
+     },
+     {
+      "id": "armadilhas",
+      "pontos": 4
+     },
+     {
+      "id": "faca",
+      "pontos": 1
+     },
+     {
+      "id": "camuflagem",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "senso-de-direcao",
+      "escolha": {
+       "opcao": 0
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "arco-comum",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "facao",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "jaqueta-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "aljava-de-ombro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "corda-3-8",
+      "quantidade": 1,
+      "local": "levado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "curandeira",
+   "nome": "Curandeira",
+   "grupo": "gente",
+   "resumo": "Conhece ervas, partos e ossos quebrados; os vizinhos a respeitam e a temem um pouco.",
+   "ameaca": "baixa",
+   "bolsa": 15,
+   "tatica": "Não luta. Ameaça com maldição (que pode nem existir).",
+   "notas": "Trata ferimentos por 5 a 20 coroas. Vende remédios de ervas.",
+   "ficha": {
+    "atributos": {
+     "st": 9,
+     "dx": 10,
+     "iq": 12,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "medicina-alternativa",
+      "pontos": 8
+     },
+     {
+      "id": "primeiros-socorros",
+      "pontos": 4
+     },
+     {
+      "id": "farmacia",
+      "pontos": 2
+     },
+     {
+      "id": "coleta",
+      "pontos": 4
+     },
+     {
+      "id": "diagnose",
+      "pontos": 2
+     },
+     {
+      "id": "faca",
+      "pontos": 1
+     }
+    ],
+    "tracos": [
+     {
+      "id": "empatia",
+      "escolha": {
+       "opcao": 0
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "faca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "sapatos",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "kit-de-primeiros-socorros",
+      "quantidade": 1,
+      "local": "levado"
+     },
+     {
+      "id": "bandagens",
+      "quantidade": 2,
+      "local": "levado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sacerdote-de-aldeia",
+   "nome": "Sacerdote de aldeia",
+   "grupo": "gente",
+   "resumo": "Cuida do templo pequeno da vila, dos ritos e dos mortos.",
+   "ameaca": "baixa",
+   "bolsa": 12,
+   "tatica": "Tenta acalmar e negociar. Luta com o bordão só para proteger o templo.",
+   "notas": "Sabe ler e escrever. Guarda os registros de nascimentos e mortes da vila.",
+   "ficha": {
+    "atributos": {
+     "st": 10,
+     "dx": 10,
+     "iq": 12,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "ritual-religioso",
+      "pontos": 8,
+      "especializacao": "Fé local"
+     },
+     {
+      "id": "teologia",
+      "pontos": 2
+     },
+     {
+      "id": "diplomacia",
+      "pontos": 4
+     },
+     {
+      "id": "primeiros-socorros",
+      "pontos": 1
+     },
+     {
+      "id": "escrita",
+      "pontos": 2
+     },
+     {
+      "id": "bastao",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "clericato",
+      "escolha": {}
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "bordao-bastao",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "sandalias",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "guarda-de-vila",
+   "nome": "Guarda de vila",
+   "grupo": "guardas",
+   "resumo": "Morador pago para vigiar o portão e prender bêbado.",
+   "ameaca": "baixa",
+   "bolsa": 6,
+   "tatica": "Chama reforço antes de lutar. Tenta prender, não matar.",
+   "notas": "Conhece todo mundo da vila; desconfia de estranho armado.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 10,
+     "iq": 10,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "lanca",
+      "pontos": 4
+     },
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "observacao",
+      "pontos": 2
+     },
+     {
+      "id": "escudo",
+      "pontos": 2,
+      "especializacao": "Escudo"
+     }
+    ],
+    "tracos": [],
+    "equipamento": [
+     {
+      "id": "lanca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "escudo-pequeno",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "armadura-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "elmo-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "guarda-da-cidade",
+   "nome": "Guarda da cidade",
+   "grupo": "guardas",
+   "resumo": "Guarda de muralha e ronda das ruas; treinado, mas mal pago.",
+   "ameaca": "media",
+   "bolsa": 10,
+   "tatica": "Ronda em dupla. Usa o apito e cerca; com suborno de 10 a 50 coroas, às vezes olha para o outro lado.",
+   "notas": "Hierarquia 1 na guarda da cidade.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 11,
+     "iq": 10,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "lanca",
+      "pontos": 4
+     },
+     {
+      "id": "espadas-curtas",
+      "pontos": 2
+     },
+     {
+      "id": "escudo",
+      "pontos": 2,
+      "especializacao": "Escudo"
+     },
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "observacao",
+      "pontos": 4
+     },
+     {
+      "id": "sobrevivencia-urbana",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "dever",
+      "escolha": {
+       "opcao": 2
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "lanca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "espada-curta",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "escudo-medio",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "camisa-de-cota-de-malha",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "elmo-de-legionario",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sargento-da-guarda",
+   "nome": "Sargento da guarda",
+   "grupo": "guardas",
+   "resumo": "Veterano que comanda a ronda; conhece os becos e os ladrões pelo nome.",
+   "ameaca": "media",
+   "bolsa": 25,
+   "tatica": "Organiza a ronda: dois cercam, um chama reforço. Luta bem e não se assusta.",
+   "notas": "Pode ser aliado ou rival; cobra favores.",
+   "ficha": {
+    "atributos": {
+     "st": 12,
+     "dx": 12,
+     "iq": 11,
+     "ht": 12
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "espada-de-lamina-larga",
+      "pontos": 8
+     },
+     {
+      "id": "escudo",
+      "pontos": 4,
+      "especializacao": "Escudo"
+     },
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "lideranca",
+      "pontos": 4
+     },
+     {
+      "id": "sobrevivencia-urbana",
+      "pontos": 4
+     },
+     {
+      "id": "interrogatorio",
+      "pontos": 2
+     },
+     {
+      "id": "intimidacao",
+      "pontos": 4
+     }
+    ],
+    "tracos": [
+     {
+      "id": "hierarquia",
+      "escolha": {
+       "nivel": 2
+      }
+     },
+     {
+      "id": "dever",
+      "escolha": {
+       "opcao": 2
+      }
+     },
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 1
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "espada-larga",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "escudo-medio",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "cota-de-malha-longa",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "elmo-de-legionario",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "manoplas",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lanceiro",
+   "nome": "Lanceiro",
+   "grupo": "guardas",
+   "resumo": "Soldado raso do exército do senhor local: lança, escudo e muita marcha.",
+   "ameaca": "media",
+   "bolsa": 8,
+   "tatica": "Luta em fileira: só ataca com a lança quem está à frente dos escudos.",
+   "notas": "Moral alta enquanto o sargento estiver de pé.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 11,
+     "iq": 10,
+     "ht": 12
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "lanca",
+      "pontos": 4
+     },
+     {
+      "id": "escudo",
+      "pontos": 2,
+      "especializacao": "Escudo"
+     },
+     {
+      "id": "briga",
+      "pontos": 1
+     },
+     {
+      "id": "soldado",
+      "pontos": 4
+     },
+     {
+      "id": "caminhada",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "dever",
+      "escolha": {
+       "opcao": 2
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "lanca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "escudo-medio",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "armadura-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "elmo-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "racao-de-viagem",
+      "quantidade": 3,
+      "local": "levado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "soldado-veterano",
+   "nome": "Soldado veterano",
+   "grupo": "guardas",
+   "resumo": "Já sobreviveu a três campanhas; não se impressiona com nada.",
+   "ameaca": "media",
+   "bolsa": 20,
+   "tatica": "Defende muito (Defesa Total quando cercado) e ataca quando o inimigo erra.",
+   "notas": "Fleuma: não precisa testar medo por sangue ou morte.",
+   "ficha": {
+    "atributos": {
+     "st": 12,
+     "dx": 12,
+     "iq": 10,
+     "ht": 12
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "espada-de-lamina-larga",
+      "pontos": 8
+     },
+     {
+      "id": "escudo",
+      "pontos": 4,
+      "especializacao": "Escudo"
+     },
+     {
+      "id": "lanca",
+      "pontos": 4
+     },
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "soldado",
+      "pontos": 12
+     },
+     {
+      "id": "primeiros-socorros",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "dever",
+      "escolha": {
+       "opcao": 2
+      }
+     },
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 1
+      }
+     },
+     {
+      "id": "fleuma",
+      "escolha": {}
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "espada-larga",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "escudo-medio",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "cota-de-malha-longa",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "elmo-de-legionario",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "perneiras-de-couro-reforcado",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "besteiro",
+   "nome": "Besteiro",
+   "grupo": "guardas",
+   "resumo": "Soldado de muralha com besta; atira de cima das ameias.",
+   "ameaca": "media",
+   "bolsa": 8,
+   "tatica": "Atira e recarrega atrás de cobertura (a besta leva 4 turnos para armar). De perto, usa a espada curta.",
+   "notas": "Em grupo, atiram juntos no mesmo alvo.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 11,
+     "iq": 10,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "besta",
+      "pontos": 4
+     },
+     {
+      "id": "espadas-curtas",
+      "pontos": 2
+     },
+     {
+      "id": "observacao",
+      "pontos": 4
+     },
+     {
+      "id": "soldado",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "dever",
+      "escolha": {
+       "opcao": 2
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "besta",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "espada-curta",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "armadura-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "elmo-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "batedor-a-cavalo",
+   "nome": "Batedor a cavalo",
+   "grupo": "guardas",
+   "resumo": "Cavaleiro leve que vigia estradas e leva mensagens.",
+   "ameaca": "media",
+   "bolsa": 15,
+   "tatica": "Não fica para lutar: observa, atira e corre para avisar. Acompanha um Cavalo de guerra (use os números do animal, com deslocamento +2).",
+   "notas": "Leva mensagens seladas; pode ser comprado por informação.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 12,
+     "iq": 10,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "cavalgar",
+      "pontos": 8,
+      "especializacao": "Cavalo"
+     },
+     {
+      "id": "arco",
+      "pontos": 2
+     },
+     {
+      "id": "espada-de-lamina-larga",
+      "pontos": 2
+     },
+     {
+      "id": "observacao",
+      "pontos": 8
+     },
+     {
+      "id": "conhecimento-do-terreno",
+      "pontos": 4,
+      "especializacao": "Região de origem"
+     },
+     {
+      "id": "sobrevivencia",
+      "pontos": 4,
+      "especializacao": "Planícies"
+     }
+    ],
+    "tracos": [
+     {
+      "id": "dever",
+      "escolha": {
+       "opcao": 2
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "espada-larga",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "arco-curto",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "jaqueta-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "aljava-de-ombro",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cavaleiro",
+   "nome": "Cavaleiro",
+   "grupo": "guardas",
+   "resumo": "Pequeno nobre de armadura completa, treinado desde criança para a guerra.",
+   "ameaca": "muito alta",
+   "bolsa": 150,
+   "tatica": "Desafia o líder inimigo. A cavalo (Cavalo de guerra), investe com a lança de justa. Aceita rendição honrada.",
+   "notas": "Vem com 1 escudeiro (use Lanceiro) e às vezes 2 a 4 lanceiros. Resgate de 500 a 2.000 coroas se capturado.",
+   "ficha": {
+    "atributos": {
+     "st": 13,
+     "dx": 12,
+     "iq": 11,
+     "ht": 12
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "espada-de-lamina-larga",
+      "pontos": 12
+     },
+     {
+      "id": "escudo",
+      "pontos": 8,
+      "especializacao": "Escudo"
+     },
+     {
+      "id": "cavalgar",
+      "pontos": 8,
+      "especializacao": "Cavalo"
+     },
+     {
+      "id": "lanca-de-justa",
+      "pontos": 8
+     },
+     {
+      "id": "lideranca",
+      "pontos": 4
+     },
+     {
+      "id": "heraldica",
+      "pontos": 2
+     },
+     {
+      "id": "trato-social",
+      "pontos": 2,
+      "especializacao": "Nobreza"
+     }
+    ],
+    "tracos": [
+     {
+      "id": "codigo-de-honra",
+      "escolha": {
+       "valor": -10
+      }
+     },
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 1
+      }
+     },
+     {
+      "id": "dever",
+      "escolha": {
+       "opcao": 1
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "espada-larga",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "escudo-grande",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "corselete-de-aco",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "mangas-de-cota-de-malha",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "perneiras-de-cota-de-malha",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "elmo-grande",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "manoplas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "sollerets",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ],
+    "social": {
+     "status": 2,
+     "riqueza": "rico"
+    }
+   }
+  },
+  {
+   "id": "mercenario",
+   "nome": "Mercenário",
+   "grupo": "guerreiros",
+   "resumo": "Espada de aluguel: luta por quem paga, enquanto pagar.",
+   "ameaca": "media",
+   "bolsa": 25,
+   "tatica": "Luta enquanto estiver ganhando. Se o pagamento parecer perdido, troca de lado ou foge.",
+   "notas": "Contrato típico: 15 a 30 coroas por dia.",
+   "ficha": {
+    "atributos": {
+     "st": 12,
+     "dx": 11,
+     "iq": 10,
+     "ht": 12
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "maca-machado",
+      "pontos": 8
+     },
+     {
+      "id": "escudo",
+      "pontos": 4,
+      "especializacao": "Escudo"
+     },
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "soldado",
+      "pontos": 4
+     },
+     {
+      "id": "boemia",
+      "pontos": 1
+     },
+     {
+      "id": "intimidacao",
+      "pontos": 4
+     }
+    ],
+    "tracos": [
+     {
+      "id": "cobica",
+      "escolha": {
+       "autocontrole": 12
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "machado",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "escudo-medio",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "camisa-de-cota-de-malha",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "elmo-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "faca",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mercenario-veterano",
+   "nome": "Mercenário veterano",
+   "grupo": "guerreiros",
+   "resumo": "Capitão de pequena companhia; luta bem e sabe quando não lutar.",
+   "ameaca": "alta",
+   "bolsa": 60,
+   "tatica": "Comanda 3 a 8 mercenários. Usa a Tática para cercar; negocia antes de arriscar a companhia.",
+   "notas": "Pode ser contratado pelo grupo: 50 coroas por dia, adiantado.",
+   "ficha": {
+    "atributos": {
+     "st": 13,
+     "dx": 12,
+     "iq": 11,
+     "ht": 12
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "espada-de-lamina-larga",
+      "pontos": 12
+     },
+     {
+      "id": "escudo",
+      "pontos": 4,
+      "especializacao": "Escudo"
+     },
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "tatica",
+      "pontos": 8
+     },
+     {
+      "id": "lideranca",
+      "pontos": 4
+     },
+     {
+      "id": "soldado",
+      "pontos": 8
+     },
+     {
+      "id": "comercio",
+      "pontos": 1
+     }
+    ],
+    "tracos": [
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 1
+      }
+     },
+     {
+      "id": "cobica",
+      "escolha": {
+       "autocontrole": 12
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "espada-larga",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "escudo-medio",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "cota-de-malha-longa",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "elmo-de-legionario",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "mangas-de-couro-reforcado",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "perneiras-de-couro-reforcado",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "adaga",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "duelista",
+   "nome": "Duelista",
+   "grupo": "guerreiros",
+   "resumo": "Espadachim de cidade, rápido e vaidoso, que vive de duelos e aulas.",
+   "ameaca": "alta",
+   "bolsa": 40,
+   "tatica": "Apara com a rapieira e recua (Recuar dá +3 no Aparar de esgrima). Ataca rápido o braço armado ou o rosto.",
+   "notas": "Reflexos em Combate: +1 em todas as defesas, nunca congela de surpresa. Aceita duelo por qualquer provocação.",
+   "ficha": {
+    "atributos": {
+     "st": 10,
+     "dx": 14,
+     "iq": 11,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "rapieira",
+      "pontos": 8
+     },
+     {
+      "id": "adaga-de-esgrima",
+      "pontos": 1
+     },
+     {
+      "id": "acrobacia",
+      "pontos": 1
+     },
+     {
+      "id": "trato-social",
+      "pontos": 2,
+      "especializacao": "Nobreza"
+     },
+     {
+      "id": "intimidacao",
+      "pontos": 2
+     },
+     {
+      "id": "danca",
+      "pontos": 1
+     }
+    ],
+    "tracos": [
+     {
+      "id": "reflexos-em-combate",
+      "escolha": {}
+     },
+     {
+      "id": "orgulhoso",
+      "escolha": {}
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "rapieira",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "adaga",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "jaqueta-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "guarda-costas",
+   "nome": "Guarda-costas",
+   "grupo": "guerreiros",
+   "resumo": "Brutamontes contratado para ficar entre o patrão e o perigo.",
+   "ameaca": "media",
+   "bolsa": 20,
+   "tatica": "Fica entre o atacante e o patrão. Agarra e derruba quem chega perto.",
+   "notas": "Obedece cegamente enquanto o pagamento estiver em dia.",
+   "ficha": {
+    "atributos": {
+     "st": 14,
+     "dx": 11,
+     "iq": 10,
+     "ht": 13
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "briga",
+      "pontos": 8
+     },
+     {
+      "id": "maca-machado",
+      "pontos": 8
+     },
+     {
+      "id": "luta-greco-romana",
+      "pontos": 4
+     },
+     {
+      "id": "observacao",
+      "pontos": 8
+     },
+     {
+      "id": "intimidacao",
+      "pontos": 12
+     }
+    ],
+    "tracos": [
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 2
+      }
+     },
+     {
+      "id": "dever",
+      "escolha": {
+       "opcao": 3
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "maca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "jaqueta-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "manoplas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lutador-de-arena",
+   "nome": "Lutador de arena",
+   "grupo": "guerreiros",
+   "resumo": "Favorito das apostas nas cidades grandes; luta para o público.",
+   "ameaca": "alta",
+   "bolsa": 35,
+   "tatica": "Prende com a rede e golpeia quem está enrolado. Gosta de público e faz floreios.",
+   "notas": "Conhecido na cidade (+1 de reação com quem frequenta a arena).",
+   "ficha": {
+    "atributos": {
+     "st": 14,
+     "dx": 13,
+     "iq": 9,
+     "ht": 13
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "espadas-curtas",
+      "pontos": 8
+     },
+     {
+      "id": "rede",
+      "pontos": 4
+     },
+     {
+      "id": "briga",
+      "pontos": 4
+     },
+     {
+      "id": "escudo",
+      "pontos": 2,
+      "especializacao": "Escudo"
+     },
+     {
+      "id": "encenacao-de-combate",
+      "pontos": 2
+     },
+     {
+      "id": "lanca",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 2
+      }
+     },
+     {
+      "id": "hipoalgia-alto-limiar-de-dor",
+      "escolha": {}
+     },
+     {
+      "id": "reputacao",
+      "escolha": {
+       "formula": {
+        "nivel": 0,
+        "alcance": 0
+       }
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "espada-curta",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "escudo-pequeno",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "rede-de-combate",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "saiote-de-couro-batido",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "mangas-de-couro-reforcado",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "elmo-de-bronze",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "arqueiro-raso",
+   "nome": "Arqueiro raso",
+   "grupo": "arqueiros",
+   "resumo": "Soldado com arco curto, treinado para atirar em grupo.",
+   "ameaca": "baixa",
+   "bolsa": 6,
+   "tatica": "Atira em salva ao comando. Recua quando o inimigo chega perto.",
+   "notas": "Uma salva de 6 arqueiros: o narrador rola uma vez por arqueiro.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 11,
+     "iq": 10,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "arco",
+      "pontos": 4
+     },
+     {
+      "id": "espadas-curtas",
+      "pontos": 2
+     },
+     {
+      "id": "soldado",
+      "pontos": 2
+     },
+     {
+      "id": "observacao",
+      "pontos": 4
+     }
+    ],
+    "tracos": [
+     {
+      "id": "dever",
+      "escolha": {
+       "opcao": 2
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "arco-curto",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "espada-curta",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "armadura-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "aljava-de-ombro",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "arqueiro-veterano",
+   "nome": "Arqueiro veterano",
+   "grupo": "arqueiros",
+   "resumo": "Arqueiro de arco longo que acerta um coelho a cem metros.",
+   "ameaca": "alta",
+   "bolsa": 15,
+   "tatica": "Apontar 1 ou 2 turnos e atirar no rosto ou nas partes descobertas. Muda de posição a cada dois tiros.",
+   "notas": "Precisão do arco longo +3 quando aponta.",
+   "ficha": {
+    "atributos": {
+     "st": 12,
+     "dx": 13,
+     "iq": 10,
+     "ht": 12
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "arco",
+      "pontos": 12
+     },
+     {
+      "id": "espadas-curtas",
+      "pontos": 1
+     },
+     {
+      "id": "observacao",
+      "pontos": 12
+     },
+     {
+      "id": "soldado",
+      "pontos": 8
+     },
+     {
+      "id": "sacar-rapido",
+      "pontos": 1,
+      "especializacao": "Flecha"
+     }
+    ],
+    "tracos": [
+     {
+      "id": "dever",
+      "escolha": {
+       "opcao": 2
+      }
+     },
+     {
+      "id": "sentidos-agucados",
+      "escolha": {
+       "nivel": 1
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "arco-longo",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "espada-curta",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "jaqueta-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "aljava-de-ombro",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "batedor-da-floresta",
+   "nome": "Batedor da floresta",
+   "grupo": "arqueiros",
+   "resumo": "Patrulheiro das matas do senhor; caça caçadores ilegais e vigia as fronteiras.",
+   "ameaca": "media",
+   "bolsa": 12,
+   "tatica": "Segue o grupo escondido por horas antes de agir. Atira do alto de uma árvore e muda de lugar.",
+   "notas": "Pode ser guia ou caçador do grupo, conforme de quem recebe.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 13,
+     "iq": 11,
+     "ht": 12
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "arco",
+      "pontos": 8
+     },
+     {
+      "id": "faca",
+      "pontos": 1
+     },
+     {
+      "id": "sobrevivencia",
+      "pontos": 12,
+      "especializacao": "Florestas"
+     },
+     {
+      "id": "rastreamento",
+      "pontos": 12
+     },
+     {
+      "id": "furtividade",
+      "pontos": 4
+     },
+     {
+      "id": "camuflagem",
+      "pontos": 4
+     },
+     {
+      "id": "escalada",
+      "pontos": 1
+     }
+    ],
+    "tracos": [
+     {
+      "id": "senso-de-direcao",
+      "escolha": {
+       "opcao": 0
+      }
+     },
+     {
+      "id": "visao-noturna",
+      "escolha": {
+       "nivel": 1
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "arco-comum",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "facao",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "jaqueta-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "calcas-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "aljava-de-ombro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "corda-3-8",
+      "quantidade": 1,
+      "local": "levado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fundibulario",
+   "nome": "Fundibulário",
+   "grupo": "arqueiros",
+   "resumo": "Pastor que aprendeu a funda para espantar lobo e agora serve na milícia.",
+   "ameaca": "baixa",
+   "bolsa": 3,
+   "tatica": "Atira pedras de longe; usa o que tiver no chão como munição.",
+   "notas": "Munição grátis: pedras. Barato de contratar (5 coroas por dia).",
+   "ficha": {
+    "atributos": {
+     "st": 10,
+     "dx": 12,
+     "iq": 10,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "funda",
+      "pontos": 8
+     },
+     {
+      "id": "faca",
+      "pontos": 1
+     },
+     {
+      "id": "adestramento-de-animais",
+      "pontos": 4
+     },
+     {
+      "id": "caminhada",
+      "pontos": 4
+     }
+    ],
+    "tracos": [],
+    "equipamento": [
+     {
+      "id": "funda",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "faca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "tunica-de-pele",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "sandalias",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bandido-de-estrada",
+   "nome": "Bandido de estrada",
+   "grupo": "bandidos",
+   "resumo": "Fugitivo, desertor ou camponês sem terra que rouba viajantes.",
+   "ameaca": "baixa",
+   "bolsa": 8,
+   "tatica": "Em bando de 4 a 8, embosca na curva da estrada. Exige a bolsa; luta se estiver em maior número.",
+   "notas": "Foge quando metade do bando cai. Pode virar informante se poupado.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 11,
+     "iq": 10,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "maca-machado",
+      "pontos": 4
+     },
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "furtividade",
+      "pontos": 2
+     },
+     {
+      "id": "faca",
+      "pontos": 1
+     },
+     {
+      "id": "intimidacao",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "cobica",
+      "escolha": {
+       "autocontrole": 12
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "machadinha",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "faca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "armadura-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bandido-arqueiro",
+   "nome": "Bandido arqueiro",
+   "grupo": "bandidos",
+   "resumo": "O olho do bando: fica no alto com o arco enquanto os outros cercam.",
+   "ameaca": "baixa",
+   "bolsa": 6,
+   "tatica": "Atira em quem resiste primeiro, sempre de cobertura.",
+   "notas": "Some no mato se o bando perder.",
+   "ficha": {
+    "atributos": {
+     "st": 10,
+     "dx": 12,
+     "iq": 10,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "arco",
+      "pontos": 4
+     },
+     {
+      "id": "faca",
+      "pontos": 1
+     },
+     {
+      "id": "furtividade",
+      "pontos": 2
+     },
+     {
+      "id": "camuflagem",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "cobica",
+      "escolha": {
+       "autocontrole": 12
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "arco-curto",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "faca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "jaqueta-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "aljava-de-ombro",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "chefe-de-bando",
+   "nome": "Chefe de bando",
+   "grupo": "bandidos",
+   "resumo": "Ex-soldado ou desertor que comanda o bando pelo medo.",
+   "ameaca": "alta",
+   "bolsa": 80,
+   "tatica": "Fica atrás no começo e entra contra o mais forte do grupo. Se cair, o bando se dispersa.",
+   "notas": "Guarda o tesouro do bando num esconderijo (2d×50 coroas).",
+   "ficha": {
+    "atributos": {
+     "st": 13,
+     "dx": 12,
+     "iq": 11,
+     "ht": 12
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "espada-de-lamina-larga",
+      "pontos": 8
+     },
+     {
+      "id": "escudo",
+      "pontos": 2,
+      "especializacao": "Escudo"
+     },
+     {
+      "id": "briga",
+      "pontos": 2
+     },
+     {
+      "id": "lideranca",
+      "pontos": 4
+     },
+     {
+      "id": "intimidacao",
+      "pontos": 8
+     },
+     {
+      "id": "tatica",
+      "pontos": 4
+     },
+     {
+      "id": "sobrevivencia",
+      "pontos": 4,
+      "especializacao": "Florestas"
+     }
+    ],
+    "tracos": [
+     {
+      "id": "cobica",
+      "escolha": {
+       "autocontrole": 12
+      }
+     },
+     {
+      "id": "duro-de-matar",
+      "escolha": {
+       "nivel": 1
+      }
+     },
+     {
+      "id": "sadismo",
+      "escolha": {
+       "autocontrole": 12
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "espada-larga",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "escudo-pequeno",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "camisa-de-cota-de-malha",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "elmo-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "adaga",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ladrao-de-cidade",
+   "nome": "Ladrão de cidade",
+   "grupo": "bandidos",
+   "resumo": "Batedor de carteira e arrombador dos becos das cidades grandes.",
+   "ameaca": "baixa",
+   "bolsa": 18,
+   "tatica": "Nunca luta se pode fugir. Corre pelos telhados e becos.",
+   "notas": "Faz parte de uma guilda de ladrões; conhece receptadores.",
+   "ficha": {
+    "atributos": {
+     "st": 9,
+     "dx": 13,
+     "iq": 11,
+     "ht": 10
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "punga",
+      "pontos": 8
+     },
+     {
+      "id": "arrombamento",
+      "pontos": 8
+     },
+     {
+      "id": "furtividade",
+      "pontos": 4
+     },
+     {
+      "id": "faca",
+      "pontos": 1
+     },
+     {
+      "id": "sobrevivencia-urbana",
+      "pontos": 8
+     },
+     {
+      "id": "fuga",
+      "pontos": 2
+     },
+     {
+      "id": "escalada",
+      "pontos": 2
+     },
+     {
+      "id": "labia",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "cleptomania",
+      "escolha": {
+       "autocontrole": 12
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "faca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "jaqueta-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "sapatos",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "gazuas",
+      "quantidade": 1,
+      "local": "levado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "assassino-de-aluguel",
+   "nome": "Assassino de aluguel",
+   "grupo": "bandidos",
+   "resumo": "Mata por encomenda, de preferência sem ser visto.",
+   "ameaca": "muito alta",
+   "bolsa": 50,
+   "tatica": "Ataca de surpresa por trás (sem defesa), mira órgãos vitais (−3, perfuração ×3). Foge se o primeiro golpe falhar.",
+   "notas": "Adaga com veneno: VIT−2 ou 2d de dano extra. Preço de um contrato: 500 coroas ou mais.",
+   "ficha": {
+    "atributos": {
+     "st": 11,
+     "dx": 14,
+     "iq": 12,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "faca",
+      "pontos": 4
+     },
+     {
+      "id": "furtividade",
+      "pontos": 4
+     },
+     {
+      "id": "veneficio",
+      "pontos": 4
+     },
+     {
+      "id": "disfarce",
+      "pontos": 4,
+      "especializacao": "Plebe"
+     },
+     {
+      "id": "arma-de-arremesso",
+      "pontos": 1,
+      "especializacao": "Faca"
+     },
+     {
+      "id": "observacao",
+      "pontos": 4
+     },
+     {
+      "id": "escalada",
+      "pontos": 1
+     }
+    ],
+    "tracos": [
+     {
+      "id": "reflexos-em-combate",
+      "escolha": {}
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "adaga",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "faca-pequena-de-arremesso",
+      "quantidade": 3,
+      "local": "equipado"
+     },
+     {
+      "id": "jaqueta-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "sapatos",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "garrote",
+      "quantidade": 1,
+      "local": "levado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "contrabandista",
+   "nome": "Contrabandista",
+   "grupo": "bandidos",
+   "resumo": "Passa mercadoria sem imposto pelas fronteiras, rios e passagens.",
+   "ameaca": "baixa",
+   "bolsa": 70,
+   "tatica": "Suborna, mente, foge. Luta só para salvar a carga.",
+   "notas": "Sabe caminhos secretos e quem é corrupto na guarda.",
+   "ficha": {
+    "atributos": {
+     "st": 10,
+     "dx": 11,
+     "iq": 12,
+     "ht": 11
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "contrabando",
+      "pontos": 8
+     },
+     {
+      "id": "labia",
+      "pontos": 4
+     },
+     {
+      "id": "comercio",
+      "pontos": 2
+     },
+     {
+      "id": "remo-vela",
+      "pontos": 4,
+      "especializacao": "Barco pequeno"
+     },
+     {
+      "id": "faca",
+      "pontos": 2
+     },
+     {
+      "id": "sobrevivencia-urbana",
+      "pontos": 2
+     },
+     {
+      "id": "ocultamento",
+      "pontos": 4
+     }
+    ],
+    "tracos": [],
+    "equipamento": [
+     {
+      "id": "facao",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "jaqueta-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "algibeira-bolsa-pequena",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "desertor-saqueador",
+   "nome": "Desertor saqueador",
+   "grupo": "bandidos",
+   "resumo": "Soldado que largou o exército e agora saqueia vilas indefesas.",
+   "ameaca": "media",
+   "bolsa": 20,
+   "tatica": "Luta como soldado: em grupo, de escudo. Mais cruel que um bandido comum.",
+   "notas": "Há recompensa pela cabeça de desertores (20 a 50 coroas).",
+   "ficha": {
+    "atributos": {
+     "st": 12,
+     "dx": 11,
+     "iq": 10,
+     "ht": 12
+    },
+    "ajustes": {},
+    "pericias": [
+     {
+      "id": "lanca",
+      "pontos": 8
+     },
+     {
+      "id": "espadas-curtas",
+      "pontos": 4
+     },
+     {
+      "id": "escudo",
+      "pontos": 2,
+      "especializacao": "Escudo"
+     },
+     {
+      "id": "soldado",
+      "pontos": 4
+     },
+     {
+      "id": "intimidacao",
+      "pontos": 8
+     },
+     {
+      "id": "briga",
+      "pontos": 2
+     }
+    ],
+    "tracos": [
+     {
+      "id": "cobica",
+      "escolha": {
+       "autocontrole": 12
+      }
+     },
+     {
+      "id": "sanguinolencia",
+      "escolha": {
+       "autocontrole": 12
+      }
+     }
+    ],
+    "equipamento": [
+     {
+      "id": "lanca",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "espada-curta",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "escudo-medio",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "camisa-de-cota-de-malha",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "elmo-de-couro",
+      "quantidade": 1,
+      "local": "equipado"
+     },
+     {
+      "id": "botas",
+      "quantidade": 1,
+      "local": "equipado"
+     }
+    ]
+   }
+  }
+ ]
+}

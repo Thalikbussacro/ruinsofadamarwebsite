@@ -114,6 +114,19 @@ Os 10 talentos ficam como no GURPS (custo por nível, grupo de perícias, nível
 
 Toda reação (aparência, reputação, talentos, vantagens e desvantagens com efeito de reação) aparece nas Situações da ficha. O narrador diz quando vale; o jogador marca, e ela soma só nas **perícias de influência**: Diplomacia, Intimidação, Liderança, Lábia, Manha, Mendicância, Oratória, Trato Social e Sex Appeal. Depois da rolagem em que entrou, a reação se desliga sozinha. Reação negativa funciona igual. As outras situações continuam ligadas até o jogador desligar. Onde: `regras.json` → `pericias_influencia`; `situacoes()` em `js/criador-ficha.js`; `situacoesPara()` em `js/personagens.js`.
 
+### NPCs prontos
+
+54 NPCs genéricos em `data/adamar/npcs.json` (animais, monstros, gente comum, guardas e soldados, guerreiros, arqueiros, bandidos), cada um com ficha no formato do jogador: atributos, ajustes, perícias por pontos, traços, equipamento e o que carrega na bolsa, mais tática, notas e nível de ameaça. As contas (NH, dano, NP, defesas, carga) saem do motor da ficha, por isso mudam junto com as regras.
+
+- **Animais e monstros:** `ataques_naturais` (mordida, garras, chifres…, com dano por GdP ou GeB) e `sem_desarmado` (sem soco nem chute). A pele grossa (NP natural) fica escrita nas notas.
+- **Regras de criação não valem para NPC:** saldo de pontos, limite de desvantagens, FOR acima de 20 e dinheiro inicial podem passar do limite.
+- **Onde aparecem:** página `mesa/npcs.html` (Cofre → NPCs prontos), com busca, filtros, rolagem e "Copiar para o cofre"; e as criaturas prontas da Área do mestre, no lugar das 10 antigas.
+- **Gerar de novo:** editar `tools/gerar-npcs.py` (cada perícia é dada pelo NH desejado; o script calcula os pontos), rodar `python3 tools/gerar-npcs.py` e depois `node tools/gerar-dados.mjs`.
+
+### Revisão do criador
+
+A etapa Revisão lista tudo o que foi escolhido (vantagens e talentos, desvantagens, qualidades, peculiaridades, perícias e equipamento), com custo ou NH, um × para remover e "Editar" para ir à etapa.
+
 ## Versão 0.1 (o que continua valendo)
 
 - **Só o que existe em Adamar:** saem do sistema as perícias, vantagens, desvantagens e itens de tecnologia acima da Idade Média (`"remover_se": { "adamar": "nao" }`). O sobrenatural fica, marcado como bloqueado na criação.

@@ -51,6 +51,7 @@
       { label: 'Meus personagens', href: 'mesa/personagens.html' },
       { label: 'Criar personagem', href: 'mesa/criador.html', tambem: ['mesa/criador.html'] },
       { label: 'Área do mestre', href: 'mesa/mestre.html' },
+      { label: 'NPCs prontos', href: 'mesa/npcs.html' },
       { label: 'Guia: criando seu personagem', href: 'personagens/criando.html' }
     ]}
   ];

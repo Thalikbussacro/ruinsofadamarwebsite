@@ -26,6 +26,9 @@
       peculiaridades: [], // textos; -1 ponto cada, até 5
       pericias: [],      // { id, especializacao, pontos }
       equipamento: [],   // { id, quantidade, uid, local: equipado|levado|guardado, dentro: uid, qualidade }
+      // NPCs e criaturas: mordida, garras, chifres… ({ nome, dano: { base|dados, mod, tipo }, alcance, aparar, pericia })
+      ataques_naturais: [],
+      sem_desarmado: false, // animal: não tem soco nem chute
       notas: ''
     };
   }
@@ -420,8 +423,19 @@
       });
       // ataques desarmados: todo mundo tem soco e chute (com botas, o chute é mais forte)
       var calcado = ficha.equipamento.some(function (sel) { return /^(botas|sollerets)$/.test(sel.id) && localEfetivo(sel, ficha.equipamento) === 'equipado'; });
-      [ITEM.soco, calcado ? ITEM['chute-com-botas'] : ITEM.chute].forEach(function (it) {
-        if (it && it.combate) adicionarArma(it, true);
+      if (!ficha.sem_desarmado) {
+        [ITEM.soco, calcado ? ITEM['chute-com-botas'] : ITEM.chute].forEach(function (it) {
+          if (it && it.combate) adicionarArma(it, true);
+        });
+      }
+      // ataques naturais (animais e criaturas): usam a perícia indicada (padrão Briga) ou a DES
+      (ficha.ataques_naturais || []).forEach(function (a) {
+        if (!a || !a.nome || !a.dano) return;
+        var usos = [{ tipo: 'pericia', id: a.pericia || 'briga', mod: 0 }, { tipo: 'atributo', atributo: 'dx', mod: 0 }];
+        adicionarArma({
+          id: 'natural:' + a.nome, nome: a.nome,
+          combate: { modos: [{ dano: a.dano, alcance: a.alcance || { min: 0, max: 1 }, aparar: a.aparar ? { mod: 0 } : undefined }], pericias: usos }
+        }, true);
       });
       function adicionarArma(it, natural, qualidade, guardadaEm) {
         {

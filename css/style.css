@@ -3282,3 +3282,36 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 .fx-rolar-nh { flex: none; min-width: 2rem; font-family: var(--f-titulo); font-size: 1.1rem; text-align: right; color: var(--ouro-claro); }
 .fx-pegar-item[disabled] { opacity: 0.55; cursor: default; }
 .fx-pegar-item .fx-via { display: block; }
+
+/* ---------- NPCs prontos (mesa/npcs.html) e grupos na lista de criaturas do mestre ---------- */
+.mestre-sub-grupo { margin: 1rem 0 0.3rem; font-size: 1rem; }
+.npc-chips { margin-bottom: 0.5rem; }
+.npc-conta { margin: 0.4rem 0; font-size: 0.92rem; color: var(--texto-3); }
+.npc-card .mestre-criatura-abrir { border-left: 3px solid transparent; }
+.npc-card.ameaca-media .mestre-criatura-abrir { border-left-color: #e0c06e; }
+.npc-card.ameaca-alta .mestre-criatura-abrir { border-left-color: #e08a5e; }
+.npc-card.ameaca-muito-alta .mestre-criatura-abrir { border-left-color: #d25a4e; }
+.npc-ficha { padding-bottom: 0.2rem; }
+.npc-linha-fina { font-size: 0.9rem; color: var(--texto-3); }
+.npc-secao { margin-top: 0.8rem; }
+.npc-secao-titulo { margin: 0 0 0.25rem; font-size: 0.95rem; letter-spacing: 0.04em; color: var(--ouro-claro); }
+.npc-secao p { margin: 0.2rem 0; }
+.npc-pericias, .npc-equip { margin: 0; padding: 0; list-style: none; }
+.npc-pericias li, .npc-equip li { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-height: 2.4rem; padding: 0.15rem 0; border-top: 1px dotted var(--ouro-fio); }
+.npc-pericia-lado { display: flex; align-items: center; gap: 0.6rem; }
+.npc-pericia-lado .mestre-nh-valor { min-width: 1.6rem; text-align: right; }
+.npc-local { font-size: 0.85rem; color: var(--texto-3); white-space: nowrap; }
+.npc-tracos .app-item-nome-btn { display: inline; }
+
+/* ---------- Revisão do criador: o que foi escolhido ---------- */
+.revisao-escolhas { margin: 0.4rem 0 1rem; }
+.revisao-titulo { margin: 0.2rem 0 0.4rem; font-size: 1.05rem; color: var(--ouro-claro); }
+.revisao-grupo { margin: 0 0 0.7rem; }
+.revisao-grupo-cab { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.revisao-grupo-cab h4 { margin: 0; font-family: var(--f-titulo); font-size: 0.95rem; color: var(--osso-claro); }
+.revisao-lista { margin: 0.2rem 0 0; padding: 0; list-style: none; }
+.revisao-lista li { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.1rem 0; border-top: 1px dotted var(--ouro-fio); }
+.revisao-nome { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; min-width: 0; }
+.revisao-lista .criador-custo { flex: none; font-size: 0.9rem; white-space: nowrap; }
+.revisao-lista .app-remover { flex: none; }
+.revisao-vazio { font-style: italic; color: var(--texto-3); }

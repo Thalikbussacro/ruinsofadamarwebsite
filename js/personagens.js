@@ -654,6 +654,7 @@
   function brasao(f, r, classe) {
     var b = el('div', 'brasao' + (classe ? ' ' + classe : '') + ' era-' + (ERAS[f.era] || 'sem') + (f.retrato ? ' com-retrato' : ''));
     if (f.retrato) b.style.backgroundImage = 'url("' + f.retrato + '")';
+    else if (window.avatarUrl) { b.classList.add('com-avatar'); b.style.backgroundImage = 'url("' + window.avatarUrl(f) + '")'; }
     var inicial = el('span', 'brasao-inicial', (String(f.nome || '?').trim()[0] || '?').toUpperCase());
     b.appendChild(inicial);
     var mp = melhorPericia(r);
@@ -1088,6 +1089,10 @@
       ? window.buildWhatsAppUrl(cfg.numero, 'Olá! Montei meu personagem de Adamar:\n\n' + criador.textoFicha(f, r)) : '#';
     if (!r.valida) document.getElementById('f-whats').classList.add('is-disabled');
     document.getElementById('f-baixar').addEventListener('click', function () { baixar(f); });
+    document.getElementById('f-carta').addEventListener('click', function () {
+      document.querySelector('.fx-mais').open = false;
+      if (window.Carta) window.Carta.abrir(f, r, termo);
+    });
     document.getElementById('f-imprimir').addEventListener('click', function () {
       document.querySelector('.fx-mais').open = false;
       window.print();
@@ -1107,10 +1112,10 @@
     }
     desenharPontos();
 
-    // retrato no topo
-    if (f.retrato) {
+    // retrato no topo (sem retrato, o brasão gerado pelo nome)
+    if (f.retrato || window.avatarUrl) {
       var foto = el('div', 'fx-retrato');
-      foto.style.backgroundImage = 'url("' + f.retrato + '")';
+      foto.style.backgroundImage = 'url("' + (f.retrato || window.avatarUrl(f, 'redondo')) + '")';
       foto.setAttribute('role', 'img');
       foto.setAttribute('aria-label', 'Retrato de ' + (f.nome || 'personagem'));
       var quem = document.querySelector('.fx-quem');
@@ -2315,6 +2320,7 @@
         var quem = el('div', 'jg-quem');
         var foto = el('div', 'jg-retrato');
         if (f.retrato) foto.style.backgroundImage = 'url("' + f.retrato + '")';
+        else if (window.avatarUrl) foto.style.backgroundImage = 'url("' + window.avatarUrl(f, 'redondo') + '")';
         else foto.textContent = (String(f.nome || '?').trim()[0] || '?').toUpperCase();
         quem.appendChild(foto);
         var nomeJ = el('div');

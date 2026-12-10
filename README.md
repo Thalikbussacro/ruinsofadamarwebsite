@@ -4,6 +4,10 @@ Site estático do cenário de RPG "Ruínas de Adamar", jogado com GURPS 4e: o mu
 
 - **Cofre de personagens** (`mesa/personagens.html`): grade de personagens estilo seleção de MMO, com painel resumido e ficha completa em tela cheia (menu de seções fixo no computador e em gaveta no celular; o equipamento separa armas roláveis, armadura e mochila). Cada personagem fica guardado no `localStorage` do navegador; dá para baixar e carregar o `.json`, enviar pelo WhatsApp e imprimir em A4.
 - **Criador de personagem** (`mesa/criador.html`): em dois painéis, estilo GCS (a ficha viva à esquerda, as etapas em abas com os catálogos à direita; arrastar um item para a ficha ou usar o +; no celular, alterna entre Ficha e Montar), com pontos como saldo (vantagens custam, desvantagens devolvem, pode sobrar), modelos prontos, janela de escolha para traços com versões, níveis ou custo variável, validação contra as regras e ícone por item.
+- **No criador, o efeito na hora:** ao mudar um atributo, uma faixa embaixo dos atributos mostra o que mudou junto (perícias escolhidas, defesas, PV, PF, Vontade, Per, velocidade, dano e carga), com o antes e o depois.
+- **Brasão gerado** (`js/avatar.js`): quem não tem retrato ganha um brasão tirado do nome (divisão do escudo e cores sempre iguais para o mesmo nome, com a inicial no centro). Aparece no criador, na grade do cofre, no topo da ficha e no modo Jogando. O retrato enviado continua tendo prioridade.
+- **Carta do personagem** (`js/carta.js`): botão "Carta em imagem" na revisão do criador e no menu ⋯ da ficha. Desenha um PNG de 1080 × 1350 (retrato ou brasão, nome, conceito, atributos, PV, PF, Vontade, Per, as melhores perícias, defesas e dano) para mandar no grupo; no celular abre o compartilhar do sistema, no computador baixa a imagem.
+- **App instalável e sem internet** (`manifest.webmanifest`, `sw.js`): no Android e no computador aparece "Instalar o app" no cofre; no iPhone, Compartilhar › Adicionar à Tela de Início. Depois da primeira visita, cofre, criador, área do mestre, NPCs, regras rápidas e combate abrem sem internet.
 - **Na ficha, durante o jogo:** situações (bônus que só valem em certos momentos) se ligam e desligam e entram nas rolagens; cada item tem local (numa mão, nas duas, nas costas, no cinto, vestido, levado, dentro de outro, em casa) e contador de usos; um boneco mostra a proteção de cada parte do corpo e o que está nas mãos, costas e cinto (uma coisa por mão: pôr outra tira a primeira); tabela de carga e força, locais de acerto, pontos por parte, nível relativo das perícias, retrato e qualidade dos itens.
 - **Jogando** (botão no topo da ficha): tudo numa tela, estilo MMO — retrato, PV/PF, situações, o boneco (clicar na arma rola), barra de ação com cada arma (atacar, dano por modo, aparar) e as defesas, atributos e perícias para rolar, o histórico de rolagens e o inventário em quadradinhos (clicar gasta um consumível).
 - **Dois sistemas de regras:** GURPS 4ª ed. (a mesa) e **Adamar RPG** (o sistema próprio, que vai para o jogo). O Adamar RPG é uma cópia viva do GURPS: `data/adamar-rpg/` guarda só o que muda e `js/sistemas.js` monta o conjunto no navegador. Cada ficha guarda o seu sistema (seletor no criador). Quanto já é próprio: `node tools/adamar-rpg.mjs`.
@@ -49,6 +53,10 @@ js/gurps-efeitos.js  texto e etiqueta (aplicado, sempre, condicional, regra) dos
 js/personagens-salvos.js  personagens guardados no navegador (localStorage)
 js/personagens.js    Cofre de personagens: grade estilo seleção de MMO, painel da ficha e ficha completa (mesa/personagens.html)
 js/icones.js         desenha o ícone de um item (window.iconeSvg)
+js/avatar.js         brasão gerado pelo nome para quem não tem retrato (window.avatarUrl, window.avatarSvg)
+js/carta.js          carta do personagem em PNG para compartilhar (window.Carta)
+sw.js                service worker: guarda as páginas da mesa e os arquivos para abrir sem internet
+manifest.webmanifest dados do app instalável (nome, ícones em img/app/, atalhos)
 js/detalhes.js       itens em card compacto + janela de detalhes (window.ItemUI): listas, criador e ficha
 js/boneco.js         o boneco do personagem: proteção por parte do corpo e os lugares (mãos, costas, cinto)
 js/sistemas.js       monta o Adamar RPG (GURPS + diferenças de data/adamar-rpg/) e escolhe o sistema de cada ficha
@@ -166,6 +174,8 @@ Peso, dano, alcance, aparar, proteção e a tabela de dano por ST estão em `dat
 ## Cache
 
 `node tools/versionar.mjs` põe `?v=<hash>` nos links de CSS e JS de todas as páginas, para o navegador (e o celular) pegar a versão nova depois de cada publicação. Rode antes de publicar; `--check` só confere.
+
+O `sw.js` busca as páginas sempre na rede primeiro (sem usar o cache do navegador) e só cai na cópia guardada quando está sem internet; CSS e JS com `?v=` vêm do cache e a versão antiga é apagada quando chega a nova. Por isso uma publicação nova aparece na próxima abertura com internet. Para forçar tudo do zero, trocar o nome `CACHE` no topo do `sw.js`.
 
 ## Hospedar
 

@@ -591,9 +591,14 @@
   // retrato: a imagem escolhida é reduzida (lado maior 256 px) e guardada na ficha como data URL
   var caixaRetrato = document.getElementById('c-retrato');
   var tirarRetrato = document.getElementById('c-retrato-tirar');
+  // sem foto, mostra o brasão gerado pelo nome (muda junto com o nome)
+  var retratoMostrado = null;
   function mostrarRetrato() {
-    caixaRetrato.style.backgroundImage = ficha.retrato ? 'url("' + ficha.retrato + '")' : '';
-    caixaRetrato.classList.toggle('vazio', !ficha.retrato);
+    var url = ficha.retrato || (window.avatarUrl ? window.avatarUrl(ficha, 'redondo') : '');
+    retratoMostrado = ficha.retrato ? 'foto:' + ficha.retrato.length : 'nome:' + (ficha.nome || '');
+    caixaRetrato.style.backgroundImage = url ? 'url("' + url + '")' : '';
+    caixaRetrato.classList.toggle('vazio', !url);
+    caixaRetrato.classList.toggle('gerado', !ficha.retrato && !!url);
     tirarRetrato.hidden = !ficha.retrato;
   }
   document.getElementById('c-retrato-arquivo').addEventListener('change', function (ev) {
@@ -617,7 +622,10 @@
     img.src = url;
   });
   tirarRetrato.addEventListener('click', function () { ficha.retrato = ''; mostrarRetrato(); mudou(); });
-  atualizadores.push(function () { if ((caixaRetrato.style.backgroundImage !== '') !== !!ficha.retrato) mostrarRetrato(); });
+  atualizadores.push(function () {
+    var agora = ficha.retrato ? 'foto:' + ficha.retrato.length : 'nome:' + (ficha.nome || '');
+    if (agora !== retratoMostrado) mostrarRetrato();
+  });
   mostrarRetrato();
 
   // sistema de regras: trocar recarrega o criador com o outro conjunto (a ficha e o que já foi escolhido vão junto)
@@ -733,6 +741,54 @@
     var vindos = r.efeitos_fixos.map(function (e) { return sinal(e.valor) + ' ' + (ALVO[e.ref] || e.ref) + ' de ' + e.traco; });
     document.getElementById('c-derivadas').textContent = 'Esquiva ' + r.combate.defesas.esquiva + ' (com carga e escudo) · Base de Carga ' + num(r.base_carga) + ' kg' +
       (vindos.length ? ' · já contando ' + vindos.join(', ') : '');
+  });
+
+  // efeito na hora: ao mudar um atributo ou uma secundária, mostra o que mudou junto (perícias, defesas, PV, PF…)
+  var efeitoEl = document.getElementById('c-efeito');
+  var fotoAnterior = null;
+  var TEXTO_EFEITO = efeitoEl.textContent;
+  var efeitoRecomeca = false; // modelo aplicado, ficha aberta ou limpa: não é uma mudança feita nos atributos
+  function fotoDa(r) {
+    var v = r.valores, d = r.combate.defesas, f = { base: JSON.stringify([ficha.atributos, ficha.ajustes]), atr: {}, itens: [] };
+    R.atributos.forEach(function (a) { f.atr[a.id] = ficha.atributos[a.id]; });
+    function item(chave, nome, valor) { f.itens.push({ chave: chave, nome: nome, valor: valor }); }
+    r.pericias.forEach(function (p) {
+      if (!p.pericia || p.nh == null) return;
+      var esp = p.sel.especializacao && p.sel.especializacao !== p.pericia.nome ? ' (' + p.sel.especializacao + ')' : '';
+      item('p:' + p.pericia.id + esp, p.pericia.nome + esp, p.nh);
+    });
+    item('esquiva', 'Esquiva', d.esquiva);
+    if (d.aparar != null) item('aparar', 'Aparar', d.aparar);
+    if (d.bloqueio != null) item('bloqueio', 'Bloqueio', d.bloqueio);
+    [['pv', 'PV'], ['pf', 'PF'], ['vontade', 'Vontade'], ['per', 'Per'], ['velocidade', 'Velocidade'], ['deslocamento', 'Deslocamento']].forEach(function (x) { item(x[0], x[1], v[x[0]]); });
+    if (r.combate.dano_basico) { item('gdp', termo('GdP'), r.combate.dano_basico.gdp); item('geb', termo('GeB'), r.combate.dano_basico.geb); }
+    item('carga', 'Base de Carga', num(r.base_carga) + ' kg');
+    return f;
+  }
+  function seta(a, b) { return (typeof a === 'number' ? num(a) : a) + ' → ' + (typeof b === 'number' ? num(b) : b); }
+  atualizadores.push(function (r) {
+    var nova = fotoDa(r);
+    var antes = fotoAnterior;
+    fotoAnterior = nova;
+    if (efeitoRecomeca) { efeitoRecomeca = false; efeitoEl.textContent = TEXTO_EFEITO; return; }
+    if (!antes || antes.base === nova.base) return;
+    var partes = [];
+    R.atributos.forEach(function (a) { if (antes.atr[a.id] !== nova.atr[a.id]) partes.push(termo(a.sigla || a.id.toUpperCase()) + ' ' + seta(antes.atr[a.id], nova.atr[a.id])); });
+    var velhos = {};
+    antes.itens.forEach(function (x) { velhos[x.chave] = x.valor; });
+    var mudou = nova.itens.filter(function (x) { return x.chave in velhos && velhos[x.chave] !== x.valor; });
+    var pericias = mudou.filter(function (x) { return x.chave.indexOf('p:') === 0; });
+    var resto = mudou.filter(function (x) { return x.chave.indexOf('p:') !== 0; });
+    efeitoEl.textContent = '';
+    if (partes.length) efeitoEl.appendChild(el('strong', null, partes.join(', ') + ': '));
+    var textos = pericias.slice(0, 6).map(function (x) { return x.nome + ' ' + seta(velhos[x.chave], x.valor); });
+    if (pericias.length > 6) textos.push('e mais ' + (pericias.length - 6) + (pericias.length - 6 === 1 ? ' perícia' : ' perícias'));
+    textos = textos.concat(resto.map(function (x) { return x.nome + ' ' + seta(velhos[x.chave], x.valor); }));
+    efeitoEl.appendChild(document.createTextNode(textos.length ? textos.join(' · ') + '.' : 'só o custo muda.'));
+    if (partes.length && !r.pericias.length) efeitoEl.appendChild(el('span', 'efeito-dica', ' As perícias ligadas a esse atributo sobem junto quando forem escolhidas.'));
+    efeitoEl.classList.remove('efeito-novo');
+    void efeitoEl.offsetWidth; // reinicia o destaque
+    efeitoEl.classList.add('efeito-novo');
   });
 
   // ---------- 3. sociedade e idiomas ----------
@@ -2100,6 +2156,9 @@
     whats.classList.toggle('is-disabled', !r.valida);
     whats.setAttribute('aria-disabled', r.valida ? 'false' : 'true');
   });
+  document.getElementById('c-carta').addEventListener('click', function () {
+    if (window.Carta && ultimo) window.Carta.abrir(ficha, ultimo, termo);
+  });
   whats.addEventListener('click', function (ev) {
     if (ultimo && !ultimo.valida) { ev.preventDefault(); avisar('Resolver as pendências antes de enviar.'); }
   });
@@ -2217,6 +2276,7 @@
   });
 
   function desenharTudo() {
+    efeitoRecomeca = true;
     desenharModelos();
     mostrarComoFunciona();
     camposTexto.forEach(function (c) { c.value = ficha[c.getAttribute('data-campo')] || ''; });

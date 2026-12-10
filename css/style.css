@@ -2663,6 +2663,8 @@ body.arrastando .app-lado { outline: 2px dashed var(--ouro-linha); outline-offse
 .fx-retrato { flex: none; width: 2.6rem; height: 2.6rem; background: center / cover no-repeat; border: 1px solid var(--ouro-linha); border-radius: 50%; }
 .brasao.com-retrato { background: center / cover no-repeat; }
 .brasao.com-retrato > * { display: none; }
+.brasao.com-avatar { background: center / contain no-repeat; border: 0; clip-path: none; }
+.brasao.com-avatar > * { display: none; }
 /* ficha: situações ligáveis, faixa do que está valendo, carga, força, local e usos dos itens */
 .fx-ligadas { position: sticky; top: -1rem; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; margin: -0.2rem 0 0.8rem; padding: 0.45rem 0.6rem; background: #2a1814; border: 1px solid var(--brasa); }
 .fx-ligadas[hidden] { display: none; }
@@ -3354,3 +3356,27 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 .modelos-grupo > summary h2 { margin: 0; }
 .modelos-grupo[open] > summary { margin-bottom: 0.4rem; }
 .modelos-grupo .field-hint { margin: 0 0 0.3rem; }
+
+/* ---------- aplicativo: botão de instalar ---------- */
+.instalar-app { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0.8rem 0 0; }
+.instalar-app:empty { display: none; }
+
+/* ---------- criador: efeito na hora de cada atributo ---------- */
+.efeito-atributo { margin: 0.6rem 0 0.2rem; padding: 0.55rem 0.8rem; font-size: 0.98rem; line-height: 1.45; color: var(--texto-2); background: rgba(201, 171, 107, 0.07); border-left: 3px solid var(--ouro-linha); }
+.efeito-atributo strong { color: var(--ouro-claro); }
+.efeito-atributo .efeito-dica { color: var(--texto-3); font-style: italic; }
+.efeito-atributo.efeito-novo { animation: efeito-brilho 1.2s ease-out; }
+@keyframes efeito-brilho { from { background: rgba(201, 171, 107, 0.28); } to { background: rgba(201, 171, 107, 0.07); } }
+@media (prefers-reduced-motion: reduce) { .efeito-atributo.efeito-novo { animation: none; } }
+
+/* carta do personagem em imagem */
+.carta-dialogo { width: min(30rem, calc(100vw - 1.5rem)); }
+.carta-cab { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.carta-cab h2 { margin: 0; font-size: 1.3rem; color: var(--ouro-claro); }
+.carta-fechar { flex: none; width: 2.75rem; height: 2.75rem; padding: 0; font-size: 1.5rem; }
+.carta-dica { margin: 0.4rem 0 0.8rem; }
+.carta-previa { display: grid; place-items: center; min-height: 12rem; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--ouro-fio); }
+.carta-img { display: block; width: 100%; height: auto; }
+.carta-gerando { margin: 0; color: #a39780; font-style: italic; }
+.carta-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.9rem; }
+.carta-pe .btn { flex: 1 1 10rem; }

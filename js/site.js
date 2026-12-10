@@ -309,7 +309,41 @@
     });
   }
 
+  // ---------- aplicativo: service worker (sw.js) e botão de instalar ----------
+  // Sem internet, o Cofre, o criador, a área do mestre e as regras abrem pela cópia guardada.
+  // O botão "Instalar o app" aparece onde houver [data-instalar-app] quando o navegador oferece instalar.
+  function prepararApp() {
+    if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register(ROOT + 'sw.js').catch(function () { /* sem app, o site segue normal */ });
+    });
+    var pedido = null;
+    var instalado = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+    function lugares() { return Array.prototype.slice.call(document.querySelectorAll('[data-instalar-app]')); }
+    function mostrar() {
+      lugares().forEach(function (box) {
+        box.textContent = '';
+        if (instalado) return;
+        if (pedido) {
+          var b = el('button', { className: 'btn btn-primary', type: 'button', text: 'Instalar o app' });
+          b.addEventListener('click', function () {
+            pedido.prompt();
+            pedido.userChoice.then(function () { pedido = null; mostrar(); });
+          });
+          box.appendChild(b);
+          box.appendChild(el('span', { className: 'field-hint', text: 'Fica com ícone na tela inicial e funciona sem internet.' }));
+        } else if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+          box.appendChild(el('span', { className: 'field-hint', text: 'Para instalar no iPhone: Compartilhar › Adicionar à Tela de Início.' }));
+        }
+      });
+    }
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; mostrar(); });
+    window.addEventListener('appinstalled', function () { instalado = true; pedido = null; mostrar(); });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mostrar); else mostrar();
+  }
+
   marcarSecao();
+  prepararApp();
   var header = renderHeader();
   renderFooter();
   setupMenu(header);

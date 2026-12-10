@@ -1,0 +1,23 @@
+{
+  "name": "Ruínas de Adamar",
+  "short_name": "Adamar",
+  "description": "Cofre de personagens, criador de ficha e área do mestre do Adamar RPG. Funciona sem internet.",
+  "lang": "pt-BR",
+  "start_url": "mesa/personagens.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a1714",
+  "theme_color": "#1a1714",
+  "icons": [
+    { "src": "img/app/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/app/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/app/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Meus personagens", "url": "mesa/personagens.html" },
+    { "name": "Criar personagem", "url": "mesa/criador.html" },
+    { "name": "Área do mestre", "url": "mesa/mestre.html" },
+    { "name": "NPCs prontos", "url": "mesa/npcs.html" }
+  ]
+}

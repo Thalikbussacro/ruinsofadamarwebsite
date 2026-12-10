@@ -226,6 +226,7 @@
   // Marcas nas etapas. Erro (contra as regras) aparece sempre, com número; o que só falta preencher
   // vira "○" até a pessoa tentar salvar ou abrir a revisão, e aí passa a mostrar o número.
   var mostrarIncompletos = false;
+  var ETAPAS_DE_PONTOS = ['atributos', 'sociedade', 'vantagens', 'desvantagens', 'pericias'];
   function daEtapa(lista, id) {
     return lista.filter(function (e) { return e.etapa === id || (id === 'revisao' && e.etapa === 'geral'); });
   }
@@ -242,16 +243,23 @@
       else { b.marca.textContent = ''; b.marca.className = 'app-etapa-marca'; b.marca.title = ''; }
     });
     var id = botoesEtapa[atual].id;
-    var probs = daEtapa(r.problemas, id);
+    var probs = daEtapa(r.problemas, id).concat(ETAPAS_DE_PONTOS.indexOf(id) !== -1 ? r.problemas.filter(function (e) { return e.etapa === 'geral'; }) : []);
     var incs = mostrarIncompletos ? daEtapa(r.incompletos, id) : [];
     var n = probs.length, inc = incs.length;
     botoesEtapa.forEach(function (be) {
       if (!be.problemas) return;
-      var lista = daEtapa(r.problemas, be.id).concat(mostrarIncompletos ? daEtapa(r.incompletos, be.id) : []);
+      // problemas da etapa; nas etapas que gastam pontos, também o saldo negativo (que é da ficha toda);
+      // depois o que falta preencher e, por último, os avisos (coisas para combinar com o narrador)
+      var gerais = ETAPAS_DE_PONTOS.indexOf(be.id) !== -1 ? r.problemas.filter(function (e) { return e.etapa === 'geral'; }) : [];
+      var lista = daEtapa(r.problemas, be.id).concat(gerais, mostrarIncompletos ? daEtapa(r.incompletos, be.id) : []);
       be.problemas.textContent = '';
       lista.forEach(function (e) {
         be.problemas.appendChild(el('li', e.tipo === 'erro' ? 'tem-erro' : 'tem-pendente', (e.tipo === 'erro' ? 'Problema: ' : 'Falta: ') + e.texto));
       });
+      daEtapa(r.avisos, be.id).forEach(function (e) {
+        be.problemas.appendChild(el('li', 'tem-aviso', 'Aviso: ' + e.texto));
+      });
+      be.problemas.classList.toggle('so-avisos', !lista.length);
     });
     var rod = document.getElementById('c-rodape-status');
     // o texto de cada problema está no topo da etapa; o rodapé só conta e aponta para lá

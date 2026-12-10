@@ -3385,3 +3385,5 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 .etapa-problemas { margin: 0.5rem 0 0.4rem; padding: 0.5rem 0.75rem; background: rgba(134, 39, 31, 0.16); border-left: 3px solid #e08a5e; }
 .etapa-problemas li { font-size: 0.95rem; line-height: 1.4; }
 .etapa-problemas .tem-erro { color: #f0a37e; }
+.etapa-problemas .tem-aviso { color: var(--ouro-claro); }
+.etapa-problemas.so-avisos { background: rgba(168, 136, 74, 0.12); border-left-color: var(--ouro); }

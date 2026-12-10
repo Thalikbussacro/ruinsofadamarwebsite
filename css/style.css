@@ -3347,3 +3347,10 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 .npc-modal-corpo li { margin: 0; }
 .npc-modal-acoes:empty { display: none; }
 .npc-modal-acoes .btn { min-height: 2.6rem; padding: 0.35rem 0.8rem; font-size: 0.82rem; }
+
+/* ---------- criador: "Do zero" é o padrão; modelos recolhidos ---------- */
+.modelo.atual { border-color: var(--ouro-linha); background: rgba(201, 171, 107, 0.1); cursor: default; }
+.modelos-grupo { margin-top: 0.6rem; }
+.modelos-grupo > summary h2 { margin: 0; }
+.modelos-grupo[open] > summary { margin-bottom: 0.4rem; }
+.modelos-grupo .field-hint { margin: 0 0 0.3rem; }

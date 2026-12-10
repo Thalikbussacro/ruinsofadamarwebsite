@@ -43,7 +43,7 @@
           '<li><strong>Equipamento:</strong> o que leva, comprado em coroas.</li>' +
           '<li><strong>Revisão:</strong> conferir, salvar e enviar ao narrador.</li></ol>' +
           '<p>A diferença mais importante: <strong>vantagens e desvantagens dizem quem o personagem é; perícias dizem o que ele aprendeu a fazer.</strong></p>' +
-          dica('<p>Começar por um <strong>modelo pronto</strong> (Caçador, Soldado, Curandeira, Ladrão, Erudito, Mercador). Ele vem montado e serve de exemplo; depois é só trocar o que não combinar com a ideia.</p>') +
+          dica('<p>A ficha começa em branco. Para ver um exemplo montado, abrir <strong>Começar a partir de um modelo</strong> (Caçador, Soldado, Curandeira, Ladrão, Erudito, Mercador) e trocar depois o que não combinar com a ideia.</p>') +
           '<p>Ao abrir cada etapa pela primeira vez, aparece uma explicação como esta, com exemplos.</p>'
       }
     ];
@@ -55,7 +55,7 @@
           '<p>Antes dos números vem a ideia. Uma frase basta: o que o personagem faz da vida, de onde vem, o que quer.</p>' +
           ex('Exemplos de frase', '<ul><li>Caçador de Montar que perdeu o irmão nas minas.</li><li>Curandeira que aprendeu com as freiras e foge de uma dívida.</li><li>Filho de mercador que prefere a estrada ao balcão.</li></ul>') +
           '<h3>Modelos prontos</h3>' +
-          '<p>Escolher um modelo preenche atributos, vantagens, desvantagens, perícias e equipamento de uma vez. Tudo pode ser mudado depois. <strong>Do zero</strong> deixa a ficha em branco.</p>' +
+          '<p>A ficha começa <strong>do zero</strong>, em branco. Em <strong>Começar a partir de um modelo</strong>, escolher um personagem pronto preenche atributos, vantagens, desvantagens, perícias e equipamento de uma vez. Tudo pode ser mudado depois.</p>' +
           '<h3>Nome, era e origem</h3>' +
           '<p>O narrador usa esses campos para encaixar o personagem no mundo. Aparência e história são opcionais, mas ajudam muito à mesa: dão ao narrador ganchos para a aventura.</p>' +
           dica('<p>Na primeira ficha, escolher o modelo mais próximo da ideia e ajustar aos poucos nas próximas etapas.</p>')
@@ -65,10 +65,10 @@
         html:
           '<p>São quatro números que medem o personagem por inteiro. Quase todo o resto da ficha sai deles.</p>' +
           '<ul class="guia-lista">' +
-          '<li><strong>ST, Força:</strong> carregar peso, o dano dos golpes corpo a corpo, os Pontos de Vida.</li>' +
-          '<li><strong>DX, Destreza:</strong> agilidade e mãos. É a base das perícias de luta, de arco, de furtividade e de trabalhos finos.</li>' +
-          '<li><strong>IQ, Inteligência:</strong> raciocínio e memória. É a base das perícias de saber e de lidar com gente. Vontade e Percepção saem dela.</li>' +
-          '<li><strong>HT, Vitalidade:</strong> resistir a doença, veneno, frio e cansaço.</li></ul>' +
+          '<li><strong>FOR, Força:</strong> carregar peso, o dano dos golpes corpo a corpo, os Pontos de Vida.</li>' +
+          '<li><strong>DES, Destreza:</strong> agilidade e mãos. É a base das perícias de luta, de arco, de furtividade e de trabalhos finos.</li>' +
+          '<li><strong>INT, Inteligência:</strong> raciocínio e memória. É a base das perícias de saber e de lidar com gente. Vontade e Percepção saem dela.</li>' +
+          '<li><strong>VIT, Vitalidade:</strong> resistir a doença, veneno, frio e cansaço.</li></ul>' +
           '<h3>O que cada valor quer dizer</h3>' +
           '<ul class="guia-lista"><li><strong>10:</strong> a média de uma pessoa comum. Não custa nada.</li>' +
           '<li><strong>8 ou 9:</strong> fraco nisso. Devolve pontos, mas pesa em tudo que depende do atributo.</li>' +
@@ -76,10 +76,10 @@
           '<li><strong>13 ou 14:</strong> muito bom; gente assim chama atenção.</li>' +
           '<li><strong>15 ou mais:</strong> excepcional, raro.</li></ul>' +
           '<p><strong>Custo:</strong> ' + c.custoAtributos + '</p>' +
-          ex('Exemplos dos modelos', '<ul><li><strong>Soldado:</strong> ST 12, DX 12 e HT 12, forte, ágil e resistente. IQ 10, comum.</li><li><strong>Curandeira:</strong> IQ 12, o resto perto da média.</li><li><strong>Erudito:</strong> IQ 13 e HT 9. Sabe muito e cansa fácil.</li></ul>') +
+          ex('Exemplos dos modelos', '<ul><li><strong>Soldado:</strong> FOR 12, DES 12 e VIT 12, forte, ágil e resistente. INT 10, comum.</li><li><strong>Curandeira:</strong> INT 12, o resto perto da média.</li><li><strong>Erudito:</strong> INT 13 e VIT 9. Sabe muito e cansa fácil.</li></ul>') +
           '<h3>Características secundárias</h3>' +
           '<p>Pontos de Vida, Vontade, Percepção e Pontos de Fadiga saem dos atributos. Na primeira ficha, deixar como estão.</p>' +
-          dica('<p>Subir 1 ou 2 atributos ligados ao conceito e não passar de 13 ou 14 no começo. DX e IQ custam mais porque as perícias dependem deles.</p>')
+          dica('<p>Subir 1 ou 2 atributos ligados ao conceito e não passar de 13 ou 14 no começo. DES e INT custam mais porque as perícias dependem deles.</p>')
       },
       sociedade: {
         titulo: 'Sociedade: o lugar no mundo',
@@ -137,7 +137,7 @@
           '<p>Agora o treino: lutar com espada, atirar com arco, se esconder, curar, negociar, rastrear. As <strong>profissões</strong> também são perícias: Ferreiro, Carpintaria, Culinária, Comércio.</p>' +
           '<h3>O número que se rola: NH</h3>' +
           '<p>Cada perícia sai de um atributo e tem uma dificuldade (Fácil, Média, Difícil, Muito Difícil). Somando o atributo e os pontos gastos, chega-se ao <strong>NH</strong>, o número a rolar.</p>' +
-          ex('Exemplo', '<p>Com DX 12 e ' + c.exemploPontos + ' pontos em <strong>Arco</strong> (DX/Média), o NH fica <strong>' + c.exemploNH + '</strong>. Ao atirar, rolam-se 3 dados: ' + c.exemploNH + ' ou menos acerta.</p>') +
+          ex('Exemplo', '<p>Com DES 12 e ' + c.exemploPontos + ' pontos em <strong>Arco</strong> (DES/Média), o NH fica <strong>' + c.exemploNH + '</strong>. Ao atirar, rolam-se 3 dados: ' + c.exemploNH + ' ou menos acerta.</p>') +
           '<p><strong>Custo:</strong> ' + c.custoPericias + '</p>' +
           '<p>Sem a perícia, algumas coisas ainda podem ser tentadas com o atributo e uma penalidade; o catálogo mostra o valor como “sem treino”. Fica bem mais difícil.</p>' +
           ex('Exemplo de conjunto', '<p>O Caçador tem <strong>Arco</strong> e <strong>Sobrevivência</strong> como principais e, de apoio, Rastreamento, Furtividade, Camuflagem, Faca e Primeiros Socorros.</p>') +

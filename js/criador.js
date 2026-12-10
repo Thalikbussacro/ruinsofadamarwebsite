@@ -254,7 +254,7 @@
       var lista = daEtapa(r.problemas, be.id).concat(gerais, mostrarIncompletos ? daEtapa(r.incompletos, be.id) : []);
       be.problemas.textContent = '';
       lista.forEach(function (e) {
-        be.problemas.appendChild(el('li', e.tipo === 'erro' ? 'tem-erro' : 'tem-pendente', (e.tipo === 'erro' ? 'Problema: ' : 'Falta: ') + e.texto));
+        be.problemas.appendChild(el('li', e.tipo === 'erro' ? 'tem-erro' : 'tem-pendente', (e.tipo === 'erro' ? 'Problema: ' : 'A preencher: ') + e.texto));
       });
       daEtapa(r.avisos, be.id).forEach(function (e) {
         be.problemas.appendChild(el('li', 'tem-aviso', 'Aviso: ' + e.texto));
@@ -318,9 +318,19 @@
     var dm = antes.dinheiro - ultimo.dinheiro_restante;
     var custo = dp > 0 ? 'custou ' + dp : dp < 0 ? 'devolveu ' + (-dp) : dm > 0 ? moeda(dm) : '';
     caixaAviso.textContent = nome + ' na ficha' + (custo ? ' · ' + custo : '');
+    caixaAviso.classList.remove('tem-erro');
     caixaAviso.classList.add('visivel');
     clearTimeout(tempoAviso);
     tempoAviso = setTimeout(function () { caixaAviso.classList.remove('visivel'); }, 2200);
+  }
+  // recado mais longo (salvar, pendências): mesma caixa, fica 4 s
+  function recado(texto, erro) {
+    if (!caixaAviso) return;
+    caixaAviso.textContent = texto;
+    caixaAviso.classList.toggle('tem-erro', !!erro);
+    caixaAviso.classList.add('visivel');
+    clearTimeout(tempoAviso);
+    tempoAviso = setTimeout(function () { caixaAviso.classList.remove('visivel', 'tem-erro'); }, 4000);
   }
   function fotoSaldo() { return ultimo ? { restante: ultimo.restante, dinheiro: ultimo.dinheiro_restante } : null; }
   // os títulos das seções da ficha levam ao catálogo da etapa
@@ -2169,6 +2179,15 @@
   atualizadores.push(function (r) { desenharEscolhas(document.getElementById('c-escolhas'), r); });
 
   var texto = document.getElementById('c-texto');
+  // na revisão, as pendências e os avisos sobem para o topo, abaixo do status (no celular a lista ficava longe)
+  (function () {
+    var st = document.getElementById('c-revisao-status');
+    var errosUl = document.getElementById('c-erros'), avisosUl = document.getElementById('c-avisos');
+    errosUl.classList.add('etapa-problemas', 'revisao-pendencias');
+    avisosUl.classList.add('etapa-problemas', 'so-avisos');
+    st.parentNode.insertBefore(avisosUl, st.nextSibling);
+    st.parentNode.insertBefore(errosUl, st.nextSibling);
+  })();
   var whats = document.getElementById('c-whats');
   var copiado = document.getElementById('c-copiado');
   atualizadores.push(function (r) {
@@ -2260,18 +2279,40 @@
     var noCofre = ficha.id_salvo && arquivo.obter(ficha.id_salvo);
     if (noCofre && noCofre.em_jogo) ficha.em_jogo = noCofre.em_jogo;
     var id = arquivo.salvar(ficha);
-    if (!id) { statusSalvo.textContent = 'Não deu para salvar: o navegador está sem espaço ou bloqueado. No cofre, baixe uma cópia de todos e apague personagens antigos ou retratos grandes.'; statusSalvo.className = 'app-status tem-erro'; return; }
+    if (!id) {
+      statusSalvo.textContent = 'Não deu para salvar: o navegador está sem espaço ou bloqueado. No cofre, baixe uma cópia de todos e apague personagens antigos ou retratos grandes.';
+      statusSalvo.className = 'app-status tem-erro';
+      recado('Não deu para salvar: o navegador está sem espaço. No cofre, baixar uma cópia e apagar personagens antigos.', true);
+      return null;
+    }
     ficha.id_salvo = id;
     versaoSalva = assinatura(arquivo.obter(id));
     tentouSalvar = false;
     guardarRascunho();
     atualizar();
+    return id;
   }
   botaoSalvar.addEventListener('click', function () {
-    if (ultimo.valida) { gravar(); return; }
+    if (ultimo.valida) {
+      // salvo: abre a ficha no cofre, pronta para usar
+      var id = gravar();
+      if (!id) return;
+      recado('Salvo no cofre. Abrindo a ficha…');
+      setTimeout(function () { location.href = 'personagens.html?id=' + encodeURIComponent(id); }, 900);
+      return;
+    }
     tentouSalvar = true;
     mostrarIncompletos = true;
     atualizar();
+    // diz o que falta e leva até a etapa do primeiro item; lá ele aparece no topo
+    var primeiro = ultimo.problemas.concat(ultimo.incompletos)[0];
+    var total = ultimo.problemas.length + ultimo.incompletos.length;
+    if (primeiro) {
+      recado('Não salvou: ' + primeiro.texto + (total > 1 ? ' (e mais ' + (total - 1) + ')' : ''), true);
+      mostrarLado('montar');
+      irParaEtapa(primeiro.etapa === 'geral' ? 'revisao' : primeiro.etapa);
+      if (!String(ficha.nome || '').trim() && primeiro.etapa === 'conceito') document.getElementById('c-nome').focus();
+    }
   });
   atualizadores.push(function (r) {
     if (!arquivo) return;

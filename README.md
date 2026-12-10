@@ -15,7 +15,7 @@ Site estático do cenário de RPG "Ruínas de Adamar", jogado com GURPS 4e: o mu
 - **Em jogo** (na ficha): PV, PF, coroas, pontos ganhos (com histórico e desfazer), notas e **diário da sessão** (entradas livres e rolagens registradas com um clique).
 - **Rolador de dados**: clique em atributo, perícia, defesa ou dano na ficha para rolar 3d com sorteio criptográfico; modificador de situação e resultado explicado (margem, crítico).
 - **Ficha de combate**: armas, NH, dano, defesas, carga e proteção, mais ordem de ação e manobras. Usa os números de dano, peso e proteção de `data/gurps/equipamento.json` e `tabela-dano.json`.
-- **Regras rápidas** (`mesa/combate.html`): testes, turno, manobras, ataque, defesas, armadura e locais de acerto, atributos e reservas (VIT, Percepção, PV, PF), tipos de dano, ferimentos, fadiga e um exemplo completo, no vocabulário do Adamar RPG.
+- **Regras rápidas** (`mesa/combate.html`): testes, turno, manobras, ataque, defesas, armadura e locais de acerto, atributos e reservas (VIT, Percepção, PV, PF), tipos de dano, ferimentos, fadiga e um exemplo completo, no vocabulário do Adamar RPG. Cada seção abre e fecha (`details.regra`, com "Abrir tudo"); o índice e os links com `#` abrem a seção certa, e imprimir abre todas. A página de atributos e pontos (`mesa/ficha-gurps.html`) segue o mesmo formato, com a calculadora aberta.
 
 Sem build e sem dependências de npm. É só HTML, CSS e JavaScript puro; o site abre direto de `file://` ou de qualquer host estático.
 

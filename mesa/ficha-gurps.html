@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=7b75b0ce">
+  <link rel="stylesheet" href="../css/style.css?v=eb25b2b7">
   <script src="../js/whatsapp.js?v=dc5d4f61" defer></script>
-  <script src="../js/site.js?v=7b4485f6" defer></script>
+  <script src="../js/site.js?v=fca54945" defer></script>
   <script src="../js/dados-gurps.js?v=d2e2734b" defer></script>
   <script src="../js/dados-adamar-rpg.js?v=9bab11b6" defer></script>
   <script src="../js/sistemas.js?v=5956e545" defer></script>
@@ -29,17 +29,16 @@
         <h1>Atributos e pontos</h1>
         <p class="lede">A base da ficha: quatro atributos, o que deriva deles e quanto custa aprender uma perícia.</p>
       </header>
+      <div class="regras-controle" data-regras-controle></div>
 
-      <section>
-        <h2>Atributos</h2>
+      <details class="regra">
+        <summary><h2>Atributos</h2></summary>
         <p>Todo personagem começa com 10 em cada atributo, que é a média humana e não custa nada. Subir ou descer custa pontos por nível. Em Adamar, lembre que todos são humanos comuns: valores entre 8 e 12 são gente normal, 13 ou 14 já chamam atenção.</p>
         <div id="lista-atributos" class="card-grid grid-atributos"></div>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section>
-        <h2>Calculadora</h2>
+      <details class="regra" open>
+        <summary><h2>Calculadora</h2></summary>
         <p>Ajuste os atributos e, se quiser, compre ou venda características secundárias. O custo total aparece embaixo. Valores fora do comum aparecem como aviso.</p>
         <form id="calc-ficha" class="calc" onsubmit="return false">
           <div class="calc-orcamento">
@@ -83,12 +82,10 @@
           <p id="calc-desvantagens" class="calc-detalhe"></p>
           <ul id="calc-avisos" class="calc-avisos"></ul>
         </div>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section>
-        <h2>Sociedade</h2>
+      <details class="regra">
+        <summary><h2>Sociedade</h2></summary>
         <p id="sociedade-intro"></p>
         <h3>Aparência</h3>
         <div class="table-wrap"><table id="tabela-aparencia"></table></div>
@@ -99,20 +96,16 @@
         <p id="idiomas-intro"></p>
         <div class="table-wrap"><table id="tabela-idiomas"></table></div>
         <p id="culturas-intro"></p>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section>
-        <h2>Carga</h2>
+      <details class="regra">
+        <summary><h2>Carga</h2></summary>
         <p id="carga-intro">Quanto o personagem carrega muda a velocidade e a esquiva. Com a ST da calculadora:</p>
         <div class="table-wrap"><table id="tabela-carga"></table></div>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section>
-        <h2>Custo de perícias</h2>
+      <details class="regra">
+        <summary><h2>Custo de perícias</h2></summary>
         <p id="custo-intro"></p>
         <div class="table-wrap"><table id="tabela-custo"></table></div>
         <div class="calc-pericia">
@@ -132,7 +125,7 @@
           </div>
           <p id="cp-resultado" class="calc-detalhe" aria-live="polite"></p>
         </div>
-      </section>
+      </details>
 
       <nav class="page-links">
         <a rel="prev" href="sugestoes.html">‹ Sugestões aos jogadores</a>

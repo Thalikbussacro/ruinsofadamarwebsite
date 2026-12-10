@@ -13,7 +13,7 @@ Qualquer ajuste ou recurso novo, por menor que seja, não termina no lugar onde 
    - listas de consulta (`mesa/*-gurps.html`), regras rápidas (`mesa/combate.html`), "Quero jogar" (`jogar.html`);
    - texto da ficha para o WhatsApp e a carta em imagem (`textoFicha` em `js/criador-ficha.js`, `js/carta.js`);
    - funcionamento sem internet (`sw.js`): página ou arquivo novo precisa abrir offline.
-2. Ver os recursos que já existem antes de criar outro (recado no rodapé, caixa de problemas no topo das etapas, janelas `dialog`, brasão gerado, ícones) e reaproveitar.
+2. Ver os recursos que já existem antes de criar outro (recado no rodapé, caixa de problemas no topo das etapas, janelas `dialog`, seções de regras que abrem e fecham com `details.regra`, brasão gerado, ícones) e reaproveitar.
 3. Atualizar a documentação que fala do assunto (`README.md`, `docs/jogo/adamar-rpg.md`).
 4. Dizer no PR o que foi revisado e o que ficou de fora de propósito.
 

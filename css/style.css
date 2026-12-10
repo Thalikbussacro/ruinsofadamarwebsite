@@ -3397,3 +3397,18 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 /* a perícia que cada ataque usa, embaixo do nome (cofre, Jogando, revisão do criador) */
 .arma-pericia { display: block; font-size: 0.82rem; font-weight: 400; color: var(--osso-fosco); }
 .jg-arma-pericia { margin: -0.1rem 0 0.25rem; }
+
+/* seções de regras que abrem e fecham (regras rápidas, atributos e pontos) */
+details.regra { margin: 0.6rem 0 0; border: 1px solid var(--ouro-fio); background: rgba(14, 13, 12, 0.35); scroll-margin-top: 4.5rem; }
+details.regra > summary { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.9rem; list-style: none; cursor: pointer; }
+details.regra > summary::-webkit-details-marker { display: none; }
+details.regra > summary::after { content: '▸'; margin-left: auto; font-size: 1.1rem; color: var(--ouro); transition: transform 0.15s; }
+details.regra[open] > summary::after { transform: rotate(90deg); }
+details.regra > summary h2 { margin: 0; font-size: 1.15rem; }
+details.regra > summary:hover h2 { color: var(--ouro-claro); }
+details.regra > :not(summary) { margin-left: 0.9rem; margin-right: 0.9rem; }
+details.regra[open] { padding-bottom: 0.6rem; }
+.regras-controle { margin: 0.8rem 0 0; text-align: right; }
+.regras-controle:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { details.regra > summary::after { transition: none; } }
+@media print { details.regra { border: 0; background: none; } details.regra > summary::after { content: none; } }

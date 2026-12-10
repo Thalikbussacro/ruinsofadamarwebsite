@@ -7,7 +7,7 @@
       "nome": "Força",
       "base": 10,
       "custo_por_nivel": 10,
-      "resumo": "Poder físico: dano corpo a corpo, peso que carrega, Pontos de Vida.",
+      "resumo": "Poder físico: dano corpo a corpo e peso que carrega. Os Pontos de Vida começam iguais à ST.",
       "ref": {
         "livro": "modulo-basico",
         "pagina": 14
@@ -43,7 +43,7 @@
       "nome": "Vitalidade",
       "base": 10,
       "custo_por_nivel": 10,
-      "resumo": "Saúde e resistência: doenças, venenos, fadiga; base dos Pontos de Fadiga.",
+      "resumo": "Saúde e resistência: o número que se rola contra veneno, doença, frio, desmaio e morte. Os Pontos de Fadiga começam iguais à HT.",
       "ref": {
         "livro": "modulo-basico",
         "pagina": 15
@@ -106,7 +106,7 @@
         "de": "st",
         "valor": 0.3
       },
-      "resumo": "Quanto dano o corpo aguenta. Começa igual à ST.",
+      "resumo": "Reserva que diminui com o dano. Começa igual à ST. Com PV baixo, o personagem rola HT para continuar de pé.",
       "ref": {
         "livro": "modulo-basico",
         "pagina": 16
@@ -141,7 +141,7 @@
         "valor": 20,
         "reducao_maxima": 4
       },
-      "resumo": "Atenção aos arredores; usada nos testes de sentidos. Começa igual à IQ.",
+      "resumo": "Número que se rola para os sentidos: ver, ouvir, sentir cheiro. Começa igual à IQ e pode ser ajustada à parte.",
       "ref": {
         "livro": "modulo-basico",
         "pagina": 16
@@ -159,7 +159,7 @@
         "de": "ht",
         "valor": 0.3
       },
-      "resumo": "Energia para esforço, viagem e magia. Começa igual à HT.",
+      "resumo": "Reserva que diminui com o cansaço: corrida, marcha, fome, sono e magia. Começa igual à HT e volta com descanso.",
       "ref": {
         "livro": "modulo-basico",
         "pagina": 16

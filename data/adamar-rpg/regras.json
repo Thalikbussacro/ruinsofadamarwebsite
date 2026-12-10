@@ -7,7 +7,7 @@
       "nome": "Força",
       "base": 10,
       "custo_por_nivel": 10,
-      "resumo": "Poder físico: dano corpo a corpo, peso que carrega, Pontos de Vida."
+      "resumo": "Poder físico: dano corpo a corpo e peso que carrega. Os Pontos de Vida começam iguais à FOR."
     },
     {
       "id": "dx",
@@ -31,7 +31,7 @@
       "nome": "Vitalidade",
       "base": 10,
       "custo_por_nivel": 10,
-      "resumo": "Saúde e resistência: doenças, venenos, fadiga; base dos Pontos de Fôlego."
+      "resumo": "Saúde e resistência: o número que se rola contra veneno, doença, frio, desmaio e morte. Os Pontos de Fadiga começam iguais à VIT."
     }
   ],
   "status": {

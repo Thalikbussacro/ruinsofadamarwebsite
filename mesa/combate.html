@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Regras rápidas — Ruínas de Adamar</title>
-  <meta name="description" content="Regras rápidas do Adamar RPG: testes, turno, manobras, ataque, defesas, armadura, tipos de dano, ferimentos e fadiga, com um exemplo completo.">
+  <meta name="description" content="Regras rápidas do Adamar RPG: testes, turno, manobras, ataque, defesas, armadura, tipos de dano, atributos e reservas (VIT, Percepção, PV e PF), ferimentos e fadiga, com um exemplo completo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css?v=e0eb7c8e">
   <script src="../js/whatsapp.js?v=dc5d4f61" defer></script>
   <script src="../js/site.js?v=8f15e655" defer></script>
-  <script src="../js/dados-gurps.js?v=82cffdb1" defer></script>
-  <script src="../js/dados-adamar-rpg.js?v=3a3648df" defer></script>
+  <script src="../js/dados-gurps.js?v=d2e2734b" defer></script>
+  <script src="../js/dados-adamar-rpg.js?v=2eb3f836" defer></script>
   <script src="../js/sistemas.js?v=5956e545" defer></script>
   <script src="../js/combate.js?v=a8f350ea" defer></script>
 </head>
@@ -28,7 +28,7 @@
       <p>Resumo das regras de testes e de combate do Adamar RPG, na ordem em que as coisas acontecem na mesa. Na dúvida, vale a palavra do narrador. Os números de cada personagem (NH, defesas, dano, NP) já vêm calculados na ficha, no <a href="personagens.html">Cofre</a>, onde dá para clicar e rolar.</p>
 
       <nav class="combate-indice" aria-label="Nesta página">
-        <a href="#testes">Testes</a> · <a href="#turno">Turno</a> · <a href="#manobras">Manobras</a> · <a href="#ataque">Ataque</a> · <a href="#defesa">Defesa</a> · <a href="#armadura">Armadura</a> · <a href="#dano">Dano</a> · <a href="#ferimentos">Ferimentos</a> · <a href="#fadiga">Fadiga</a> · <a href="#exemplo">Exemplo</a>
+        <a href="#testes">Testes</a> · <a href="#reservas">Atributos e reservas</a> · <a href="#turno">Turno</a> · <a href="#manobras">Manobras</a> · <a href="#ataque">Ataque</a> · <a href="#defesa">Defesa</a> · <a href="#armadura">Armadura</a> · <a href="#dano">Dano</a> · <a href="#ferimentos">Ferimentos</a> · <a href="#fadiga">Fadiga</a> · <a href="#exemplo">Exemplo</a>
       </nav>
 
       <section id="testes">
@@ -41,6 +41,32 @@
           <li><strong>Falha crítica:</strong> 17 ou 18, sempre, seja qual for o NH. Algo dá muito errado.</li>
           <li><strong>Disputa:</strong> quando dois personagens se opõem (puxar a mesma corda, esconder e procurar), os dois rolam; vence quem tiver sucesso pela maior margem.</li>
           <li><strong>Sem treino:</strong> perícia que o personagem não tem ainda pode ser tentada pelo atributo ou por uma perícia parecida, com redutor. A ficha mostra o número de cada perícia sem treino.</li>
+        </ul>
+      </section>
+
+      <div class="ornament" aria-hidden="true"></div>
+
+      <section id="reservas">
+        <h2>Atributos e reservas: o que se rola e o que se gasta</h2>
+        <p>Regra dos nomes: <strong>"Pontos de"</strong> é sempre uma reserva que diminui durante o jogo (PV e PF). Os atributos e a Percepção são números contra os quais se rola.</p>
+        <h3>Números que se rolam</h3>
+        <ul>
+          <li><strong>VIT (Vitalidade):</strong> o corpo aguenta? Rolar VIT contra veneno, doença, frio, fome, atordoamento, desmaio e morte. Os PF começam iguais à VIT.</li>
+          <li><strong>Per (Percepção):</strong> os sentidos. Rolar Per para notar uma emboscada, ouvir passos, sentir cheiro de fumaça. Começa igual à INT e pode ser ajustada à parte (um caçador de INT 10 com Per 13). Observação, Rastreamento e Sobrevivência usam Per como base.</li>
+          <li><strong>Vontade:</strong> a mente aguenta? Rolar contra medo, pressão, tortura e para continuar agindo no fim das forças. Começa igual à INT.</li>
+        </ul>
+        <h3>Reservas que diminuem</h3>
+        <ul>
+          <li><strong>PV (Pontos de Vida):</strong> quanto dano o corpo absorve. Começam iguais à FOR, não à VIT: alguém forte e doente tem muitos PV e VIT baixa. Diminuem com ferimentos e voltam devagar, em dias (ver <a href="#ferimentos">Ferimentos</a>).</li>
+          <li><strong>PF (Pontos de Fadiga):</strong> energia, não ferimento. Diminuem com corrida, marcha, luta longa, fome, sede, falta de sono e magia. Começam iguais à VIT e voltam rápido com descanso (ver <a href="#fadiga">Fadiga</a>).</li>
+        </ul>
+        <h3>Na mesa, para não confundir</h3>
+        <ul>
+          <li>Levou uma espadada: tirar dos <strong>PV</strong>.</li>
+          <li>Correu uma hora fugindo dos lobos: tirar dos <strong>PF</strong>.</li>
+          <li>O veneno da víbora entrou: rolar <strong>VIT</strong>.</li>
+          <li>Tem alguém escondido no mato: rolar <strong>Per</strong>.</li>
+          <li>As duas se encontram quando os PV ficam baixos: aí é a VIT que decide se o personagem continua consciente e vivo.</li>
         </ul>
       </section>
 
@@ -217,9 +243,9 @@
       <div class="ornament" aria-hidden="true"></div>
 
       <section id="fadiga">
-        <h2>Cansaço (PF)</h2>
+        <h2>Fadiga (PF)</h2>
         <ul>
-          <li><strong>Menos de 1/3 dos PF:</strong> muito cansado. Deslocamento, Esquiva e FOR pela metade (não mudos PV nem dano).</li>
+          <li><strong>Menos de 1/3 dos PF:</strong> muito cansado. Deslocamento, Esquiva e FOR pela metade (não muda PV nem dano).</li>
           <li><strong>PF 0 ou menos:</strong> à beira do colapso. Cada ponto de PF perdido tira também 1 de PV, e é preciso um teste de Vontade antes de qualquer manobra que não seja Fazer Nada.</li>
           <li><strong>−1× os PF:</strong> desmaia de exaustão e só acorda quando os PF voltarem a ser positivos.</li>
           <li><strong>Descanso:</strong> recupera 1 de PF a cada 10 minutos (ler, falar e pensar não atrapalham).</li>

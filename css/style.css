@@ -3114,7 +3114,7 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 }
 
 /* ---------- 24. Área do mestre ---------- */
-.page-mestre, .mestre-editor { --texto-2: #c4b89f; --texto-3: #a39780; --fundo-card: rgba(255, 244, 220, 0.035); --fundo-card-hover: rgba(255, 244, 220, 0.06); --linha-app: rgba(201, 171, 107, 0.3); }
+.page-mestre, .mestre-editor, .npc-modal { --texto-2: #c4b89f; --texto-3: #a39780; --fundo-card: rgba(255, 244, 220, 0.035); --fundo-card-hover: rgba(255, 244, 220, 0.06); --linha-app: rgba(201, 171, 107, 0.3); }
 .mestre-abas { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; margin: 0.6rem 0 1rem; padding: 0.35rem 0; background: #1a1714; border-bottom: 1px solid var(--linha-app); }
 .mestre-abas button { position: relative; min-height: 2.75rem; padding: 0.3rem 0.1rem; font-family: var(--f-titulo); font-size: clamp(0.74rem, 3.3vw, 0.95rem); letter-spacing: 0; color: var(--texto-2); background: var(--fundo-card); border: 1px solid transparent; cursor: pointer; }
 .mestre-abas button[aria-selected="true"] { color: #1b140c; background: var(--ouro-claro); }
@@ -3315,3 +3315,35 @@ body.modo-jogando .fx-conteudo > .lede { display: none; }
 .revisao-lista .criador-custo { flex: none; font-size: 0.9rem; white-space: nowrap; }
 .revisao-lista .app-remover { flex: none; }
 .revisao-vazio { font-style: italic; color: var(--texto-3); }
+
+/* ---------- ficha do NPC em modal (js/npc-ficha.js) ---------- */
+.npc-modal-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; padding-right: 0.7rem; }
+.npc-modal-fechar { flex: none; width: 2.75rem; height: 2.75rem; font-size: 1.5rem; }
+.npc-modal-corpo { font-size: 1rem; }
+.npc-modal-corpo .npc-secao-titulo { margin: 0.9rem 0 0.3rem; font-family: var(--f-titulo); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; text-transform: none; }
+.npc-modal-pe { flex-direction: column; align-items: stretch; gap: 0.4rem; }
+.npc-modal-saida { min-height: 1.5em; margin: 0; }
+.npc-modal-saida:empty::before { content: 'Tocar num número para rolar.'; font-style: italic; color: var(--texto-3); }
+.npc-modal-acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
+.mestre-rolagem.dano { color: #e0c06e; }
+.npc-rolar { min-height: 2.6rem; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.95rem; color: var(--osso-claro); background: rgba(201, 171, 107, 0.1); border: 1px solid var(--ouro-linha); border-radius: 0.3rem; cursor: pointer; white-space: nowrap; }
+.npc-rolar:hover { background: rgba(201, 171, 107, 0.2); }
+.npc-rolar:focus-visible { outline: 2px solid var(--ouro-claro); outline-offset: 2px; }
+.npc-rolar-dano { color: #e0c06e; border-color: rgba(224, 192, 110, 0.5); }
+.npc-numeros { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.3rem; margin: 0.4rem 0 0.6rem; }
+.npc-numero { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 3.1rem; padding: 0.2rem 0; text-align: center; background: rgba(14, 13, 12, 0.45); border: 1px solid transparent; border-radius: 0.3rem; }
+.npc-numero.npc-rolar { border-color: var(--ouro-linha); }
+.npc-numero-rot { font-size: 0.78rem; color: var(--texto-3); }
+.npc-numero strong { font-size: 1.1rem; color: var(--osso-claro); }
+.npc-defesas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.2rem 0 0.3rem; }
+.npc-ataques { margin: 0; padding: 0; list-style: none; }
+.npc-ataques li, .mestre-ataques li { flex-wrap: wrap; }
+.npc-ataques li { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem 0.6rem; padding: 0.4rem 0; border-top: 1px dotted var(--ouro-fio); }
+.npc-ataque-info { display: flex; flex-direction: column; min-width: 0; }
+.npc-ataque-info strong { color: var(--osso-claro); }
+.npc-ataque-botoes { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-left: auto; }
+.npc-pericias .npc-rolar-pericia { min-width: 3rem; font-weight: 700; }
+.npc-modal-corpo ul { margin: 0; padding-left: 0; }
+.npc-modal-corpo li { margin: 0; }
+.npc-modal-acoes:empty { display: none; }
+.npc-modal-acoes .btn { min-height: 2.6rem; padding: 0.35rem 0.8rem; font-size: 0.82rem; }

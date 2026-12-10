@@ -120,7 +120,8 @@ Toda reação (aparência, reputação, talentos, vantagens e desvantagens com e
 
 - **Animais e monstros:** `ataques_naturais` (mordida, garras, chifres…, com dano por GdP ou GeB) e `sem_desarmado` (sem soco nem chute). A pele grossa (NP natural) fica escrita nas notas.
 - **Regras de criação não valem para NPC:** saldo de pontos, limite de desvantagens, FOR acima de 20 e dinheiro inicial podem passar do limite.
-- **Onde aparecem:** página `mesa/npcs.html` (Cofre → NPCs prontos), com busca, filtros, rolagem e "Copiar para o cofre"; e as criaturas prontas da Área do mestre, no lugar das 10 antigas.
+- **Onde aparecem:** página `mesa/npcs.html` (Cofre → NPCs prontos), com busca e filtros; e as criaturas prontas da Área do mestre, no lugar das 10 antigas.
+- **Ficha em modal:** tocar no NPC (ou em "Ficha completa" na Área do mestre) abre a ficha num modal (`js/npc-ficha.js`). Rolam com um toque: FOR, DES, INT, VIT, Per, Vontade, Esquiva, Aparar, Bloqueio, o ataque e cada dano de cada arma, e as perícias. Dano tem mínimo 1 (contusão: 0). O resultado fica no rodapé do modal. `npcs.html#npc-lobo` abre direto a ficha do lobo.
 - **Gerar de novo:** editar `tools/gerar-npcs.py` (cada perícia é dada pelo NH desejado; o script calcula os pontos), rodar `python3 tools/gerar-npcs.py` e depois `node tools/gerar-dados.mjs`.
 
 ### Revisão do criador

@@ -252,6 +252,14 @@
   }
 
   // ---------- criaturas ----------
+  // ficha completa de um NPC pronto num modal, com tudo rolável (js/npc-ficha.js)
+  var fichaNpc = window.criarFichaNpc ? window.criarFichaNpc(window.criarCalculo(motor('adamar-rpg').G.regras)) : null;
+  function abrirFichaNpc(id, extra) {
+    var n = porId(NPCS, id);
+    if (!n || !fichaNpc) return false;
+    fichaNpc.abrir(n, { meta: n.nome_grupo + (extra && extra !== n.nome ? ' · na mesa como ' + extra : ''), acoes: [{ texto: '☆ Mesa', rotulo: 'Pôr ' + n.nome + ' na mesa', aoClicar: function () { porNaMesa(criatura(n.id)); } }] });
+    return true;
+  }
   // prontas: os NPCs de data/adamar/npcs.json calculados pelo motor da ficha (js/npcs-dados.js)
   var NPCS = window.NpcsAdamar ? window.NpcsAdamar.calcular(motor('adamar-rpg').G, motor('adamar-rpg').criador) : [];
   var PRONTAS = NPCS.map(function (n) { return Object.assign({ pronta: true, grupo_nome: n.nome_grupo }, n.criatura); });
@@ -302,22 +310,41 @@
       t.appendChild(el('strong', null, at.nome));
       t.appendChild(document.createTextNode(' NH ' + num(at.nh) + ' · ' + (at.dano || '') + (at.nota ? ' · ' + at.nota : '')));
       li.appendChild(t);
-      if (comRolagem && typeof at.nh === 'number') {
-        li.appendChild(botao('btn btn-ghost mestre-rolar', 'Rolar', 'Rolar ' + at.nome + ' de ' + c.nome, function () {
-          var r = rolar(at.nh);
-          saida.textContent = at.nome + ': ' + r.texto;
-          saida.className = 'mestre-rolagem ' + (r.ok ? 'ok' : 'falhou') + (r.critico ? ' critico' : '');
-        }));
+      if (comRolagem) {
+        var bots = el('div', 'npc-ataque-botoes');
+        if (typeof at.nh === 'number') {
+          bots.appendChild(botao('npc-rolar npc-rolar-ataque', 'Atacar ' + at.nh, 'Rolar ataque de ' + at.nome + ' de ' + c.nome, function () {
+            var r = rolar(at.nh);
+            saida.textContent = at.nome + ': ' + r.texto;
+            saida.className = 'mestre-rolagem ' + (r.ok ? 'ok' : 'falhou') + (r.critico ? ' critico' : '');
+          }));
+        }
+        // dano: cada "NdX±M tipo" do texto vira um botão ("2d corte ou 1d+1 cont" dá dois)
+        String(at.dano || '').split(/\s+ou\s+|;|\//).forEach(function (txt) {
+          txt = txt.trim();
+          if (!fichaNpc || !fichaNpc.lerDano(txt)) return;
+          bots.appendChild(botao('npc-rolar npc-rolar-dano', txt, 'Rolar dano ' + txt + ' de ' + at.nome, function () {
+            var r = fichaNpc.rolarDano(txt);
+            saida.textContent = 'Dano de ' + at.nome + ': ' + r.texto;
+            saida.className = 'mestre-rolagem dano';
+          }));
+        });
+        if (bots.childNodes.length) li.appendChild(bots);
       }
       ul.appendChild(li);
     });
     return ul;
   }
-  function detalhesCriatura(c) {
+  function detalhesCriatura(c, semAtaques) {
     var box = el('div', 'mestre-criatura-corpo');
     box.appendChild(blocoNumeros(c));
     box.appendChild(el('p', 'mestre-defesas', textoDefesas(c)));
-    box.appendChild(listaAtaques(c, false));
+    if (!semAtaques) {
+      var saida = el('p', 'mestre-rolagem');
+      saida.setAttribute('aria-live', 'polite');
+      box.appendChild(listaAtaques(c, true, saida));
+      box.appendChild(saida);
+    }
     if (c.pericias) box.appendChild(el('p', null, 'Perícias: ' + c.pericias));
     if (c.tracos) box.appendChild(el('p', null, 'Traços: ' + c.tracos));
     if (c.notas) box.appendChild(el('p', 'mestre-notas-criatura', c.notas));
@@ -364,11 +391,7 @@
       if (abertasC[c.id]) {
         card.appendChild(detalhesCriatura(c));
         var acoes = el('div', 'mestre-acoes');
-        if (c.pronta) {
-          var ficha = el('a', 'btn-link', 'Ficha completa');
-          ficha.href = 'npcs.html#npc-' + c.id;
-          acoes.appendChild(ficha);
-        }
+        if (c.pronta && fichaNpc) acoes.appendChild(botao('btn-link', 'Ficha completa', 'Ficha completa de ' + c.nome, function () { abrirFichaNpc(c.id); }));
         acoes.appendChild(botao('btn-link', 'Copiar e editar', null, function () {
           var copia = JSON.parse(JSON.stringify(c));
           delete copia.pronta;
@@ -494,10 +517,16 @@
       var saida = el('p', 'mestre-rolagem');
       card.appendChild(listaAtaques(c, true, saida));
       card.appendChild(saida);
-      var mais = el('details', 'mestre-mais');
-      mais.appendChild(el('summary', null, 'Ficha completa'));
-      mais.appendChild(detalhesCriatura(c));
-      card.appendChild(mais);
+      if (c.pronta && fichaNpc && porId(NPCS, c.id)) {
+        var acoesM = el('div', 'mestre-acoes mestre-acoes-mesa');
+        acoesM.appendChild(botao('btn-link', 'Ficha completa', 'Ficha completa de ' + m.nome, function () { abrirFichaNpc(c.id, m.nome); }));
+        card.appendChild(acoesM);
+      } else {
+        var mais = el('details', 'mestre-mais');
+        mais.appendChild(el('summary', null, 'Ficha completa'));
+        mais.appendChild(detalhesCriatura(c, true));
+        card.appendChild(mais);
+      }
       boxC.appendChild(card);
     });
 

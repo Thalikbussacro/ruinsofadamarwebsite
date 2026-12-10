@@ -2,6 +2,71 @@
   "remover_se": {
     "adamar": "nao"
   },
-  "itens": [],
+  "itens": [
+    {
+      "id": "rapieira",
+      "adamar": "livre"
+    },
+    {
+      "id": "sabre",
+      "adamar": "livre"
+    },
+    {
+      "id": "cutelo",
+      "adamar": "livre"
+    },
+    {
+      "id": "tercado",
+      "adamar": "livre"
+    },
+    {
+      "id": "casaco-de-couro-de-bufalo",
+      "adamar": "livre"
+    },
+    {
+      "id": "telescopio",
+      "adamar": "livre"
+    },
+    {
+      "id": "shuriken",
+      "adamar": "livre",
+      "resumo": "Pequena estrela de metal com pontas afiadas, lançada com um giro do pulso."
+    },
+    {
+      "id": "algemas",
+      "nome": "Grilhões",
+      "nt": "3",
+      "adamar": "livre",
+      "resumo": "Par de argolas de ferro ligadas por corrente curta, com chave, para prender os pulsos de alguém.",
+      "grade": {
+        "porte": "grade",
+        "largura": 1,
+        "altura": 1
+      },
+      "preco": {
+        "valor": 50
+      },
+      "peso": {
+        "kg": 1
+      }
+    },
+    {
+      "id": "kit-de-disfarces",
+      "nt": "3",
+      "adamar": "livre",
+      "resumo": "Estojo de tintas, pós, perucas e postiços para mudar a aparência.",
+      "grade": {
+        "porte": "grade",
+        "largura": 2,
+        "altura": 2
+      },
+      "preco": {
+        "valor": 200
+      },
+      "peso": {
+        "kg": 4.5
+      }
+    }
+  ],
   "remover": []
 }

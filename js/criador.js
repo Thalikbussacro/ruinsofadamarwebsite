@@ -509,18 +509,29 @@
     var como = document.getElementById('c-como');
     if (como) como.open = !fichaTemMecanica(ficha);
   }
+  var ZERO = { id: 'zero', nome: 'Do zero', resumo: 'Ficha em branco, montada nas próximas etapas. É o padrão.', icone: 'pencil' };
+  var boxZero = document.getElementById('c-zero');
+  var grupoModelos = document.getElementById('c-modelos-grupo');
+  function cartaoModelo(m) {
+    var emBranco = m.id === 'zero' && !fichaTemMecanica(ficha);
+    var b = el('button', 'modelo' + (modeloPendente === m.id ? ' confirmar' : '') + (emBranco ? ' atual' : ''));
+    b.type = 'button';
+    if (emBranco) b.setAttribute('aria-pressed', 'true');
+    var ic = window.iconeSvg && window.iconeSvg(m.icone, 'modelo-icone');
+    if (ic) b.appendChild(ic);
+    b.appendChild(el('strong', null, modeloPendente === m.id ? 'Tocar de novo para trocar' : m.nome + (emBranco ? ' ✓' : '')));
+    b.appendChild(el('span', null, modeloPendente === m.id ? (m.id === 'zero' ? 'A ficha atual será limpa (nome, era e história ficam).' : 'A ficha atual será substituída (nome, era e história ficam).') : m.resumo));
+    b.addEventListener('click', function () { if (!emBranco) escolherModelo(m); });
+    return b;
+  }
+  // "Do zero" fica à vista e é o padrão; os modelos ficam recolhidos em "Começar a partir de um modelo"
   function desenharModelos() {
+    boxZero.textContent = '';
+    boxZero.appendChild(cartaoModelo(ZERO));
     boxModelos.textContent = '';
-    MODELOS.concat([{ id: 'zero', nome: 'Do zero', resumo: 'Ficha em branco, montada do zero.', icone: 'pencil' }]).forEach(function (m) {
-      var b = el('button', 'modelo' + (modeloPendente === m.id ? ' confirmar' : ''));
-      b.type = 'button';
-      var ic = window.iconeSvg && window.iconeSvg(m.icone, 'modelo-icone');
-      if (ic) b.appendChild(ic);
-      b.appendChild(el('strong', null, modeloPendente === m.id ? 'Tocar de novo para trocar' : m.nome));
-      b.appendChild(el('span', null, modeloPendente === m.id ? 'A ficha atual será substituída (nome, era e história ficam).' : m.resumo));
-      b.addEventListener('click', function () { escolherModelo(m); });
-      boxModelos.appendChild(b);
-    });
+    MODELOS.forEach(function (m) { boxModelos.appendChild(cartaoModelo(m)); });
+    // o pedido de confirmação de um modelo não pode ficar escondido
+    if (modeloPendente && modeloPendente !== 'zero') grupoModelos.open = true;
   }
   function escolherModelo(m) {
     // se já há uma ficha montada, pede um segundo clique para não apagar sem querer
@@ -546,7 +557,7 @@
     desenharTudo();
     mudou();
   }
-  if (!MODELOS.length) { boxModelos.hidden = true; }
+  if (!MODELOS.length) { grupoModelos.hidden = true; }
 
   // ---------- 1. conceito ----------
   var PONTOS = (R.campanha && R.campanha.pontos_iniciais) || { padrao: 80, sugestoes: [80] };

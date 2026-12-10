@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=e0eb7c8e">
+  <link rel="stylesheet" href="../css/style.css?v=fb63d276">
   <script src="../js/whatsapp.js?v=dc5d4f61" defer></script>
   <script src="../js/site.js?v=8f15e655" defer></script>
   <script src="../js/dados-gurps.js?v=d2e2734b" defer></script>
@@ -21,8 +21,8 @@
   <script src="../js/gurps-calculo.js?v=54ee70fc" defer></script>
   <script src="../js/criador-ficha.js?v=64f2d28a" defer></script>
   <script src="../js/personagens-salvos.js?v=43bca76a" defer></script>
-  <script src="../js/criador-guia.js?v=9f8c6634" defer></script>
-  <script src="../js/criador.js?v=9203ca42" defer></script>
+  <script src="../js/criador-guia.js?v=b20882e0" defer></script>
+  <script src="../js/criador.js?v=a4bfa1ac" defer></script>
 </head>
 <body data-root="../" data-page="mesa/criador.html" class="modo-app">
   <main id="conteudo" class="app">
@@ -87,7 +87,7 @@
         <section class="app-etapa" data-id="conceito" data-etapa="Conceito">
           <header class="app-cab">
             <h1>Quem é o personagem?</h1>
-            <p>Partir de um modelo pronto ou de uma ficha em branco. Tudo pode ser ajustado depois.</p>
+            <p>A ficha começa em branco. Quem preferir pode partir de um modelo pronto. Tudo pode ser ajustado depois.</p>
           </header>
           <div class="app-corpo app-form">
             <details class="app-como" id="c-como">
@@ -101,7 +101,12 @@
               <button type="button" class="btn btn-ghost app-guia-abrir" id="c-guia-recomecar">Guia para quem cria pela primeira vez</button>
             </details>
             <h2 class="app-sub">Ponto de partida</h2>
-            <div class="modelos" id="c-modelos"></div>
+            <div class="modelos" id="c-zero"></div>
+            <details class="app-como modelos-grupo" id="c-modelos-grupo">
+              <summary><h2>Começar a partir de um modelo</h2></summary>
+              <p class="field-hint">Um personagem pronto (atributos, vantagens, perícias e equipamento) para ajustar depois.</p>
+              <div class="modelos" id="c-modelos"></div>
+            </details>
             <p class="field-hint" id="c-modelo-aviso" role="status"></p>
             <h2 class="app-sub">A pessoa</h2>
             <div class="retrato-campo">

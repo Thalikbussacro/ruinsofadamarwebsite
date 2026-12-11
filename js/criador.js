@@ -2210,6 +2210,13 @@
   document.getElementById('c-carta').addEventListener('click', function () {
     if (window.Carta && ultimo) window.Carta.abrir(ficha, ultimo, termo);
   });
+  // impressão: a folha A4 de duas páginas (js/ficha-impressa.js)
+  function paraImprimir() { var r = criador.resumir(ficha); return { ficha: ficha, resumo: r, G: G, criador: criador }; }
+  if (window.FichaImpressa) window.FichaImpressa.ligar(paraImprimir);
+  document.getElementById('c-imprimir').addEventListener('click', function () {
+    var x = paraImprimir();
+    if (window.FichaImpressa) window.FichaImpressa.imprimir(x.ficha, x.resumo, x.G, x.criador); else window.print();
+  });
   whats.addEventListener('click', function (ev) {
     if (ultimo && !ultimo.valida) { ev.preventDefault(); avisar('Resolver as pendências antes de enviar.'); }
   });

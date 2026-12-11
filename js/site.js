@@ -343,7 +343,55 @@
   }
 
   marcarSecao();
+  // Páginas de regras: cada seção é um <details class="regra">, fechado para não rolar sem fim.
+  // O índice e os links com # abrem a seção certa; "Abrir tudo" abre e fecha todas; imprimir abre todas.
+  function prepararRegras() {
+    var secoes = Array.prototype.slice.call(document.querySelectorAll('details.regra'));
+    if (!secoes.length) return;
+    function abrirAlvo(rolar) {
+      var id = decodeURIComponent(location.hash.slice(1));
+      var alvo = id && document.getElementById(id);
+      if (!alvo) return;
+      var d = alvo.closest('details.regra');
+      if (!d) return;
+      d.open = true;
+      if (rolar) alvo.scrollIntoView({ block: 'start' });
+    }
+    abrirAlvo(true);
+    window.addEventListener('hashchange', function () { abrirAlvo(true); });
+    // clicar de novo num link do índice para a seção já marcada no endereço não dispara hashchange
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+      if (a && a.getAttribute('href') === location.hash) setTimeout(function () { abrirAlvo(true); }, 0);
+    });
+    var caixa = document.querySelector('[data-regras-controle]');
+    if (caixa) {
+      var bt = document.createElement('button');
+      bt.type = 'button';
+      bt.className = 'btn-link regras-tudo';
+      var atualizar = function () { bt.textContent = secoes.every(function (d) { return d.open; }) ? 'Fechar tudo' : 'Abrir tudo'; };
+      bt.addEventListener('click', function () {
+        var abrir = !secoes.every(function (d) { return d.open; });
+        secoes.forEach(function (d) { d.open = abrir; });
+        atualizar();
+      });
+      secoes.forEach(function (d) { d.addEventListener('toggle', atualizar); });
+      caixa.appendChild(bt);
+      atualizar();
+    }
+    var abertasAntes = null;
+    window.addEventListener('beforeprint', function () {
+      abertasAntes = secoes.map(function (d) { return d.open; });
+      secoes.forEach(function (d) { d.open = true; });
+    });
+    window.addEventListener('afterprint', function () {
+      if (abertasAntes) secoes.forEach(function (d, i) { d.open = abertasAntes[i]; });
+      abertasAntes = null;
+    });
+  }
+
   prepararApp();
+  prepararRegras();
   var header = renderHeader();
   renderFooter();
   setupMenu(header);

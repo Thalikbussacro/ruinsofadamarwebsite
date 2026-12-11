@@ -1094,9 +1094,13 @@
       document.querySelector('.fx-mais').open = false;
       if (window.Carta) window.Carta.abrir(f, r, termo);
     });
+    // impressão: a folha A4 de duas páginas (js/ficha-impressa.js), com os dados de agora
+    function paraImprimir() { recalcular(); return { ficha: f, resumo: r, G: G, criador: criador }; }
+    if (window.FichaImpressa) window.FichaImpressa.ligar(paraImprimir);
     document.getElementById('f-imprimir').addEventListener('click', function () {
       document.querySelector('.fx-mais').open = false;
-      window.print();
+      var x = paraImprimir();
+      if (window.FichaImpressa) window.FichaImpressa.imprimir(x.ficha, x.resumo, x.G, x.criador); else window.print();
     });
 
     // pontos no topo: se refazem quando o painel "Em jogo" muda os pontos ganhos
@@ -2601,9 +2605,6 @@
     }
     // o diário recebe rolagens de qualquer seção: a seção "Em jogo" fica montada por baixo
     montar('jogo');
-    // para imprimir, todas as seções aparecem
-    window.addEventListener('beforeprint', function () { Array.prototype.forEach.call(document.querySelectorAll('details.fx-recolhe'), function (d) { d.open = true; }); });
-    window.addEventListener('beforeprint', function () { SECOES.forEach(function (x) { if (x[0] !== atual && x[0] !== 'geral') montar(x[0]); }); });
     // personagem que já jogou abre direto no Jogar; quem acabou de criar vê a visão geral
     abrirSecao(decodeURIComponent(location.hash.slice(1)) || (jaJogou(f) && r.valida ? 'jogando' : 'geral'));
   }

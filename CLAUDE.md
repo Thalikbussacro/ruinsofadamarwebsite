@@ -8,12 +8,12 @@ Qualquer ajuste ou recurso novo, por menor que seja, não termina no lugar onde 
 
 1. Procurar todos os outros lugares do processo que fazem a mesma coisa ou mostram a mesma informação e deixar igual. Os lugares que costumam repetir as coisas:
    - criador (`mesa/criador.html`, `js/criador.js`): todas as etapas, a coluna da ficha, o rodapé, a revisão, o celular (aba Ficha/Montar) e o computador;
-   - cofre (`mesa/personagens.html`, `js/personagens.js`): grade, painel, ficha completa, modo Jogando, impressão;
+   - cofre (`mesa/personagens.html`, `js/personagens.js`): grade, painel, ficha completa, modo Jogando;
    - área do mestre e NPCs (`mesa/mestre.html`, `mesa/npcs.html`);
    - listas de consulta (`mesa/*-gurps.html`), regras rápidas (`mesa/combate.html`), "Quero jogar" (`jogar.html`);
-   - texto da ficha para o WhatsApp e a carta em imagem (`textoFicha` em `js/criador-ficha.js`, `js/carta.js`);
+   - texto da ficha para o WhatsApp, a carta em imagem e a ficha impressa (`textoFicha` em `js/criador-ficha.js`, `js/carta.js`, `js/ficha-impressa.js`);
    - funcionamento sem internet (`sw.js`): página ou arquivo novo precisa abrir offline.
-2. Ver os recursos que já existem antes de criar outro (recado no rodapé, caixa de problemas no topo das etapas, janelas `dialog`, brasão gerado, ícones) e reaproveitar.
+2. Ver os recursos que já existem antes de criar outro (recado no rodapé, caixa de problemas no topo das etapas, janelas `dialog`, seções de regras que abrem e fecham com `details.regra`, brasão gerado, ícones) e reaproveitar.
 3. Atualizar a documentação que fala do assunto (`README.md`, `docs/jogo/adamar-rpg.md`).
 4. Dizer no PR o que foi revisado e o que ficou de fora de propósito.
 

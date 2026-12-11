@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=7b75b0ce">
+  <link rel="stylesheet" href="../css/style.css?v=3a5729a5">
   <script src="../js/whatsapp.js?v=dc5d4f61" defer></script>
-  <script src="../js/site.js?v=7b4485f6" defer></script>
+  <script src="../js/site.js?v=fca54945" defer></script>
   <script src="../js/dados-gurps.js?v=d2e2734b" defer></script>
   <script src="../js/dados-adamar-rpg.js?v=9bab11b6" defer></script>
   <script src="../js/sistemas.js?v=5956e545" defer></script>
@@ -34,9 +34,10 @@
       <nav class="combate-indice" aria-label="Nesta página">
         <a href="#testes">Testes</a> · <a href="#reservas">Atributos e reservas</a> · <a href="#turno">Turno</a> · <a href="#manobras">Manobras</a> · <a href="#ataque">Ataque</a> · <a href="#defesa">Defesa</a> · <a href="#armadura">Armadura</a> · <a href="#dano">Dano</a> · <a href="#ferimentos">Ferimentos</a> · <a href="#fadiga">Fadiga</a> · <a href="#exemplo">Exemplo</a>
       </nav>
+      <div class="regras-controle" data-regras-controle></div>
 
-      <section id="testes">
-        <h2>Testes: como qualquer rolagem funciona</h2>
+      <details class="regra" id="testes">
+        <summary><h2>Testes: como qualquer rolagem funciona</h2></summary>
         <ul>
           <li><strong>Rolar 3d</strong> (três dados de seis faces, somados) contra o <strong>NH</strong> da perícia ou o valor do atributo. Tirar igual ou menos é sucesso.</li>
           <li><strong>Margem:</strong> quanto sobrou ou faltou. NH 12 e rolou 9: sucesso por 3.</li>
@@ -46,12 +47,10 @@
           <li><strong>Disputa:</strong> quando dois personagens se opõem (puxar a mesma corda, esconder e procurar), os dois rolam; vence quem tiver sucesso pela maior margem.</li>
           <li><strong>Sem treino:</strong> perícia que o personagem não tem ainda pode ser tentada pelo atributo ou por uma perícia parecida, com redutor. A ficha mostra o número de cada perícia sem treino.</li>
         </ul>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section id="reservas">
-        <h2>Atributos e reservas: o que se rola e o que se gasta</h2>
+      <details class="regra" id="reservas">
+        <summary><h2>Atributos e reservas: o que se rola e o que se gasta</h2></summary>
         <p>Regra dos nomes: <strong>"Pontos de"</strong> é sempre uma reserva que diminui durante o jogo (PV e PF). Os atributos e a Percepção são números contra os quais se rola.</p>
         <h3>Números que se rolam</h3>
         <ul>
@@ -72,29 +71,23 @@
           <li>Tem alguém escondido no mato: rolar <strong>Per</strong>.</li>
           <li>As duas se encontram quando os PV ficam baixos: aí é a VIT que decide se o personagem continua consciente e vivo.</li>
         </ul>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section id="turno">
-        <h2>Turno e ordem de ação</h2>
+      <details class="regra" id="turno">
+        <summary><h2>Turno e ordem de ação</h2></summary>
         <p id="c-iniciativa">Quem tem a maior Velocidade Básica age primeiro, e a ordem vale para o combate inteiro. Empate: age antes quem tem mais DES; se ainda empatar, o narrador sorteia.</p>
         <p>Cada turno representa <strong>um segundo</strong>. Na sua vez, o personagem escolhe <strong>uma manobra</strong>: ela diz o que ele faz, quanto se move e como pode se defender até a próxima vez dele.</p>
         <p><strong>Defender não é manobra.</strong> A defesa é uma reação, feita na hora em que o personagem é atacado, mesmo fora da sua vez, quantas vezes for atacado.</p>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section id="manobras">
-        <h2>Manobras</h2>
+      <details class="regra" id="manobras">
+        <summary><h2>Manobras</h2></summary>
         <p>O que cada uma dá e o que custa. A coluna que mais pesa é a da defesa: atacar com tudo deixa o personagem aberto.</p>
         <div class="rr-manobras" id="c-manobras"></div>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section id="ataque">
-        <h2>Ataque, do começo ao dano</h2>
+      <details class="regra" id="ataque">
+        <summary><h2>Ataque, do começo ao dano</h2></summary>
         <ol class="rr-passos">
           <li><strong>Escolher onde mirar.</strong> Sem dizer nada, o golpe vai no tronco. Mirar em outro lugar tira do NH (veja <a href="#locais">locais de acerto</a>).</li>
           <li><strong>Rolar 3d contra o NH na arma</strong>, já com os modificadores (mira, manobra, escuridão, distância). Igual ou menos: acertou, a não ser que o alvo se defenda.</li>
@@ -111,12 +104,10 @@
           <li><strong>Fintar:</strong> disputa de perícias; a margem que o atacante vencer sai da defesa do alvo no próximo ataque.</li>
           <li><strong>À distância:</strong> longe, rápido ou pequeno tira do NH; o narrador diz quanto.</li>
         </ul>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section id="defesa">
-        <h2>Defesa: quando e como</h2>
+      <details class="regra" id="defesa">
+        <summary><h2>Defesa: quando e como</h2></summary>
         <p>A defesa acontece <strong>depois</strong> que o atacante acerta a rolagem e <strong>antes</strong> do dano. O alvo escolhe <strong>uma</strong> defesa e rola 3d contra ela: igual ou menos, escapou do golpe inteiro. Se falhar, não dá para tentar outra.</p>
         <div class="rr-defesas">
           <div class="rr-defesa">
@@ -147,17 +138,15 @@
           <li><strong>Atordoado:</strong> −4 em todas as defesas.</li>
           <li><strong>Sem defesa nenhuma:</strong> quem não viu o ataque, quem usou Ataque Total, quem está inconsciente ou preso, e contra sucesso crítico.</li>
         </ul>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section id="armadura">
-        <h2>Armadura e NP (Nível de Proteção)</h2>
+      <details class="regra" id="armadura">
+        <summary><h2>Armadura e NP (Nível de Proteção)</h2></summary>
         <ul>
           <li><strong>A armadura não deixa mais difícil de acertar.</strong> O golpe acerta igual; o <strong>NP</strong> da peça é tirado do dano.</li>
           <li><strong>Cada peça protege só onde cobre.</strong> Elmo no crânio, couraça no tronco, grevas nas pernas. Golpe num lugar descoberto não tem NP nenhum.</li>
           <li><strong>Peças em camadas somam:</strong> gibão acolchoado (NP 1) por baixo de cota de malha (NP 4) dá 5 no tronco.</li>
-          <li><strong>Escudo não dá NP:</strong> dá bônus de defesa (ver acima).</li>
+          <li><strong>Escudo não dá NP:</strong> dá bônus de defesa (ver <a href="#defesa">Defesa</a>).</li>
           <li><strong>Peso conta:</strong> armadura pesada aumenta a carga, e carga tira da Esquiva e do Deslocamento.</li>
         </ul>
         <p>A ficha soma tudo o que está vestido e mostra o NP de cada lugar do corpo, em Equipamento e em Combate.</p>
@@ -178,12 +167,10 @@
             <tr><td>Olhos</td><td>−9</td><td>Só perfuração ou perfurante; vale ×4.</td></tr>
           </tbody>
         </table></div>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section id="dano">
-        <h2>Dano e tipos de dano</h2>
+      <details class="regra" id="dano">
+        <summary><h2>Dano e tipos de dano</h2></summary>
         <ol class="rr-passos">
           <li><strong>Rolar o dano</strong> da arma (ex.: 1d+2).</li>
           <li><strong>Tirar o NP</strong> do lugar atingido. O que sobrar é o dano que passou; se não sobrar nada, a armadura segurou.</li>
@@ -223,12 +210,10 @@
           <li><strong>Choque:</strong> no turno seguinte, −1 em DES, INT e perícias por ponto de PV perdido, no máximo −4. Não mexe nas defesas.</li>
           <li><strong>Ferimento grave:</strong> um único golpe que tira mais da metade dos PV. Teste de VIT: falhou, fica atordoado e cai; falhou por 5 ou mais, desmaia.</li>
         </ul>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section id="ferimentos">
-        <h2>Ferimentos (PV)</h2>
+      <details class="regra" id="ferimentos">
+        <summary><h2>Ferimentos (PV)</h2></summary>
         <ul>
           <li><strong>Menos de 1/3 dos PV:</strong> cambaleando. Deslocamento e Esquiva pela metade (arredondando para cima).</li>
           <li><strong>PV 0 ou menos:</strong> teste de VIT a cada turno para não desmaiar.</li>
@@ -242,24 +227,20 @@
           <li><strong>Desmaiado a −1× os PV ou pior:</strong> um único teste de VIT depois de 12 horas; sem ajuda, novos testes a cada 12 horas, e uma falha é a morte.</li>
           <li><strong>Cura natural:</strong> descansando e comendo bem, teste de VIT no fim de cada dia; sucesso recupera 1 de PV.</li>
         </ul>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section id="fadiga">
-        <h2>Fadiga (PF)</h2>
+      <details class="regra" id="fadiga">
+        <summary><h2>Fadiga (PF)</h2></summary>
         <ul>
           <li><strong>Menos de 1/3 dos PF:</strong> muito cansado. Deslocamento, Esquiva e FOR pela metade (não muda PV nem dano).</li>
           <li><strong>PF 0 ou menos:</strong> à beira do colapso. Cada ponto de PF perdido tira também 1 de PV, e é preciso um teste de Vontade antes de qualquer manobra que não seja Fazer Nada.</li>
           <li><strong>−1× os PF:</strong> desmaia de exaustão e só acorda quando os PF voltarem a ser positivos.</li>
           <li><strong>Descanso:</strong> recupera 1 de PF a cada 10 minutos (ler, falar e pensar não atrapalham).</li>
         </ul>
-      </section>
+      </details>
 
-      <div class="ornament" aria-hidden="true"></div>
-
-      <section id="exemplo">
-        <h2>Exemplo completo</h2>
+      <details class="regra" id="exemplo">
+        <summary><h2>Exemplo completo</h2></summary>
         <p><strong>Bran</strong> tem Força 12 e Espada de Lâmina Larga NH 13. Ele enfrenta um <strong>bandido</strong> com 11 PV, espada curta (NH 12) e um gibão de NP 2 no tronco.</p>
         <ol class="rr-passos">
           <li><strong>Manobra:</strong> na vez dele, Bran escolhe Ataque e não diz onde mira: vai no tronco.</li>
@@ -272,7 +253,7 @@
           <li><strong>Choque:</strong> no próximo turno, o bandido ataca com −4 (perdeu 9, mas o choque para em −4). As defesas dele não mudam.</li>
         </ol>
         <p><strong>E se Bran tivesse mirado no pescoço?</strong> Pescoço tira 5 do NH: ele precisaria de 8 ou menos. O gibão não cobre o pescoço, então os 8 de dano passam inteiros, e corte no pescoço vale ×2: 16. O bandido iria a −5 PV, com teste de VIT para não desmaiar a cada turno. Mirar é arriscar errar mais para ferir muito mais.</p>
-      </section>
+      </details>
 
       <nav class="page-links">
         <a rel="prev" href="../cronicas/contos-de-invasoes.html">‹ Contos de Invasões</a>

@@ -2213,6 +2213,10 @@
   // impressão: a folha A4 de duas páginas (js/ficha-impressa.js)
   function paraImprimir() { var r = criador.resumir(ficha); return { ficha: ficha, resumo: r, G: G, criador: criador }; }
   if (window.FichaImpressa) window.FichaImpressa.ligar(paraImprimir);
+  document.getElementById('c-pdf').addEventListener('click', function () {
+    var x = paraImprimir();
+    if (window.FichaImpressa) window.FichaImpressa.pdf(x.ficha, x.resumo, x.G, x.criador);
+  });
   document.getElementById('c-imprimir').addEventListener('click', function () {
     var x = paraImprimir();
     if (window.FichaImpressa) window.FichaImpressa.imprimir(x.ficha, x.resumo, x.G, x.criador); else window.print();

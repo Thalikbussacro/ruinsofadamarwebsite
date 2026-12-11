@@ -3,9 +3,18 @@
 // página 2 tem perícias, equipamento, carga, sociedade, história e quadros em branco para lápis (achados, coroas, anotações).
 // FichaImpressa.imprimir(ficha, resumo, G, criador) monta a folha e chama a impressão.
 // FichaImpressa.ligar(fn) faz o Ctrl+P da página imprimir a folha: fn() devolve { ficha, resumo, G, criador } ou null.
+// FichaImpressa.pdf(ficha, resumo, G, criador) fotografa a mesma folha e abre a janela "Ficha em PDF" com
+// Compartilhar (vai direto para o compartilhar do celular quando dá) e Baixar PDF.
+// O PDF usa js/vendor/html2canvas.min.js e js/vendor/jspdf.umd.min.js, carregados só no primeiro toque.
 // Na tela a folha não aparece; na impressão só ela aparece (body.com-impressa).
 (function () {
   'use strict';
+
+  // pasta das bibliotecas, a partir do endereço deste arquivo (funciona em qualquer página)
+  var VENDOR = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    return s ? new URL('vendor/', s).href : 'js/vendor/';
+  })();
 
   var ALTURA_MM = 271; // A4 (297 mm) menos as margens de @page (12 mm em cima e embaixo), com folga de arredondamento
   var DENSIDADES = ['', 'fi-d1', 'fi-d2', 'fi-d3']; // cada uma diminui a letra um pouco
@@ -95,7 +104,7 @@
 
     var topo = el('header', 'fi-topo');
     var retrato = el('div', 'fi-retrato');
-    var src = f.retrato || (window.avatarUrl ? window.avatarUrl(f) : '');
+    var src = f.retrato || (window.avatarUrl ? window.avatarUrl(f, 'redondo') : ''); // brasão redondo, como o retrato
     if (src) { var img = el('img'); img.src = src; img.alt = ''; retrato.appendChild(img); }
     topo.appendChild(retrato);
     var quem = el('div', 'fi-quem');
@@ -396,7 +405,153 @@
     document.body.classList.remove('com-impressa');
   });
 
+  // ---------- PDF para compartilhar ----------
+  var carregando = {};
+  function script(nome) {
+    if (!carregando[nome]) {
+      carregando[nome] = new Promise(function (ok, falha) {
+        var sc = document.createElement('script');
+        sc.src = VENDOR + nome;
+        sc.onload = ok;
+        sc.onerror = function () { delete carregando[nome]; falha(new Error('sem ' + nome)); };
+        document.head.appendChild(sc);
+      });
+    }
+    return carregando[nome];
+  }
+  function nomeArquivo(f) {
+    var base = String(f.nome || 'personagem').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return (base || 'personagem') + '.pdf';
+  }
+  // o html2canvas não aplica filtro nem o recorte da imagem: o retrato vira um PNG já redondo e cinza
+  function retratoCinza(img) {
+    if (!img || !img.naturalWidth) return Promise.resolve();
+    var lado = 300, cv = document.createElement('canvas');
+    cv.width = cv.height = lado;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, lado, lado);
+    ctx.beginPath(); ctx.arc(lado / 2, lado / 2, lado / 2, 0, Math.PI * 2); ctx.clip();
+    var w = img.naturalWidth, h = img.naturalHeight, m = Math.min(w, h);
+    // o brasão é um SVG quadrado sem tamanho próprio: ocupa o quadro inteiro; foto: recorte central
+    if (/^data:image\/svg/.test(img.src)) ctx.drawImage(img, 0, 0, lado, lado);
+    else ctx.drawImage(img, (w - m) / 2, (h - m) / 2, m, m, 0, 0, lado, lado);
+    try {
+      var d = ctx.getImageData(0, 0, lado, lado), px = d.data;
+      for (var i = 0; i < px.length; i += 4) {
+        var g = Math.min(255, Math.max(0, (0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2] - 128) * 1.15 + 128));
+        px[i] = px[i + 1] = px[i + 2] = g;
+      }
+      ctx.putImageData(d, 0, 0);
+      img.src = cv.toDataURL('image/png');
+      return img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+    } catch (e) { return Promise.resolve(); } // imagem de outro site: fica como está
+  }
+  // fotografa cada página da folha e monta o A4 (margens iguais às da impressão); página comprida é fatiada
+  function gerarPdf(f, r, G, criador) {
+    var fontes = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    return Promise.all([script('html2canvas.min.js'), script('jspdf.umd.min.js'), fontes]).then(function () {
+      var folha = preparar(f, r, G, criador);
+      document.body.classList.remove('com-impressa');
+      // para fotografar, a folha fica no canto da página, invisível; na cópia que o html2canvas desenha, visível
+      folha.classList.add('fi-foto');
+      var imgs = Array.prototype.map.call(folha.querySelectorAll('img'), function (i) { return i.decode ? i.decode().catch(function () {}) : null; });
+      return Promise.all(imgs).then(function () {
+        return retratoCinza(folha.querySelector('.fi-retrato img'));
+      }).then(function () {
+        var paginas = Array.prototype.slice.call(folha.querySelectorAll('.fi-pagina'));
+        var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
+        var ML = 11, MT = 12, LARG = 188, ALT = 273;
+        var primeira = true;
+        // uma página por vez: a seguinte só começa quando a anterior entrou no PDF
+        return paginas.reduce(function (cadeia, pg) {
+          return cadeia.then(function () {
+            return window.html2canvas(pg, {
+              scale: 2, backgroundColor: '#ffffff', logging: false, useCORS: true,
+              onclone: function (d) { d.getElementById('ficha-impressa').classList.add('fi-foto-visivel'); }
+            });
+          }).then(function (cv) {
+            var mmPorPx = LARG / cv.width, fatia = Math.floor(ALT / mmPorPx);
+            for (var y = 0; y < cv.height; y += fatia) {
+              var h = Math.min(fatia, cv.height - y);
+              if (h < 20) break; // sobra de arredondamento
+              var parte = document.createElement('canvas');
+              parte.width = cv.width; parte.height = h;
+              var ctx = parte.getContext('2d');
+              ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, parte.width, h);
+              ctx.drawImage(cv, 0, y, cv.width, h, 0, 0, cv.width, h);
+              if (!primeira) doc.addPage();
+              primeira = false;
+              doc.addImage(parte.toDataURL('image/jpeg', 0.85), 'JPEG', ML, MT, LARG, h * mmPorPx);
+            }
+          });
+        }, Promise.resolve()).then(function () {
+          folha.classList.remove('fi-foto');
+          doc.setProperties({ title: (f.nome || 'Personagem') + ' · Adamar RPG' });
+          return doc.output('blob');
+        });
+      });
+    });
+  }
+
+  var janela = null;
+  function abrirPdf(f, r, G, criador) {
+    if (!janela) {
+      janela = document.createElement('dialog');
+      janela.className = 'item-dialogo carta-dialogo';
+      janela.setAttribute('aria-label', 'Ficha em PDF');
+      janela.innerHTML =
+        '<div class="carta-cab"><h2>Ficha em PDF</h2>' +
+        '<button type="button" class="btn btn-ghost carta-fechar" aria-label="Fechar">×</button></div>' +
+        '<p class="field-hint carta-dica">A mesma ficha da impressão: A4, preto e branco, com os quadros para lápis.</p>' +
+        '<p class="carta-gerando pdf-estado" role="status"></p>' +
+        '<div class="carta-pe">' +
+        '<button type="button" class="btn btn-primary pdf-compartilhar" hidden>Compartilhar</button>' +
+        '<a class="btn btn-ghost pdf-baixar" hidden>Baixar PDF</a></div>';
+      document.body.appendChild(janela);
+      janela.querySelector('.carta-fechar').addEventListener('click', function () { janela.close(); });
+      janela.addEventListener('click', function (ev) { if (ev.target === janela) janela.close(); });
+      janela.addEventListener('close', function () {
+        var a = janela.querySelector('.pdf-baixar');
+        if (a.href && a.href.indexOf('blob:') === 0) URL.revokeObjectURL(a.href);
+      });
+    }
+    var estado = janela.querySelector('.pdf-estado');
+    var btComp = janela.querySelector('.pdf-compartilhar');
+    var btBaixar = janela.querySelector('.pdf-baixar');
+    estado.textContent = 'Gerando o PDF…';
+    btComp.hidden = true; btBaixar.hidden = true;
+    if (!janela.open) janela.showModal();
+
+    gerarPdf(f, r, G, criador).then(function (blob) {
+      var nome = nomeArquivo(f);
+      var url = URL.createObjectURL(blob);
+      btBaixar.href = url;
+      btBaixar.download = nome;
+      btBaixar.hidden = false;
+      var arquivo = typeof File === 'function' ? new File([blob], nome, { type: 'application/pdf' }) : null;
+      var pode = !!(arquivo && navigator.canShare && navigator.canShare({ files: [arquivo] }));
+      btComp.hidden = !pode;
+      estado.textContent = 'PDF pronto: ' + nome + ' (' + Math.max(1, Math.round(blob.size / 1024)) + ' KB).';
+      function compartilhar() {
+        return navigator.share({ files: [arquivo], title: f.nome || 'Personagem de Adamar' }).then(function () {
+          janela.close();
+        }, function (e) {
+          if (e && e.name === 'AbortError') return;
+          // o toque já "esfriou" (o celular só abre o compartilhar logo depois de um toque): fica o botão
+          if (e && e.name === 'NotAllowedError') { estado.textContent = 'PDF pronto. Tocar em Compartilhar para mandar.'; return; }
+          estado.textContent = 'Não deu para compartilhar. Baixar o PDF e mandar pelo WhatsApp.';
+        });
+      }
+      btComp.onclick = compartilhar;
+      // ainda dentro do toque que pediu o PDF: abre o compartilhar direto
+      if (pode && navigator.userActivation && navigator.userActivation.isActive) compartilhar();
+    }).catch(function () {
+      estado.textContent = 'Não deu para gerar o PDF neste navegador. Usar Imprimir e escolher "Salvar como PDF".';
+    });
+  }
+
   window.FichaImpressa = {
+    pdf: abrirPdf,
     montar: montar,
     preparar: preparar,
     imprimir: function (f, r, G, criador) {

@@ -1097,6 +1097,11 @@
     // impressão: a folha A4 de duas páginas (js/ficha-impressa.js), com os dados de agora
     function paraImprimir() { recalcular(); return { ficha: f, resumo: r, G: G, criador: criador }; }
     if (window.FichaImpressa) window.FichaImpressa.ligar(paraImprimir);
+    document.getElementById('f-pdf').addEventListener('click', function () {
+      document.querySelector('.fx-mais').open = false;
+      var x = paraImprimir();
+      if (window.FichaImpressa) window.FichaImpressa.pdf(x.ficha, x.resumo, x.G, x.criador);
+    });
     document.getElementById('f-imprimir').addEventListener('click', function () {
       document.querySelector('.fx-mais').open = false;
       var x = paraImprimir();

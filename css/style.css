@@ -3517,3 +3517,5 @@ details.regra[open] { padding-bottom: 0.6rem; }
 .fi-l-equip-largo { grid-template-columns: 1fr; }
 .fi-l-carga { grid-template-columns: 1fr 1fr; align-items: start; }
 .fi-sem-nome { min-width: 80mm; border-bottom: 0.6pt solid #000; }
+.fi.fi-foto { display: block; position: absolute; left: 0; top: 0; z-index: -1; visibility: hidden; pointer-events: none; }
+.fi.fi-foto.fi-foto-visivel { visibility: visible; }

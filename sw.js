@@ -10,7 +10,9 @@ var PAGINAS = [
   './', 'index.html',
   'mesa/personagens.html', 'mesa/criador.html', 'mesa/mestre.html', 'mesa/npcs.html',
   'mesa/combate.html', 'mesa/regras.html', 'personagens/criando.html',
-  'manifest.webmanifest', 'img/app/icone-192.png', 'img/app/icone-512.png'
+  'manifest.webmanifest', 'img/app/icone-192.png', 'img/app/icone-512.png',
+  // bibliotecas do PDF da ficha (js/ficha-impressa.js): carregadas só no toque, guardadas já na instalação
+  'js/vendor/html2canvas.min.js', 'js/vendor/jspdf.umd.min.js'
 ];
 
 function ehPagina(req) {

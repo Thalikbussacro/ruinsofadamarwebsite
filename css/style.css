@@ -3412,3 +3412,108 @@ details.regra[open] { padding-bottom: 0.6rem; }
 .regras-controle:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { details.regra > summary::after { transition: none; } }
 @media print { details.regra { border: 0; background: none; } details.regra > summary::after { content: none; } }
+
+/* ---------- ficha para imprimir (js/ficha-impressa.js): A4, duas páginas, preto e branco, com quadros para lápis ---------- */
+.fi { display: none; }
+.fi.fi-medindo { display: block; position: absolute; left: -10000px; top: 0; visibility: hidden; }
+.fi, .fi * { color: #000 !important; background: none !important; text-shadow: none !important; box-shadow: none !important; letter-spacing: 0; }
+.fi { width: 188mm; font-family: var(--f-corpo); font-size: 9pt; line-height: 1.25; }
+.fi.fi-d1 { font-size: 8.6pt; }
+.fi.fi-d2 { font-size: 8.2pt; }
+.fi.fi-d3 { font-size: 7.8pt; }
+.fi-pagina { display: flex; flex-direction: column; gap: 2.2mm; width: 188mm; height: 271mm; overflow: hidden; break-after: page; page-break-after: always; }
+.fi-pagina:last-child { break-after: auto; page-break-after: auto; }
+.fi-pagina.fi-solta, .fi-cresce-paginas .fi-pagina { height: auto; overflow: visible; }
+.fi-cresce-paginas .fi-cresce { min-height: 30mm; }
+.fi h1, .fi h3, .fi p, .fi ul { margin: 0; padding: 0; }
+.fi-caixa { padding: 1.2mm 1.8mm 1.6mm; border: 0.6pt solid #000; break-inside: avoid; }
+.fi-titulo { margin: 0 0 0.8mm !important; padding-bottom: 0.4mm !important; font-family: var(--f-titulo); font-size: 1em; font-weight: 700; letter-spacing: 0.05em !important; text-transform: uppercase; border-bottom: 0.4pt solid #000; }
+.fi-linha { display: grid; gap: 2.2mm; }
+.fi-l-atr { grid-template-columns: 34mm 52mm 1fr; }
+.fi-l-locais { grid-template-columns: 48mm 1fr; align-items: start; }
+.fi-l-equip { grid-template-columns: 1fr 62mm; align-items: start; }
+.fi-l-lapis { grid-template-columns: 1fr 1fr; }
+.fi-cresce { flex: 1 1 0; min-height: 14mm; display: flex; flex-direction: column; }
+.fi-l-lapis.fi-cresce { display: grid; }
+.fi-l-lapis > .fi-caixa { display: flex; flex-direction: column; }
+.fi-coluna { display: grid; gap: 2.2mm; }
+/* topo */
+.fi-topo { display: grid; grid-template-columns: 20mm 1fr auto; gap: 3mm; align-items: center; padding-bottom: 1.6mm; border-bottom: 1.4pt solid #000; }
+.fi-retrato { width: 20mm; height: 20mm; display: grid; place-items: center; border: 0.6pt solid #000; border-radius: 50%; overflow: hidden; }
+.fi-retrato img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); }
+.fi-quem h1 { font-family: var(--f-titulo); font-size: 2.1em; line-height: 1.05; }
+.fi-conceito { font-style: italic; font-size: 1.1em; }
+.fi-dados { margin-top: 0.6mm !important; font-size: 0.95em; }
+.fi-pontos { display: grid; grid-template-columns: repeat(3, auto); gap: 1.5mm; }
+.fi-topo2 { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 1mm; font-family: var(--f-titulo); border-bottom: 1.4pt solid #000; }
+.fi-topo2 strong { font-size: 1.3em; }
+.fi-pe { margin-top: auto; text-align: right; font-size: 0.8em; font-style: italic; }
+/* campos com rótulo e valor; os de lápis ficam em branco */
+.fi-campo { display: grid; align-content: start; min-width: 17mm; padding: 0.6mm 1.4mm; text-align: center; border: 0.6pt solid #000; }
+.fi-campo small { font-family: var(--f-titulo); font-size: 0.72em; letter-spacing: 0.04em !important; text-transform: uppercase; }
+.fi-campo strong { font-family: var(--f-titulo); font-size: 1.3em; line-height: 1.2; }
+.fi-escrever strong { min-height: 1.2em; }
+.fi-campo.fi-escrever { min-width: 24mm; border-style: dashed; }
+/* atributos e secundárias */
+.fi-atributos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm; align-content: start; }
+.fi-atributos .fi-titulo { grid-column: 1 / -1; }
+.fi-atr { display: grid; justify-items: center; padding: 0.6mm 0; border: 0.8pt solid #000; }
+.fi-atr small { font-family: var(--f-titulo); font-size: 0.85em; font-weight: 700; }
+.fi-atr strong { font-family: var(--f-titulo); font-size: 1.9em; line-height: 1.1; }
+.fi-par { display: flex; justify-content: space-between; gap: 2mm; padding: 0.25mm 0; border-bottom: 0.3pt solid #888; }
+.fi-par:last-child { border-bottom: 0; }
+.fi-par strong { font-family: var(--f-titulo); }
+/* PV e PF para riscar */
+.fi-vida { display: grid; gap: 1.2mm; align-content: start; }
+.fi-reserva-cab { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 0.6mm; }
+.fi-reserva-cab strong { font-family: var(--f-titulo); font-size: 1.15em; min-width: 14mm; }
+.fi-escrever-curto { flex: 1; border-bottom: 0.6pt solid #000; }
+.fi-quadros { display: flex; flex-wrap: wrap; gap: 0.7mm; }
+.fi-quadros span { width: 3.6mm; height: 3.6mm; border: 0.5pt solid #000; }
+.fi-quadros span:nth-child(5n) { margin-right: 1mm; }
+.fi-nota { font-size: 0.85em; font-style: italic; }
+/* combate */
+.fi-defesas { display: flex; flex-wrap: wrap; gap: 1.4mm; margin-bottom: 1.2mm; }
+.fi-defesas .fi-campo { flex: 1 1 auto; }
+/* tabelas */
+.fi-tabela { width: 100%; border-collapse: collapse; font-size: 0.95em; table-layout: auto; }
+.fi-tabela th, .fi-tabela td { padding: 0.35mm 1mm !important; text-align: left; vertical-align: top; border: 0 !important; border-bottom: 0.3pt solid #888 !important; }
+.fi-tabela th { font-family: var(--f-titulo); font-size: 0.78em; font-weight: 700; letter-spacing: 0.03em !important; text-transform: uppercase; border-bottom: 0.6pt solid #000 !important; }
+.fi-tabela td:not(:first-child), .fi-tabela th:not(:first-child) { white-space: nowrap; }
+.fi-tabela tr.fi-lapis td { height: 4.6mm; }
+.fi-armas td:nth-child(3), .fi-tab-pericias td:nth-child(3) { font-weight: 700; }
+.fi-tab-pericias { columns: auto; }
+.fi-sem-treino { margin-top: 1mm !important; }
+/* vantagens e desvantagens */
+.fi-tracos { display: grid; gap: 2.2mm; }
+.fi-lista-tracos { list-style: none; display: grid; gap: 0.8mm; }
+.fi-lista-tracos li { break-inside: avoid; }
+.fi-traco-cab { display: flex; justify-content: space-between; gap: 2mm; }
+.fi-lista-tracos p { font-size: 0.88em; line-height: 1.2; }
+.fi-vazio { font-style: italic; }
+.fi-corrido { margin-top: 0.6mm !important; }
+.fi-corrido b { font-family: var(--f-titulo); font-size: 0.85em; }
+/* linhas para escrever a lápis: preenchem o espaço que sobra */
+.fi-linhas { flex: 1 1 0; min-height: 12mm; overflow: hidden; }
+.fi-linhas > i { display: block; height: 6mm; border-bottom: 0.4pt solid #999; }
+.fi-linhas-curtas { flex: none; height: auto; min-height: 0; margin-top: 0.5mm; }
+/* ao medir, os quadros de lápis contam com 28 mm: abaixo disso não dá para escrever */
+.fi-solta .fi-linhas:not(.fi-linhas-curtas) { flex: none; height: 28mm; }
+.fi-cresce-paginas .fi-linhas:not(.fi-linhas-curtas) { flex: none; height: 40mm; }
+.fi-coroas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm; }
+.fi-coroas .fi-titulo, .fi-coroas .fi-linhas { grid-column: 1 / -1; }
+.fi-loot-corpo .fi-tabela tr.fi-lapis td { height: 6mm; border-bottom: 0.4pt solid #999 !important; }
+.fi-loot-corpo .fi-tabela td + td { border-left: 0.4pt solid #999 !important; }
+@media print {
+  body.com-impressa > *:not(#ficha-impressa) { display: none !important; }
+  body.com-impressa .fi { display: block !important; }
+  html:has(body.com-impressa), body.com-impressa { height: auto !important; overflow: visible !important; background: #fff !important; }
+  .fi { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.fi-tab-loot th:nth-child(1) { width: 62%; }
+.fi-tab-loot th:nth-child(2) { width: 10%; }
+.fi-tab-loot th:nth-child(3) { width: 12%; }
+.fi-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; align-items: start; }
+.fi-l-equip-largo { grid-template-columns: 1fr; }
+.fi-l-carga { grid-template-columns: 1fr 1fr; align-items: start; }
+.fi-sem-nome { min-width: 80mm; border-bottom: 0.6pt solid #000; }
